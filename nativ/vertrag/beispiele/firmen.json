@@ -1,0 +1,90 @@
+{
+  "nutzer": {
+    "name": "Anna Berger",
+    "kuerzel": "AB"
+  },
+  "gewaehlt": "nordlicht",
+  "firmen": [
+    {
+      "kennung": "nordlicht-holding",
+      "name": "Nordlicht Holding",
+      "farbe": "#2c3e50",
+      "logo": "N",
+      "logoArt": "initiale",
+      "logoSchrift": "weiss",
+      "nurLesen": false,
+      "daten": {
+        "start": "start__voll",
+        "kalender": "kalender__voll",
+        "ziele": "ziele__voll",
+        "geld": "geld__voll",
+        "team": "team__voll"
+      }
+    },
+    {
+      "kennung": "nordlicht",
+      "name": "Nordlicht Games",
+      "farbe": "#6c4cef",
+      "logo": "N",
+      "logoArt": "initiale",
+      "logoSchrift": "weiss",
+      "nurLesen": false,
+      "holding": "nordlicht-holding",
+      "daten": {
+        "start": "start__voll",
+        "kalender": "kalender__voll",
+        "ziele": "ziele__voll",
+        "geld": "geld__voll",
+        "team": "team__voll"
+      }
+    },
+    {
+      "kennung": "sonnwend",
+      "name": "Atelier Sonnwend",
+      "farbe": "#f4ba1c",
+      "logo": "A",
+      "logoArt": "initiale",
+      "logoSchrift": "schwarz",
+      "nurLesen": false,
+      "holding": "nordlicht-holding",
+      "daten": {
+        "start": "start__leer",
+        "kalender": "kalender__voll",
+        "ziele": "ziele__leer",
+        "geld": "geld__leer"
+      }
+    },
+    {
+      "kennung": "lichtung",
+      "name": "Kollektiv Lichtung",
+      "farbe": "#3a7bd5",
+      "logo": "K",
+      "logoArt": "initiale",
+      "logoSchrift": "weiss",
+      "nurLesen": false,
+      "holding": "nordlicht-holding",
+      "daten": {
+        "start": "start__ohne_geld",
+        "kalender": "kalender__voll",
+        "ziele": "ziele__voll",
+        "geld": "geld__voll",
+        "team": "team__voll"
+      }
+    },
+    {
+      "kennung": "werkstatt",
+      "name": "Werkstatt Berger",
+      "farbe": "#1f7a5c",
+      "logo": "W",
+      "logoArt": "initiale",
+      "logoSchrift": "weiss",
+      "nurLesen": false,
+      "daten": {
+        "start": "start__leer",
+        "kalender": "kalender__voll",
+        "ziele": "ziele__leer",
+        "geld": "geld__leer"
+      }
+    }
+  ]
+}

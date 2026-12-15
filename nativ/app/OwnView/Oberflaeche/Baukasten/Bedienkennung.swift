@@ -1,0 +1,44 @@
+import Foundation
+
+/// Alle Kennungen, unter denen die Vorführung (`OwnViewVorfuehrung/`) Knöpfe der App findet.
+/// Die Kennungen stehen **nur hier**: Die App setzt sie mit `.accessibilityIdentifier(Bedienkennung.…)`, die Vorführung
+/// sucht mit denselben Namen (die Datei gehört auch zum Ziel `OwnViewVorfuehrung`, siehe `nativ/app/project.yml`).
+/// Nur Foundation, damit die Datei in beiden Zielen übersetzt.
+enum Bedienkennung {
+    /// Firmen-Pille im Kopf (sie ist das Menü).
+    static let firmenPille = "firmen_pille"
+    /// „+“ im Kopf.
+    static let neu = "kopf_neu"
+    /// Konto-Kreis im Kopf.
+    static let konto = "kopf_konto"
+    /// ✕ im Kopf eines Blatts.
+    static let blattSchliessen = "blatt_schliessen"
+    /// Blatt „Konto“ und Blatt „Neu“ (die Fläche des Blatts).
+    static let kontoBlatt = "blatt_konto"
+    static let neuBlatt = "blatt_neu"
+
+    /// Die Seite eines Bereichs (die Liste, die scrollt).
+    static let seiteStart = "seite_start"
+    static let seiteKalender = "seite_kalender"
+    static let seiteZiele = "seite_ziele"
+    static let seiteGeld = "seite_geld"
+    /// Team (Seite von rechts aus der Kachel Team).
+    static let seiteTeam = "seite_team"
+
+    /// Hauptbox einer Seite.
+    static let hauptbox = "hauptbox"
+    /// Pille „Zeitraum“ auf Geld.
+    static let zeitraumPille = "zeitraum_pille"
+    /// Pille „Monat“ auf Kalender.
+    static let kalenderPille = "kalender_pille"
+    /// Knopf „Start“ in der Kachel Zeit.
+    static let zeitStart = "zeit_start"
+    /// Kacheln der Start-Seite (Version 2).
+    static let kachelZeit = "kachel_zeit"
+    static let kachelGeld = "kachel_geld"
+    static let kachelTeam = "kachel_team"
+    /// Karte „Heute“ auf Start.
+    static let heuteKarte = "heute_karte"
+    /// Zeile „Mein Beitrag“ im Konto-Blatt.
+    static let kontoBeitrag = "konto_beitrag"
+}

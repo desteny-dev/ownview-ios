@@ -1,0 +1,229 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "bereich": "firma",
+  "person": "alle",
+  "filter": {
+    "bereich": true,
+    "personen": [
+      {
+        "kennung": "p-mwm0k2ie-28060-12",
+        "name": "Lena Probe",
+        "ich": true
+      },
+      {
+        "kennung": "p-mwm0k2ie-28060-13",
+        "name": "Tom Muster",
+        "ich": false
+      },
+      {
+        "kennung": "p-mwm0k2ie-28060-14",
+        "name": "Eva Beispiel",
+        "ich": false
+      }
+    ]
+  },
+  "hauptbox": {
+    "titel": "Erledigt",
+    "erledigt": {
+      "zustand": "wert",
+      "wert": 13,
+      "text": "13 %"
+    },
+    "erklaerung": "1 von 8 erledigt",
+    "zaehler": {
+      "moeglich": 7,
+      "wartet": 0,
+      "erledigt": 1
+    },
+    "meineOffenen": {
+      "zustand": "wert",
+      "wert": 1,
+      "text": "1"
+    },
+    "frist": {
+      "art": "ueberfaellig",
+      "titel": "Überfällig",
+      "anzahl": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1"
+      },
+      "zuerst": "Wege bauen",
+      "frist": {
+        "wert": "2026-11-16",
+        "datum": "16. Nov.",
+        "noch": "2 Tage drüber",
+        "ton": "kritisch"
+      }
+    }
+  },
+  "ziele": [
+    {
+      "kennung": "g-n3-19-4rc2m",
+      "titel": "Testspiel veröffentlichen",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "1 / 3"
+      },
+      "frist": {
+        "wert": "2026-12-08",
+        "datum": "8. Dez.",
+        "noch": "in 20 Tagen",
+        "ton": "neutral"
+      },
+      "fokus": true,
+      "meins": true,
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-n3-17-g21k4",
+          "titel": "Seite im Testladen",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "frist": {
+            "wert": "2026-11-21",
+            "datum": "21. Nov.",
+            "noch": "in 3 Tagen",
+            "ton": "achtung"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-n3-18-k37xv",
+          "titel": "Presse-Testmail",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-n3-16-dh27m",
+          "titel": "Trailer schneiden",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    },
+    {
+      "kennung": "g-n3-26-qv9xy",
+      "titel": "Offene Testwelt",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "0 / 4"
+      },
+      "meins": true,
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-n3-20-t3xt9",
+          "titel": "Karte",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "wert",
+            "text": "0 / 3"
+          },
+          "kinder": [
+            {
+              "kennung": "m-n3-21-9fm6d",
+              "titel": "Norden zeichnen",
+              "tiefe": 2,
+              "zustand": "moeglich",
+              "erledigt": false,
+              "stand": {
+                "zustand": "leer"
+              },
+              "frist": {
+                "wert": "2026-11-27",
+                "datum": "27. Nov.",
+                "noch": "in 9 Tagen",
+                "ton": "neutral"
+              },
+              "kinder": []
+            },
+            {
+              "kennung": "m-n3-22-nnll1",
+              "titel": "Süden",
+              "tiefe": 2,
+              "zustand": "moeglich",
+              "erledigt": false,
+              "stand": {
+                "zustand": "wert",
+                "text": "0 / 2"
+              },
+              "unterziele": 2,
+              "kinder": []
+            }
+          ]
+        },
+        {
+          "kennung": "m-n3-25-7jveb",
+          "titel": "Wege bauen",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "frist": {
+            "wert": "2026-11-16",
+            "datum": "16. Nov.",
+            "noch": "2 Tage drüber",
+            "ton": "kritisch"
+          },
+          "kinder": []
+        }
+      ]
+    },
+    {
+      "kennung": "g-n3-28-73sjn",
+      "titel": "Buchhaltung Testjahr",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "0 / 1"
+      },
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-n3-27-7kz5y",
+          "titel": "Belege sortieren",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "frist": {
+            "wert": "2026-11-24",
+            "datum": "24. Nov.",
+            "noch": "in 6 Tagen",
+            "ton": "neutral"
+          },
+          "kinder": []
+        }
+      ]
+    }
+  ]
+}

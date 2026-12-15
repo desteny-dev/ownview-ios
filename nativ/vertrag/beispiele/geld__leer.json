@@ -1,0 +1,98 @@
+{
+  "zugang": "voll",
+  "zeitraum": "monat",
+  "heute": "2026-11-18",
+  "start": "2026-11-01",
+  "hauptbox": {
+    "titel": {
+      "zustand": "leer"
+    },
+    "zahl": {
+      "zustand": "leer"
+    },
+    "eingang": "Kontostand",
+    "einnahmen": {
+      "zustand": "leer"
+    },
+    "ausgaben": {
+      "zustand": "leer"
+    },
+    "differenz": {
+      "zustand": "leer"
+    },
+    "schulden": {
+      "zustand": "leer"
+    },
+    "budget": {
+      "zustand": "leer"
+    }
+  },
+  "karte": {
+    "anzahl": {
+      "zustand": "leer"
+    },
+    "arten": []
+  },
+  "knoepfe": {
+    "fixkosten": {
+      "zustand": "leer"
+    },
+    "schulden": {
+      "zustand": "leer"
+    },
+    "abteilungen": {
+      "zustand": "leer"
+    }
+  },
+  "transaktionen": {
+    "name": "November 2026",
+    "von": "2026-11-01",
+    "bis": "2026-11-30",
+    "differenz": {
+      "zustand": "leer"
+    },
+    "anzahl": {
+      "zustand": "leer"
+    },
+    "vergleich": {
+      "zustand": "leer"
+    },
+    "einnahmen": {
+      "zustand": "leer"
+    },
+    "ausgaben": {
+      "zustand": "leer"
+    },
+    "arten": [],
+    "tage": []
+  },
+  "fixkosten": {
+    "proMonat": {
+      "zustand": "leer"
+    },
+    "proWoche": {
+      "zustand": "leer"
+    },
+    "proJahr": {
+      "zustand": "leer"
+    },
+    "gruppen": []
+  },
+  "schulden": {
+    "summe": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0,00 €"
+    },
+    "personen": []
+  },
+  "abteilungen": {
+    "monat": "November 2026",
+    "ohneAbteilung": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0,00 €"
+    },
+    "liste": []
+  }
+}

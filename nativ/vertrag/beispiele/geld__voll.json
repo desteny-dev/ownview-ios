@@ -1,0 +1,386 @@
+{
+  "zugang": "voll",
+  "zeitraum": "monat",
+  "heute": "2026-11-18",
+  "start": "2026-11-01",
+  "hauptbox": {
+    "titel": {
+      "zustand": "wert",
+      "text": "Kapital"
+    },
+    "zahl": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0,00 €"
+    },
+    "eingang": null,
+    "einnahmen": {
+      "zustand": "wert",
+      "wert": 150000,
+      "text": "+1.500,00 €"
+    },
+    "ausgaben": {
+      "zustand": "wert",
+      "wert": 35500,
+      "text": "−355,00 €"
+    },
+    "differenz": {
+      "zustand": "wert",
+      "wert": 114500,
+      "text": "+1.145,00 €"
+    },
+    "schulden": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "budget": {
+      "zustand": "leer"
+    }
+  },
+  "karte": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 6,
+      "text": "6"
+    },
+    "arten": [
+      {
+        "name": "Mobilität",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 6000,
+          "text": "60,00 €"
+        }
+      },
+      {
+        "name": "Abos und Software",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 4900,
+          "text": "49,00 €"
+        }
+      },
+      {
+        "name": "Sonstiges",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 24600,
+          "text": "246,00 €"
+        }
+      }
+    ]
+  },
+  "knoepfe": {
+    "fixkosten": {
+      "zustand": "wert",
+      "wert": 4900,
+      "text": "49,00 €/Mon"
+    },
+    "schulden": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "abteilungen": {
+      "zustand": "wert",
+      "wert": 1,
+      "text": "1"
+    }
+  },
+  "transaktionen": {
+    "name": "November 2026",
+    "von": "2026-11-01",
+    "bis": "2026-11-30",
+    "differenz": {
+      "zustand": "wert",
+      "wert": 114500,
+      "text": "+1.145,00 €"
+    },
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 6,
+      "text": "6 Buchungen"
+    },
+    "vergleich": {
+      "zustand": "wert",
+      "wert": 124900,
+      "text": "+1.249,00 € zum Okt."
+    },
+    "einnahmen": {
+      "zustand": "wert",
+      "wert": 150000,
+      "text": "+1.500,00 €"
+    },
+    "ausgaben": {
+      "zustand": "wert",
+      "wert": 35500,
+      "text": "−355,00 €"
+    },
+    "arten": [
+      {
+        "name": "Sonstiges",
+        "anteil": {
+          "zustand": "wert",
+          "wert": 69,
+          "text": "69 %"
+        },
+        "betrag": {
+          "zustand": "wert",
+          "wert": 24600,
+          "text": "246,00 €"
+        },
+        "rhythmus": null
+      },
+      {
+        "name": "Mobilität",
+        "anteil": {
+          "zustand": "wert",
+          "wert": 17,
+          "text": "17 %"
+        },
+        "betrag": {
+          "zustand": "wert",
+          "wert": 6000,
+          "text": "60,00 €"
+        },
+        "rhythmus": null
+      },
+      {
+        "name": "Abos und Software",
+        "anteil": {
+          "zustand": "wert",
+          "wert": 14,
+          "text": "14 %"
+        },
+        "betrag": {
+          "zustand": "wert",
+          "wert": 4900,
+          "text": "49,00 €"
+        },
+        "rhythmus": "am 3."
+      }
+    ],
+    "tage": [
+      {
+        "tag": "2026-11-17",
+        "titel": "17. Nov.",
+        "buchungen": [
+          {
+            "kennung": "9f7719f7-e0a2-4f43-a84d-5d2c783a24c7",
+            "titel": "Papierladen Erfunden",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -4000,
+              "text": "−40,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      },
+      {
+        "tag": "2026-11-12",
+        "titel": "12. Nov.",
+        "buchungen": [
+          {
+            "kennung": "bb9b0868-b01e-4fb7-b53f-b7b3ca175b3b",
+            "titel": "Tankstelle Erfunden",
+            "art": "Mobilität",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -6000,
+              "text": "−60,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      },
+      {
+        "tag": "2026-11-10",
+        "titel": "10. Nov.",
+        "buchungen": [
+          {
+            "kennung": "a:e-mwm388k8-70036-171",
+            "titel": "Werkzeugkiste privat",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -12000,
+              "text": "−120,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-11-09",
+        "titel": "9. Nov.",
+        "buchungen": [
+          {
+            "kennung": "aa40aafe-fddb-4ec6-863b-77f097f0ebb4",
+            "titel": "Holzhandel Erfunden",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -8600,
+              "text": "−86,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      },
+      {
+        "tag": "2026-11-03",
+        "titel": "3. Nov.",
+        "buchungen": [
+          {
+            "kennung": "e5d65dc4-4444-44f1-8b03-f92453b2019b",
+            "titel": "Softwareabo Erfunden",
+            "art": "Abos und Software",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -4900,
+              "text": "−49,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": "monatlich",
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      },
+      {
+        "tag": "2026-11-02",
+        "titel": "2. Nov.",
+        "buchungen": [
+          {
+            "kennung": "1f8c21ab-afd4-47db-81dc-d063803d766f",
+            "titel": "Kunde Erfunden",
+            "art": "Kunden",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 150000,
+              "text": "+1.500,00 €"
+            },
+            "richtung": "ein",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      }
+    ]
+  },
+  "fixkosten": {
+    "proMonat": {
+      "zustand": "wert",
+      "wert": 4900,
+      "text": "49,00 €"
+    },
+    "proWoche": {
+      "zustand": "wert",
+      "wert": 1131,
+      "text": "11,31 €"
+    },
+    "proJahr": {
+      "zustand": "wert",
+      "wert": 58800,
+      "text": "588,00 €"
+    },
+    "gruppen": [
+      {
+        "rhythmus": "monat",
+        "name": "Monatlich",
+        "eintraege": [
+          {
+            "name": "Softwareabo Erfunden",
+            "art": "Abos und Software",
+            "tag": "am 3.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 4900,
+              "text": "49,00 €"
+            },
+            "vielleichtBeendet": false
+          }
+        ]
+      }
+    ]
+  },
+  "schulden": {
+    "summe": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "personen": [
+      {
+        "name": "Mia Werkstatt",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 12000,
+          "text": "120,00 €"
+        },
+        "ausgaben": [
+          {
+            "titel": "Werkzeugkiste privat",
+            "datum": "10. Nov.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 12000,
+              "text": "120,00 €"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "abteilungen": {
+    "monat": "November 2026",
+    "ohneAbteilung": {
+      "zustand": "wert",
+      "wert": 26900,
+      "text": "269,00 €"
+    },
+    "liste": [
+      {
+        "name": "Werkstatt",
+        "ausgaben": {
+          "zustand": "wert",
+          "wert": 8600,
+          "text": "86,00 €"
+        },
+        "budget": {
+          "zustand": "wert",
+          "wert": 30000,
+          "text": "300,00 €"
+        },
+        "uebrig": {
+          "zustand": "wert",
+          "wert": 21400,
+          "text": "214,00 € übrig"
+        },
+        "ueber": false
+      }
+    ]
+  }
+}

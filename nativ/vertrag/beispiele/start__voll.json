@@ -1,0 +1,292 @@
+{
+  "firma": {
+    "kennung": "nordlicht",
+    "name": "Nordlicht Games"
+  },
+  "stand": "2026-11-18T11:00:00.000Z",
+  "kacheln": {
+    "hauptbox": "beitrag",
+    "zeit": true,
+    "geld": true,
+    "hauptziel": true,
+    "zeitErfassen": true,
+    "geradeDa": true,
+    "heuteMachbar": true
+  },
+  "hauptbox": {
+    "art": "beitrag",
+    "titel": "Mein Beitrag",
+    "zahl": {
+      "zustand": "wert",
+      "wert": 13,
+      "text": "13 %"
+    }
+  },
+  "beitrag": {
+    "zustand": "wert",
+    "wert": 13,
+    "text": "13 %"
+  },
+  "zeitMonatName": {
+    "zustand": "wert",
+    "text": "Nov."
+  },
+  "zeitMonat": {
+    "zustand": "wert",
+    "wert": 285300,
+    "text": "79:15"
+  },
+  "verfuegbar": {
+    "zustand": "wert",
+    "wert": 597750,
+    "text": "5.977,50 €"
+  },
+  "geldFeld": {
+    "art": "verfuegbar",
+    "titel": "Verfügbar",
+    "betrag": {
+      "zustand": "wert",
+      "wert": 597750,
+      "text": "5.977,50 €"
+    }
+  },
+  "hauptziel": {
+    "kennung": "wool-moon",
+    "titel": {
+      "zustand": "wert",
+      "text": "Spiel ‚Wool Moon‘"
+    },
+    "fortschritt": {
+      "zustand": "wert",
+      "wert": 31,
+      "text": "31 %"
+    },
+    "naechsterTitel": {
+      "zustand": "wert",
+      "text": "Open World"
+    },
+    "naechstesDatum": {
+      "zustand": "wert",
+      "text": "18. März 2027"
+    },
+    "naechsterAbstand": {
+      "zustand": "wert",
+      "text": "in 4 Monaten"
+    },
+    "frist": {
+      "datum": "18. März 2027",
+      "noch": "in 4 Monaten",
+      "ton": "neutral"
+    }
+  },
+  "zeitHeute": {
+    "zustand": "wert",
+    "wert": 0,
+    "text": "0:00"
+  },
+  "zeitHeuteText": {
+    "zustand": "wert",
+    "text": "Heute erfasst"
+  },
+  "uhr": {
+    "zustand": "aus"
+  },
+  "gerade": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 2,
+      "text": "2 von 6 da"
+    },
+    "personen": [
+      {
+        "kennung": "mia",
+        "name": "Mia Hofer",
+        "vorname": "Mia",
+        "kuerzel": "MH",
+        "da": true
+      },
+      {
+        "kennung": "leon",
+        "name": "Leon Gruber",
+        "vorname": "Leon",
+        "kuerzel": "LG",
+        "da": true
+      }
+    ],
+    "aktive": 6
+  },
+  "heuteMachbar": {
+    "zustand": "wert",
+    "zeilen": [
+      {
+        "kennung": "bosskampf",
+        "titel": "Bosskampf testen",
+        "ziel": "Spiel ‚Wool Moon‘",
+        "dauer": "45 Min."
+      },
+      {
+        "kennung": "trailer",
+        "titel": "Trailer schneiden",
+        "ziel": "Store-Seite",
+        "dauer": "60 Min."
+      },
+      {
+        "kennung": "shoptexte",
+        "titel": "Shop-Texte schreiben",
+        "ziel": "Store-Seite",
+        "dauer": "30 Min."
+      }
+    ],
+    "anzahl": 3
+  },
+  "uebersicht": {
+    "hauptziel": {
+      "kennung": "wool-moon",
+      "titel": {
+        "zustand": "wert",
+        "text": "Spiel ‚Wool Moon‘"
+      },
+      "fortschritt": {
+        "zustand": "wert",
+        "wert": 31,
+        "text": "31 %"
+      },
+      "meilensteine": {
+        "zustand": "wert",
+        "wert": 3,
+        "text": "3 von 9 Meilensteinen"
+      },
+      "naechster": {
+        "zustand": "wert",
+        "text": "Open World"
+      },
+      "naechstesDatum": {
+        "zustand": "wert",
+        "text": "18. März 2027"
+      },
+      "naechsterAbstand": {
+        "zustand": "wert",
+        "text": "in 4 Monaten"
+      }
+    },
+    "zeit": {
+      "an": true,
+      "heute": {
+        "zustand": "wert",
+        "wert": 0,
+        "text": "0:00"
+      },
+      "woche": {
+        "zustand": "wert",
+        "wert": 45000,
+        "text": "12:30"
+      }
+    },
+    "geld": {
+      "an": true,
+      "verfuegbar": {
+        "zustand": "wert",
+        "wert": 597750,
+        "text": "5.977,50 €"
+      },
+      "veraenderung": {
+        "zustand": "wert",
+        "wert": 114500,
+        "text": "+1.145,00 €"
+      },
+      "zeitraum": "diesen Monat"
+    },
+    "team": {
+      "an": true,
+      "da": {
+        "zustand": "wert",
+        "wert": 2,
+        "text": "2"
+      },
+      "gesamt": {
+        "zustand": "wert",
+        "wert": 6,
+        "text": "6"
+      },
+      "text": {
+        "zustand": "wert",
+        "wert": 2,
+        "text": "2 von 6 da"
+      },
+      "personen": [
+        {
+          "kennung": "mia",
+          "name": "Mia Hofer",
+          "vorname": "Mia",
+          "kuerzel": "MH",
+          "ich": false,
+          "seit": {
+            "zustand": "wert",
+            "text": "seit 9:12 da"
+          }
+        },
+        {
+          "kennung": "leon",
+          "name": "Leon Gruber",
+          "vorname": "Leon",
+          "kuerzel": "LG",
+          "ich": false,
+          "seit": {
+            "zustand": "wert",
+            "text": "seit 10:05 da"
+          }
+        }
+      ]
+    },
+    "heute": {
+      "zustand": "wert",
+      "termin": {
+        "kennung": "playtest",
+        "datum": "2026-11-19",
+        "titel": "Playtest Wool Moon",
+        "ganztag": false,
+        "blattOben": "DO",
+        "blattTag": {
+          "zustand": "wert",
+          "wert": 19,
+          "text": "19"
+        },
+        "unter": "14:00 – 15:00 · morgen",
+        "wann": "Do 19. · 14:00"
+      },
+      "aufgaben": [
+        {
+          "kennung": "bosskampf",
+          "zielKennung": "wool-moon",
+          "titel": "Bosskampf testen",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 45,
+            "text": "45 Min."
+          }
+        },
+        {
+          "kennung": "trailer",
+          "zielKennung": "store-seite",
+          "titel": "Trailer schneiden",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 60,
+            "text": "60 Min."
+          }
+        },
+        {
+          "kennung": "shoptexte",
+          "zielKennung": "store-seite",
+          "titel": "Shop-Texte schreiben",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 30,
+            "text": "30 Min."
+          }
+        }
+      ],
+      "anzahl": 3
+    }
+  }
+}
