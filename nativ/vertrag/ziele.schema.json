@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ownview.app/vertrag/ziele.schema.json",
+  "title": "GET /api/app/v1/firmen/<id>/ziele?bereich=firma|team&person=<kennung>",
+  "description": "Auftrag N3: alles, was die Seite Ziele (Ansicht „Alle“, Liste) zeigt, fertig gerechnet und geschrieben (dieselben Bausteine wie die Web-Seite Ziele). Gerechnet in der Zeitzone aus dem Kopf X-Zeitzone (Vorgabe Europe/Vienna). Ohne Ziel (und ohne Filter) ist die Hauptbox der Eingang „Ziel“: erledigt, meineOffenen und frist sind leer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["zeitzone", "bereich", "person", "filter", "hauptbox", "ziele"],
+  "properties": {
+    "zeitzone": { "type": "string", "minLength": 1 },
+    "bereich": { "enum": ["firma", "team"] },
+    "person": { "description": "Kennung der gewählten Person oder „alle“.", "type": "string", "minLength": 1 },
+    "filter": {
+      "type": "object", "additionalProperties": false, "required": ["bereich", "personen"],
+      "properties": {
+        "bereich": { "description": "Gibt es die Wahl Firma / Mein Team?", "type": "boolean" },
+        "personen": {
+          "description": "Personen im Filter (leer, wenn die Firma nur eine Person hat).",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["kennung", "name", "ich"],
+            "properties": { "kennung": { "type": "string", "minLength": 1 }, "name": { "type": "string" }, "ich": { "type": "boolean" } }
+          }
+        }
+      }
+    },
+    "hauptbox": {
+      "type": "object", "additionalProperties": false,
+      "required": ["titel", "erledigt", "erklaerung", "zaehler", "meineOffenen", "frist"],
+      "properties": {
+        "titel": { "const": "Erledigt" },
+        "erledigt": { "description": "Erledigte Schritte in Prozent: wert 0–100, text „33 %“ (ohne Schritte „0 %“).", "$ref": "#/definitions/wert" },
+        "erklaerung": { "description": "„1 von 3 erledigt“.", "type": "string" },
+        "zaehler": {
+          "type": "object", "additionalProperties": false, "required": ["moeglich", "wartet", "erledigt"],
+          "properties": { "moeglich": { "type": "integer", "minimum": 0 }, "wartet": { "type": "integer", "minimum": 0 }, "erledigt": { "type": "integer", "minimum": 0 } }
+        },
+        "meineOffenen": { "description": "Feld „Meine offenen“: meine offenen Schritte.", "$ref": "#/definitions/wert" },
+        "frist": {
+          "description": "Zweites Feld: „Überfällig“ mit Anzahl, sonst „Nächste Frist“ (oder „keine“).",
+          "oneOf": [
+            { "$ref": "#/definitions/leer" },
+            {
+              "type": "object", "additionalProperties": false, "required": ["art", "titel", "anzahl", "zuerst", "frist"],
+              "properties": { "art": { "const": "ueberfaellig" }, "titel": { "const": "Überfällig" }, "anzahl": { "$ref": "#/definitions/wert" }, "zuerst": { "type": "string" }, "frist": { "$ref": "#/definitions/frist" } }
+            },
+            {
+              "type": "object", "additionalProperties": false, "required": ["art", "titel", "zuerst", "frist"],
+              "properties": { "art": { "const": "naechsteFrist" }, "titel": { "const": "Nächste Frist" }, "zuerst": { "type": "string" }, "frist": { "$ref": "#/definitions/frist" } }
+            },
+            {
+              "type": "object", "additionalProperties": false, "required": ["art", "titel", "text"],
+              "properties": { "art": { "const": "keine" }, "titel": { "const": "Nächste Frist" }, "text": { "const": "keine" } }
+            }
+          ]
+        }
+      }
+    },
+    "ziele": { "description": "Die Ziel-Karten in der Reihenfolge der Web-Seite (Fokus, meine, übrige, dann erledigte).", "type": "array", "items": { "$ref": "#/definitions/karte" } }
+  },
+  "definitions": {
+    "leer": { "type": "object", "additionalProperties": false, "required": ["zustand"], "properties": { "zustand": { "const": "leer" } } },
+    "wert": {
+      "description": "Ein Wert mit drei Zuständen (wie start.schema.json).",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["zustand", "text"], "properties": { "zustand": { "const": "wert" }, "wert": { "type": "number" }, "text": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["zustand"], "properties": { "zustand": { "enum": ["leer", "unbekannt"] } } }
+      ]
+    },
+    "frist": {
+      "type": "object", "additionalProperties": false, "required": ["wert", "datum", "noch", "ton"],
+      "properties": { "wert": { "type": "string" }, "datum": { "type": "string" }, "noch": { "type": "string" }, "ton": { "enum": ["kritisch", "achtung", "neutral"] } }
+    },
+    "karte": {
+      "description": "Ein Ziel oder Schritt. Höchstens zwei Ebenen stehen ineinander; tiefer steht unterziele (Anzahl, „3 Ziele ›“) und kinder ist leer.",
+      "type": "object", "additionalProperties": false,
+      "required": ["kennung", "titel", "tiefe", "zustand", "erledigt", "stand", "kinder"],
+      "properties": {
+        "kennung": { "type": "string", "minLength": 1 },
+        "titel": { "type": "string" },
+        "tiefe": { "type": "integer", "minimum": 0 },
+        "zustand": { "enum": ["moeglich", "wartet", "erledigt"] },
+        "erledigt": { "type": "boolean" },
+        "stand": { "description": "„1 / 3“; leer bei einem Schritt ohne Zahl oder wenn ein Zähler steht.", "$ref": "#/definitions/wert" },
+        "zaehler": {
+          "type": "object", "additionalProperties": false, "required": ["ist", "soll"],
+          "properties": { "ist": { "type": "number" }, "soll": { "type": "number" }, "einheit": { "type": "string" } }
+        },
+        "frist": { "description": "Die eigene Frist des Punkts (steht immer da).", "$ref": "#/definitions/frist" },
+        "fristZu": { "description": "Nur bei einem Ziel mit Unterzielen ohne eigene Frist: die früheste offene Frist darunter (im Web nur im zugeklappten Kopf).", "$ref": "#/definitions/frist" },
+        "wartetAuf": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "unterziele": { "type": "integer", "minimum": 1 },
+        "fokus": { "const": true },
+        "meins": { "const": true },
+        "hauptziel": { "const": true },
+        "kinder": { "type": "array", "items": { "$ref": "#/definitions/karte" } }
+      }
+    }
+  }
+}
