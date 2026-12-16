@@ -1,0 +1,15 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "bereich": "firma",
+  "person": "alle",
+  "filter": { "bereich": false, "personen": [] },
+  "hauptbox": {
+    "titel": "Erledigt",
+    "erledigt": { "zustand": "leer" },
+    "erklaerung": "0 von 0 erledigt",
+    "zaehler": { "moeglich": 0, "wartet": 0, "erledigt": 0 },
+    "meineOffenen": { "zustand": "leer" },
+    "frist": { "zustand": "leer" }
+  },
+  "ziele": []
+}

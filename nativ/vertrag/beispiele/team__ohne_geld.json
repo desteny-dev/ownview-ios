@@ -1,0 +1,91 @@
+{
+  "hauptbox": {
+    "titel": "Heute da",
+    "da": {
+      "zustand": "wert",
+      "wert": 1,
+      "text": "1"
+    },
+    "von": {
+      "zustand": "wert",
+      "wert": 3,
+      "text": "3"
+    },
+    "text": {
+      "zustand": "wert",
+      "text": "1 von 3"
+    },
+    "fehlt": {
+      "zustand": "wert",
+      "text": "2 nicht da"
+    },
+    "eingang": null
+  },
+  "personen": [
+    {
+      "kennung": "jakob",
+      "name": "Jakob Stein",
+      "kurzName": "Jakob S.",
+      "position": "Inhaber",
+      "orte": [
+        {
+          "abteilung": null,
+          "rolle": "Inhaber"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "da"
+      },
+      "zeit": {
+        "zustand": "wert",
+        "text": "seit 10:32 da"
+      },
+      "eingeladen": false,
+      "ich": false
+    },
+    {
+      "kennung": "anna",
+      "name": "Anna Berger",
+      "kurzName": "Anna B.",
+      "position": "Mitarbeitende",
+      "orte": [
+        {
+          "abteilung": null,
+          "rolle": "Mitglied"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "nicht da"
+      },
+      "zeit": {
+        "zustand": "leer"
+      },
+      "eingeladen": false,
+      "ich": true
+    },
+    {
+      "kennung": "nora",
+      "name": "Nora Kern",
+      "kurzName": "Nora K.",
+      "position": "Mitarbeitende",
+      "orte": [
+        {
+          "abteilung": null,
+          "rolle": "Mitarbeitende"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "nicht da"
+      },
+      "zeit": {
+        "zustand": "leer"
+      },
+      "eingeladen": false,
+      "ich": false
+    }
+  ],
+  "abteilungen": []
+}
