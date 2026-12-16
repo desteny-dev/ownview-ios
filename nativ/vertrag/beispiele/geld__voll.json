@@ -1,0 +1,21 @@
+{
+  "kapital": { "zustand": "wert", "wert": 597750, "text": "5.977,50 €" },
+  "schulden": { "zustand": "wert", "wert": 48300, "text": "483,00 €" },
+  "zeitraeume": {
+    "woche": {
+      "einnahmen": { "zustand": "wert", "wert": 120000, "text": "+1.200,00 €" },
+      "ausgaben": { "zustand": "wert", "wert": -31000, "text": "−310,00 €" },
+      "differenz": { "zustand": "wert", "wert": 89000, "text": "+890,00 €" }
+    },
+    "monat": {
+      "einnahmen": { "zustand": "wert", "wert": 822000, "text": "+8.220,00 €" },
+      "ausgaben": { "zustand": "wert", "wert": -165550, "text": "−1.655,50 €" },
+      "differenz": { "zustand": "wert", "wert": 656450, "text": "+6.564,50 €" }
+    },
+    "jahr": {
+      "einnahmen": { "zustand": "wert", "wert": 4138000, "text": "+41.380,00 €" },
+      "ausgaben": { "zustand": "wert", "wert": -1290540, "text": "−12.905,40 €" },
+      "differenz": { "zustand": "wert", "wert": 2847460, "text": "+28.474,60 €" }
+    }
+  }
+}

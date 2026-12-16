@@ -1,0 +1,578 @@
+import SwiftUI
+import UIKit
+
+// Alle Farben, Schriften, Abstände, Ecken, Maße und Dauern der App aus `nativ/VORGABE.md` (Version 1, Abschnitte 3 bis 5 und 10).
+// Nirgends sonst im Code steht eine Farbe oder eine Schriftgröße.
+// Die Farbwerte sind aus `app/gestaltung.css` und `app/palette.ts` übernommen; `nativ/werkzeug/farben_gleich.mjs` vergleicht sie,
+// `nativ/werkzeug/kontrast.mjs` rechnet jedes Paar aus `Werte.textPaare`. Deshalb stehen die Töne in einer festen Form:
+// `case .name: return (0xRR, 0xGG, 0xBB)` je Zeile. Diese Form nicht ändern, sonst finden die Werkzeuge die Werte nicht.
+
+// MARK: - System-Farben (Grund und Text)
+
+/// Grund und Text sind Systemfarben von Apple (VORGABE §3 „Grund und Text“).
+enum Farbe: String, CaseIterable, Sendable {
+    /// Hintergrund gruppiert: hell #F2F2F7, dunkel #000000.
+    case hintergrund
+    /// Karte (zweite Ebene, gruppiert): hell #FFFFFF, dunkel #1C1C1E. Auch der Grund der Felder in der Hauptbox.
+    case karte
+    /// Text (System label).
+    case text
+    /// Nebentext. Dunkel: System secondaryLabel. Hell: #3C3C43 mit 80 % statt 60 % Deckung,
+    /// weil 60 % auf Weiß nur 3,4 : 1 ergibt (wie in Cutr; steht im Bericht).
+    case nebentext
+    /// Trennlinie (System separator).
+    case trennlinie
+
+    var ui: UIColor {
+        switch self {
+        case .hintergrund:
+            return UIColor.systemGroupedBackground
+        case .karte:
+            return UIColor.secondarySystemGroupedBackground
+        case .text:
+            return UIColor.label
+        case .nebentext:
+            return UIColor { merkmale in
+                if merkmale.userInterfaceStyle == .dark {
+                    return UIColor.secondaryLabel.resolvedColor(with: merkmale)
+                }
+                return UIColor(red: 60 / 255, green: 60 / 255, blue: 67 / 255, alpha: 0.8)
+            }
+        case .trennlinie:
+            return UIColor.separator
+        }
+    }
+
+    var wert: Color { Color(uiColor: ui) }
+}
+
+// MARK: - Farben der Bereiche und Zustände
+
+/// Bereiche (Blau, Violett, Gold, Dunkelgrün) und Zustände (Grün, Rot, Orange, Grau) aus VORGABE §3, je hell und dunkel.
+/// Quelle: `--<name>-flaeche`, `--<name>-schrift`, `--<name>-zart` in `app/gestaltung.css`.
+enum BereichFarbe: String, CaseIterable, Sendable {
+    /// Zeit und Kalender.
+    case blau
+    /// Ziele.
+    case violett
+    /// Geld.
+    case gold
+    /// „jetzt möglich“.
+    case orange
+    /// Team.
+    case dunkelgruen
+    /// erledigt, Einnahme, „da“.
+    case gruen
+    /// wartet, Ausgabe.
+    case rot
+    /// aus, niemand da.
+    case grau
+
+    var flaecheHell: (Int, Int, Int) {
+        switch self {
+        case .blau: return (0x00, 0x7A, 0xFF)
+        case .violett: return (0xA2, 0x4E, 0xD8)
+        case .gold: return (0xF5, 0xA3, 0x00)
+        case .orange: return (0xFF, 0x6A, 0x00)
+        case .dunkelgruen: return (0x2E, 0x9E, 0x5B)
+        case .gruen: return (0x34, 0xC7, 0x59)
+        case .rot: return (0xFF, 0x3B, 0x30)
+        case .grau: return (0xA1, 0xA1, 0xA1)
+        }
+    }
+
+    var flaecheDunkel: (Int, Int, Int) {
+        switch self {
+        case .blau: return (0x0A, 0x84, 0xFF)
+        case .violett: return (0xBF, 0x5A, 0xF2)
+        case .gold: return (0xFF, 0xB0, 0x20)
+        case .orange: return (0xFF, 0x7A, 0x1A)
+        case .dunkelgruen: return (0x3D, 0xBA, 0x6C)
+        case .gruen: return (0x30, 0xD1, 0x58)
+        case .rot: return (0xFF, 0x45, 0x3A)
+        case .grau: return (0x6E, 0x6E, 0x6E)
+        }
+    }
+
+    var schriftHell: (Int, Int, Int) {
+        switch self {
+        case .blau: return (0x0A, 0x5A, 0xC0)
+        case .violett: return (0x7A, 0x37, 0xAD)
+        case .gold: return (0x80, 0x55, 0x00)
+        case .orange: return (0x9F, 0x3F, 0x00)
+        case .dunkelgruen: return (0x1A, 0x6B, 0x3D)
+        case .gruen: return (0x1A, 0x6B, 0x33)
+        case .rot: return (0xB2, 0x26, 0x1E)
+        case .grau: return (0x5E, 0x5E, 0x5E)
+        }
+    }
+
+    var schriftDunkel: (Int, Int, Int) {
+        switch self {
+        case .blau: return (0x7C, 0xB8, 0xFF)
+        case .violett: return (0xDC, 0xB6, 0xF7)
+        case .gold: return (0xFF, 0xC9, 0x4D)
+        case .orange: return (0xFF, 0xA0, 0x60)
+        case .dunkelgruen: return (0x8F, 0xDC, 0xA5)
+        case .gruen: return (0x6F, 0xDC, 0x8C)
+        case .rot: return (0xFF, 0x97, 0x90)
+        case .grau: return (0xB3, 0xB3, 0xB3)
+        }
+    }
+
+    var zartHell: (Int, Int, Int) {
+        switch self {
+        case .blau: return (0xC8, 0xE0, 0xFF)
+        case .violett: return (0xED, 0xD6, 0xF6)
+        case .gold: return (0xF1, 0xDB, 0xBA)
+        case .orange: return (0xFA, 0xD7, 0xC0)
+        case .dunkelgruen: return (0xC3, 0xE6, 0xCE)
+        case .gruen: return (0xC6, 0xE6, 0xCB)
+        case .rot: return (0xFF, 0xD4, 0xCF)
+        case .grau: return (0xDE, 0xDE, 0xDE)
+        }
+    }
+
+    var zartDunkel: (Int, Int, Int) {
+        switch self {
+        case .blau: return (0x2D, 0x43, 0x5E)
+        case .violett: return (0x4F, 0x3A, 0x57)
+        case .gold: return (0x52, 0x3E, 0x1E)
+        case .orange: return (0x5A, 0x3B, 0x25)
+        case .dunkelgruen: return (0x26, 0x48, 0x33)
+        case .gruen: return (0x29, 0x48, 0x30)
+        case .rot: return (0x5E, 0x38, 0x34)
+        case .grau: return (0x42, 0x42, 0x42)
+        }
+    }
+
+    /// Satte Fläche (Ring, Rand „da“, Tab-Farbe).
+    var flaeche: UIColor { wechselnd(flaecheHell, flaecheDunkel) }
+    /// Schrift in der Farbe des Bereichs (Kachel-Titel, Wert im Feld).
+    var schrift: UIColor { wechselnd(schriftHell, schriftDunkel) }
+    /// Zarter Grund einer Kachel.
+    var zart: UIColor { wechselnd(zartHell, zartDunkel) }
+    /// Grund des Hauptknopfs in einer Kachel: die helle Schrift-Farbe, in hell und dunkel gleich, mit weißer Schrift.
+    /// Weiß auf der satten Fläche (#007AFF) hielte nur 4,0 : 1 (steht im Bericht).
+    var knopf: UIColor { rgb(schriftHell) }
+}
+
+// MARK: - Hauptbox
+
+/// Verläufe der Hauptbox (VORGABE §3), in hell und dunkel gleich, schräg von oben links nach unten rechts.
+enum HauptboxVerlauf: String, CaseIterable, Sendable {
+    case start
+    case kalender
+    case ziele
+    case geld
+    case team
+
+    var stufen: [(Int, Int, Int)] {
+        switch self {
+        case .start: return [(0x30, 0x30, 0x2E), (0x3E, 0x3E, 0x38)]
+        case .kalender: return [(0x08, 0x65, 0xC5), (0x09, 0x6D, 0xD3), (0x0A, 0x70, 0xE0)]
+        case .ziele: return [(0x8F, 0x3E, 0xC5), (0x9A, 0x45, 0xCF), (0xA5, 0x4B, 0xD9)]
+        case .geld: return [(0xEE, 0x98, 0x00), (0xF6, 0xAA, 0x0F), (0xFF, 0xC2, 0x3D)]
+        case .team: return [(0x14, 0x6A, 0x36), (0x1A, 0x78, 0x41), (0x1F, 0x83, 0x49)]
+        }
+    }
+
+    /// Stellen der Stufen von 0 bis 1 (Team wie im Web-Code: 0, 0,55, 1).
+    var stellen: [CGFloat] {
+        switch self {
+        case .start: return [0, 1]
+        case .team: return [0, 0.55, 1]
+        case .kalender, .ziele, .geld: return [0, 0.5, 1]
+        }
+    }
+
+    /// Geld trägt Schwarz (`--auf-hell`), alle anderen Weiß.
+    var schriftIstSchwarz: Bool { self == .geld }
+
+    /// Schrift auf dem Verlauf.
+    var schrift: UIColor { schriftIstSchwarz ? rgb(FesteFarbe.aufHell) : rgb(FesteFarbe.aufTinte) }
+
+    /// Nebentext auf dem Verlauf: auf Start Weiß 64 % (`--auf-tinte-2`), sonst wie die Schrift.
+    var nebenschrift: UIColor {
+        if self == .start {
+            return rgb(FesteFarbe.aufTinte).withAlphaComponent(FesteFarbe.aufTinte2Deckung)
+        }
+        return schrift
+    }
+
+    var verlauf: LinearGradient {
+        let farben = stufen.map { Color(uiColor: rgb($0)) }
+        let punkte = zip(farben, stellen).map { Gradient.Stop(color: $0.0, location: $0.1) }
+        return LinearGradient(stops: punkte, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+}
+
+// MARK: - Feste Farben
+
+/// Farben ohne Modus (VORGABE §3 und §7).
+enum FesteFarbe {
+    /// Stopp-Fläche (`--stopp`), Schrift weiß.
+    static let stopp = (0xC6, 0x28, 0x28)
+    /// Hinweis-Zähler (`--hinweis-rot`), Schrift weiß.
+    static let hinweis = (0xD7, 0x00, 0x15)
+    /// Blaue Schrift auf der weißen Stopp-Pille (`--blau-auf-weiss`).
+    static let blauAufWeiss = (0x0A, 0x5B, 0xC2)
+    /// Schrift auf hellem Verlauf (`--auf-hell`).
+    static let aufHell = (0x00, 0x00, 0x00)
+    /// Schrift auf Tinte und farbigen Verläufen (`--auf-tinte`).
+    static let aufTinte = (0xFF, 0xFF, 0xFF)
+    /// Deckung des Nebentexts auf Tinte (`--auf-tinte-2`: rgba(255,255,255,.64)).
+    static let aufTinte2Deckung: CGFloat = 0.64
+    /// Weiß (Schrift auf Knöpfen und Stopp, Grund der Stopp-Pille).
+    static let weiss = (0xFF, 0xFF, 0xFF)
+    /// Schwarz (Buchstabe im Logo heller Firmenfarben).
+    static let schwarz = (0x00, 0x00, 0x00)
+}
+
+// MARK: - Firmenfarben
+
+/// Firmenfarben aus `app/palette.ts`, Reihenfolge wie dort. 15 stehen zur Wahl, 5 sind ausgeblendet, werden aber richtig gezeigt.
+/// Die Farbe einer Firma kommt als Hex-Wert vom Server (`FirmenFarbe.ton(hex:)`).
+enum FirmenFarbe: String, CaseIterable, Sendable {
+    case rot, orange, bernstein, gold, gelb, limette, gruen, smaragd, minze, tuerkis
+    case cyan, himmel, blau, indigo, lila, magenta, rosa, rubin, braun, grau
+
+    var ton: (Int, Int, Int) {
+        switch self {
+        case .rot: return (0xF5, 0x2F, 0x39)
+        case .orange: return (0xFC, 0x6D, 0x14)
+        case .bernstein: return (0xF7, 0x97, 0x18)
+        case .gold: return (0xF4, 0xBA, 0x1C)
+        case .gelb: return (0xE0, 0xD3, 0x1E)
+        case .limette: return (0xA1, 0xD2, 0x1C)
+        case .gruen: return (0x1A, 0xC6, 0x3C)
+        case .smaragd: return (0x1B, 0xC4, 0x90)
+        case .minze: return (0x1C, 0xC4, 0xB5)
+        case .tuerkis: return (0x1B, 0xBD, 0xCC)
+        case .cyan: return (0x17, 0xA7, 0xD2)
+        case .himmel: return (0x12, 0x8D, 0xDA)
+        case .blau: return (0x32, 0x66, 0xFB)
+        case .indigo: return (0x6C, 0x4C, 0xEF)
+        case .lila: return (0x95, 0x3E, 0xDD)
+        case .magenta: return (0xC6, 0x42, 0xD0)
+        case .rosa: return (0xE1, 0x37, 0xA8)
+        case .rubin: return (0xEC, 0x27, 0x73)
+        case .braun: return (0x9F, 0x64, 0x3A)
+        case .grau: return (0x82, 0x86, 0x8E)
+        }
+    }
+
+    /// Ausgeblendet (`PALETTE_AUSGEBLENDET`): richtig gezeigt, nicht zur Wahl.
+    static let ausgeblendet: [FirmenFarbe] = [.bernstein, .smaragd, .tuerkis, .cyan, .magenta]
+
+    /// Die 15 Farben zur Wahl, in der Reihenfolge von `app/palette.ts`.
+    static var angeboten: [FirmenFarbe] { allCases.filter { !ausgeblendet.contains($0) } }
+
+    /// Ton aus einem Hex-Wert „#rrggbb“ (so liefert der Server die Firmenfarbe). Ungültig: nil.
+    static func ton(hex: String) -> (Int, Int, Int)? {
+        var zeichen = hex.trimmingCharacters(in: .whitespaces)
+        if zeichen.hasPrefix("#") {
+            zeichen.removeFirst()
+        }
+        guard zeichen.count == 6, let zahl = Int(zeichen, radix: 16) else {
+            return nil
+        }
+        let rot = (zahl >> 16) & 0xFF
+        let gruen = (zahl >> 8) & 0xFF
+        let blau = zahl & 0xFF
+        return (rot, gruen, blau)
+    }
+}
+
+// MARK: - Deckung
+
+/// Durchscheinende Flächen (keine Schrift; die Schrift-Paare stehen in `Werte.textPaare`).
+enum Deckung {
+    /// Spur des Rings unter dem Fortschritt (Fläche des Bereichs).
+    static let ringSpur: CGFloat = 0.22
+    /// Grauer Platzhalter auf einem Verlauf (Schrift-Farbe des Verlaufs).
+    static let platzhalterAufVerlauf: CGFloat = 0.24
+}
+
+// MARK: - Hilfen
+
+/// Farbe aus einem Ton (0 bis 255 je Kanal).
+func rgb(_ ton: (Int, Int, Int)) -> UIColor {
+    UIColor(red: CGFloat(ton.0) / 255, green: CGFloat(ton.1) / 255, blue: CGFloat(ton.2) / 255, alpha: 1)
+}
+
+extension UIColor {
+    /// Dieselbe Farbe für SwiftUI.
+    var farbe: Color { Color(uiColor: self) }
+}
+
+/// Farbe, die mit dem Modus wechselt.
+func wechselnd(_ hell: (Int, Int, Int), _ dunkel: (Int, Int, Int)) -> UIColor {
+    let hellFarbe = rgb(hell)
+    let dunkelFarbe = rgb(dunkel)
+    return UIColor { merkmale in
+        merkmale.userInterfaceStyle == .dark ? dunkelFarbe : hellFarbe
+    }
+}
+
+// MARK: - Schrift
+
+/// Schrift-Stufen (VORGABE §4). SF Pro, Ziffern gleich breit, wächst mit der Schriftgröße des Nutzers (`.schrift(_:)`).
+enum Schrift: String, CaseIterable, Sendable {
+    /// Die eine Zahl in der Hauptbox, 50 fett.
+    case riesig
+    /// Seiten-Titel 34 fett.
+    case titel
+    /// Blatt-Titel 22 fett.
+    case blattTitel
+    /// Zahl in einer Kachel, 30 fett.
+    case zahl
+    /// Kachel-Titel, Zeilen-Titel, Knopf: 17 halbfett.
+    case kopf
+    /// Fließtext, Zeilen: 17.
+    case text
+    /// Eingabefelder 16.
+    case eingabe
+    /// Beschriftung in Feldern, Pillen: 15 halbfett.
+    case neben
+    /// Nebentext 13 halbfett.
+    case kleinFett
+    /// Nebentext 13.
+    case klein
+
+    var groesse: CGFloat {
+        switch self {
+        case .riesig: return 50
+        case .titel: return 34
+        case .blattTitel: return 22
+        case .zahl: return 30
+        case .kopf, .text: return 17
+        case .eingabe: return 16
+        case .neben: return 15
+        case .kleinFett, .klein: return 13
+        }
+    }
+
+    var gewicht: Font.Weight {
+        switch self {
+        case .riesig, .titel, .blattTitel, .zahl: return .bold
+        case .kopf, .neben, .kleinFett: return .semibold
+        case .text, .eingabe, .klein: return .regular
+        }
+    }
+
+    /// Text-Stil, mit dem die Größe wächst.
+    var stil: Font.TextStyle {
+        switch self {
+        case .riesig, .titel: return .largeTitle
+        case .blattTitel: return .title2
+        case .zahl: return .title
+        case .kopf: return .headline
+        case .text: return .body
+        case .eingabe: return .callout
+        case .neben: return .subheadline
+        case .kleinFett, .klein: return .footnote
+        }
+    }
+}
+
+/// Setzt eine Schrift-Stufe; die Größe wächst mit der Schrift-Einstellung des iPhones.
+struct SchriftStufe: ViewModifier {
+    let stufe: Schrift
+    @ScaledMetric private var groesse: CGFloat
+
+    init(stufe: Schrift) {
+        self.stufe = stufe
+        _groesse = ScaledMetric(wrappedValue: stufe.groesse, relativeTo: stufe.stil)
+    }
+
+    func body(content: Content) -> some View {
+        content.font(Font.system(size: groesse, weight: stufe.gewicht).monospacedDigit())
+    }
+}
+
+extension View {
+    /// Schrift-Stufe aus `Schrift`.
+    func schrift(_ stufe: Schrift) -> some View {
+        modifier(SchriftStufe(stufe: stufe))
+    }
+}
+
+// MARK: - Abstände, Ecken, Maße
+
+/// Abstände nur 2 · 4 · 8 · 12 · 16 · 20 · 24 · 32 (VORGABE §5).
+enum Abstand {
+    static let s2: CGFloat = 2
+    static let s4: CGFloat = 4
+    static let s8: CGFloat = 8
+    /// Zwischen Kacheln.
+    static let s12: CGFloat = 12
+    /// Innenrand von Kachel und Karte.
+    static let s16: CGFloat = 16
+    /// Seitenrand.
+    static let s20: CGFloat = 20
+    static let s24: CGFloat = 24
+    /// Zwischen Bereichen.
+    static let s32: CGFloat = 32
+
+    static let seitenRand: CGFloat = s20
+    static let innenRand: CGFloat = s16
+    static let zwischenKacheln: CGFloat = s12
+    static let zwischenBereichen: CGFloat = s32
+}
+
+/// Ecken (VORGABE §5). Pille und Knopf sind rund (Kapsel).
+enum Ecke {
+    static let hauptbox: CGFloat = 36
+    static let kachel: CGFloat = 28
+    static let karte: CGFloat = 24
+    static let feld: CGFloat = 20
+    /// Logo: 28 % der Kante.
+    static let logoAnteil: CGFloat = 0.28
+}
+
+/// Maße (VORGABE §5 und §7).
+enum Mass {
+    /// Tippfläche mindestens 44 × 44.
+    static let tippMin: CGFloat = 44
+    /// Zeile mindestens 52 hoch.
+    static let zeile: CGFloat = 52
+    /// Hauptknopf: Kapsel 50 hoch.
+    static let knopf: CGFloat = 50
+    /// Kleiner Knopf in einer Kachel: Kapsel 44 hoch.
+    static let knopfKlein: CGFloat = 44
+    /// Pille (Filter, Zeitraum) 36 hoch, Tippfläche 44.
+    static let pille: CGFloat = 36
+    /// Eine Zeile des Kachel-Rasters.
+    static let kachelZeile: CGFloat = 128
+    /// Hohe Kachel: 2 Zeilen und der Abstand dazwischen.
+    static let kachelHoch: CGFloat = 268
+    /// Runder Knopf mit Wort darunter.
+    static let rundKnopf: CGFloat = 56
+    /// Haarlinie.
+    static let haarlinie: CGFloat = 0.5
+    /// Personen-Kreis in einer Kachel.
+    static let personKreis: CGFloat = 40
+    /// Rand des Personen-Kreises („da“ grün, sonst grau).
+    static let personRand: CGFloat = 2.5
+    /// Firmen-Logo in der Pille im Kopf.
+    static let logoKopf: CGFloat = 26
+    /// Längster Firmen-Name in der Pille im Kopf (länger: gekürzt). Auf schmalen iPhones (`schmalBis`) kürzer,
+    /// damit Pille, „+“, Verlauf und Konto in eine Zeile passen.
+    static let firmenNameMax: CGFloat = 170
+    static let firmenNameSchmal: CGFloat = 104
+    /// Bis zu dieser Fensterbreite gilt ein iPhone als schmal (375 ja, 428 und 440 nein).
+    static let schmalBis: CGFloat = 400
+    /// Firmen-Logo im Menü.
+    static let logoMenue: CGFloat = 24
+    /// Konto-Kreis im Kopf.
+    static let kontoKreis: CGFloat = 32
+    /// Ring in der Kachel „Hauptziel“.
+    static let ring: CGFloat = 88
+    /// Strich des Rings.
+    static let ringStrich: CGFloat = 10
+    /// Kleiner Ring in der Hauptbox „Erledigt“.
+    static let ringKlein: CGFloat = 44
+    /// Strich des kleinen Rings.
+    static let ringKleinStrich: CGFloat = 6
+    /// Platzhalter (lädt): die große Zahl, eine Zahl, eine Zeile Text.
+    static let platzhalterRiesig = CGSize(width: 140, height: 48)
+    static let platzhalterZahl = CGSize(width: 88, height: 28)
+    static let platzhalterText = CGSize(width: 96, height: 14)
+    /// Kalenderblatt in der Hauptbox.
+    static let kalenderBlatt: CGFloat = 64
+    /// ✕ im Kopf eines Blatts (Glas-Kreis).
+    static let blattSchliessen: CGFloat = 44
+}
+
+// MARK: - Bewegung
+
+/// Dauern (VORGABE §10). Nichts dauert länger als 0,6 s.
+enum Dauer {
+    static let tippen: Double = 0.22
+    static let wechseln: Double = 0.32
+    static let aufklappen: Double = 0.40
+    static let ueberlagerung: Double = 0.42
+    static let wachsen: Double = 0.60
+    /// Mit „Bewegung reduzieren“: nur Überblenden.
+    static let reduziert: Double = 0.2
+}
+
+// MARK: - Prüf-Paare
+
+enum Werte {
+    /// Ein Paar aus Schrift und Grund. Die Schrift darf durchscheinen; sie wird für die Prüfung auf den Grund gemischt.
+    struct TextPaar {
+        let name: String
+        let text: UIColor
+        let grund: UIColor
+    }
+
+    /// Jedes Paar aus Schrift und Grund, das die App zeigt. Prüfung: mindestens 4,5 : 1 in hell und dunkel
+    /// (`OwnViewTests/KontrastTests.swift` und `nativ/werkzeug/kontrast.mjs`, das dieselben Regeln nachbildet).
+    static var textPaare: [TextPaar] {
+        var paare: [TextPaar] = []
+        for grund in [Farbe.hintergrund, Farbe.karte] {
+            for text in [Farbe.text, Farbe.nebentext] {
+                paare.append(TextPaar(name: "\(text.rawValue) auf \(grund.rawValue)", text: text.ui, grund: grund.ui))
+            }
+        }
+        for bereich in BereichFarbe.allCases {
+            let name = bereich.rawValue
+            paare.append(TextPaar(name: "\(name) schrift auf zart", text: bereich.schrift, grund: bereich.zart))
+            paare.append(TextPaar(name: "text auf \(name) zart", text: Farbe.text.ui, grund: bereich.zart))
+            paare.append(TextPaar(name: "\(name) schrift auf karte", text: bereich.schrift, grund: Farbe.karte.ui))
+            paare.append(TextPaar(name: "\(name) schrift auf hintergrund", text: bereich.schrift, grund: Farbe.hintergrund.ui))
+            paare.append(TextPaar(name: "weiss auf \(name) knopf", text: rgb(FesteFarbe.weiss), grund: bereich.knopf))
+        }
+        for verlauf in HauptboxVerlauf.allCases {
+            for (nummer, stufe) in verlauf.stufen.enumerated() {
+                let grund = rgb(stufe)
+                paare.append(TextPaar(name: "schrift auf \(verlauf.rawValue) \(nummer)", text: verlauf.schrift, grund: grund))
+                paare.append(TextPaar(name: "nebenschrift auf \(verlauf.rawValue) \(nummer)", text: verlauf.nebenschrift, grund: grund))
+            }
+        }
+        paare.append(TextPaar(name: "weiss auf stopp", text: rgb(FesteFarbe.weiss), grund: rgb(FesteFarbe.stopp)))
+        paare.append(TextPaar(name: "weiss auf hinweis", text: rgb(FesteFarbe.weiss), grund: rgb(FesteFarbe.hinweis)))
+        paare.append(TextPaar(name: "blauAufWeiss auf weiss", text: rgb(FesteFarbe.blauAufWeiss), grund: rgb(FesteFarbe.weiss)))
+        for farbe in FirmenFarbe.allCases {
+            let buchstabe = Werte.logoSchriftIstWeiss(farbe.ton) ? FesteFarbe.weiss : FesteFarbe.schwarz
+            paare.append(TextPaar(name: "logo auf \(farbe.rawValue)", text: rgb(buchstabe), grund: rgb(farbe.ton)))
+        }
+        return paare
+    }
+
+    /// Relative Helligkeit nach WCAG (Schwelle 0,04045 wie in `kontrast.mjs`).
+    static func helligkeit(_ ton: (Int, Int, Int)) -> Double {
+        let r = linear(ton.0)
+        let g = linear(ton.1)
+        let b = linear(ton.2)
+        let rot = 0.2126 * r
+        let gruen = 0.7152 * g
+        let blau = 0.0722 * b
+        return rot + gruen + blau
+    }
+
+    private static func linear(_ kanal: Int) -> Double {
+        let wert = Double(kanal) / 255
+        if wert <= 0.04045 {
+            return wert / 12.92
+        }
+        return pow((wert + 0.055) / 1.055, 2.4)
+    }
+
+    /// Kontrast zweier Töne (1 bis 21).
+    static func kontrast(_ a: (Int, Int, Int), _ b: (Int, Int, Int)) -> Double {
+        let hellA = helligkeit(a)
+        let hellB = helligkeit(b)
+        let oben = max(hellA, hellB) + 0.05
+        let unten = min(hellA, hellB) + 0.05
+        return oben / unten
+    }
+
+    /// Weiß oder Schwarz auf einer Firmenfarbe: was mehr Kontrast hat (Regel wie `kontrastVon` in `app/palette.ts`).
+    /// Nur für die Prüfung; die App nimmt `logoSchrift` aus den Daten.
+    static func logoSchriftIstWeiss(_ ton: (Int, Int, Int)) -> Bool {
+        kontrast(ton, FesteFarbe.weiss) >= kontrast(ton, FesteFarbe.schwarz)
+    }
+}

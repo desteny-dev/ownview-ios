@@ -1,0 +1,31 @@
+{
+  "firma": { "kennung": "sonnwend", "name": "Atelier Sonnwend" },
+  "stand": "2026-11-18T11:00:00.000Z",
+  "kacheln": { "hauptbox": "beitrag", "zeit": true, "geld": true, "hauptziel": true, "zeitErfassen": true, "geradeDa": true, "heuteMachbar": true },
+  "hauptbox": { "art": "beitrag", "titel": "Mein Beitrag", "zahl": { "zustand": "wert", "wert": 0, "text": "0 %" } },
+  "beitrag": { "zustand": "wert", "wert": 0, "text": "0 %" },
+  "zeitMonatName": { "zustand": "wert", "text": "Nov." },
+  "zeitMonat": { "zustand": "wert", "wert": 0, "text": "0:00" },
+  "verfuegbar": { "zustand": "leer" },
+  "geldFeld": { "art": "verfuegbar", "titel": "Verfügbar", "betrag": { "zustand": "leer" } },
+  "hauptziel": {
+    "titel": { "zustand": "leer" },
+    "fortschritt": { "zustand": "leer" },
+    "naechsterTitel": { "zustand": "leer" },
+    "naechstesDatum": { "zustand": "leer" },
+    "naechsterAbstand": { "zustand": "leer" }
+  },
+  "zeitHeute": { "zustand": "wert", "wert": 0, "text": "0:00" },
+  "zeitHeuteText": { "zustand": "wert", "text": "Heute erfasst" },
+  "uhr": { "zustand": "aus" },
+  "gerade": {
+    "anzahl": { "zustand": "leer" },
+    "personen": [],
+    "aktive": 1
+  },
+  "heuteMachbar": {
+    "zustand": "leer",
+    "zeilen": [],
+    "anzahl": 0
+  }
+}

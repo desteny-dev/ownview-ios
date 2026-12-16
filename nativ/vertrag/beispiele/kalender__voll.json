@@ -1,0 +1,448 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "zeitraum": "monat",
+  "start": "2026-11-01",
+  "heute": "2026-11-18",
+  "person": "p-mwm0jc6t-43592-22",
+  "zeitraumText": "November",
+  "hauptbox": {
+    "titel": "Dieser Monat",
+    "zeit": {
+      "zustand": "wert",
+      "wert": 19800,
+      "text": "5:30"
+    },
+    "laeuft": {
+      "zustand": "leer"
+    },
+    "kapazitaet": {
+      "zustand": "leer"
+    },
+    "pruefen": {
+      "zustand": "leer"
+    },
+    "schnittTitel": "Ø Woche",
+    "schnitt": {
+      "zustand": "wert",
+      "wert": 9900,
+      "text": "2:45"
+    },
+    "naechsterTermin": {
+      "kennung": "g-mwm0jc6t-43592-30",
+      "datum": "2026-11-19",
+      "titel": "Playtest mit Freunden",
+      "ganztag": false,
+      "blattOben": "DO",
+      "blattTag": {
+        "zustand": "wert",
+        "wert": 19,
+        "text": "19"
+      },
+      "unter": "18:00 – 20:00 · morgen",
+      "wann": "Do 19. · 18:00"
+    }
+  },
+  "tage": [
+    {
+      "datum": "2026-11-01",
+      "tag": 1,
+      "wochentag": "So",
+      "datumText": "Sonntag, 1. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-02",
+      "tag": 2,
+      "wochentag": "Mo",
+      "datumText": "Montag, 2. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-03",
+      "tag": 3,
+      "wochentag": "Di",
+      "datumText": "Dienstag, 3. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-04",
+      "tag": 4,
+      "wochentag": "Mi",
+      "datumText": "Mittwoch, 4. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-05",
+      "tag": 5,
+      "wochentag": "Do",
+      "datumText": "Donnerstag, 5. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-06",
+      "tag": 6,
+      "wochentag": "Fr",
+      "datumText": "Freitag, 6. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-07",
+      "tag": 7,
+      "wochentag": "Sa",
+      "datumText": "Samstag, 7. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-08",
+      "tag": 8,
+      "wochentag": "So",
+      "datumText": "Sonntag, 8. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-09",
+      "tag": 9,
+      "wochentag": "Mo",
+      "datumText": "Montag, 9. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-10",
+      "tag": 10,
+      "wochentag": "Di",
+      "datumText": "Dienstag, 10. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-11",
+      "tag": 11,
+      "wochentag": "Mi",
+      "datumText": "Mittwoch, 11. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-12",
+      "tag": 12,
+      "wochentag": "Do",
+      "datumText": "Donnerstag, 12. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-13",
+      "tag": 13,
+      "wochentag": "Fr",
+      "datumText": "Freitag, 13. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-14",
+      "tag": 14,
+      "wochentag": "Sa",
+      "datumText": "Samstag, 14. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-15",
+      "tag": 15,
+      "wochentag": "So",
+      "datumText": "Sonntag, 15. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-16",
+      "tag": 16,
+      "wochentag": "Mo",
+      "datumText": "Montag, 16. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "wert",
+        "wert": 14400,
+        "text": "4:00"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-17",
+      "tag": 17,
+      "wochentag": "Di",
+      "datumText": "Dienstag, 17. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "wert",
+        "wert": 5400,
+        "text": "1:30"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-18",
+      "tag": 18,
+      "wochentag": "Mi",
+      "datumText": "Mittwoch, 18. Nov.",
+      "heute": true,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-19",
+      "tag": 19,
+      "wochentag": "Do",
+      "datumText": "Donnerstag, 19. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [
+        {
+          "kennung": "g-mwm0jc6t-43592-30",
+          "titel": "Playtest mit Freunden",
+          "zeit": "18:00 – 20:00",
+          "ganztag": false
+        }
+      ],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-20",
+      "tag": 20,
+      "wochentag": "Fr",
+      "datumText": "Freitag, 20. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-21",
+      "tag": 21,
+      "wochentag": "Sa",
+      "datumText": "Samstag, 21. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-22",
+      "tag": 22,
+      "wochentag": "So",
+      "datumText": "Sonntag, 22. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-23",
+      "tag": 23,
+      "wochentag": "Mo",
+      "datumText": "Montag, 23. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-24",
+      "tag": 24,
+      "wochentag": "Di",
+      "datumText": "Dienstag, 24. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-25",
+      "tag": 25,
+      "wochentag": "Mi",
+      "datumText": "Mittwoch, 25. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-26",
+      "tag": 26,
+      "wochentag": "Do",
+      "datumText": "Donnerstag, 26. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-27",
+      "tag": 27,
+      "wochentag": "Fr",
+      "datumText": "Freitag, 27. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-28",
+      "tag": 28,
+      "wochentag": "Sa",
+      "datumText": "Samstag, 28. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-29",
+      "tag": 29,
+      "wochentag": "So",
+      "datumText": "Sonntag, 29. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-11-30",
+      "tag": 30,
+      "wochentag": "Mo",
+      "datumText": "Montag, 30. Nov.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    }
+  ]
+}

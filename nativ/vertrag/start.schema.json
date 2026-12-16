@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ownview.app/vertrag/start.schema.json",
+  "title": "GET /api/app/v1/firmen/<id>/start",
+  "description": "Auftrag N2: alles, was die Seite Start zeigt, fertig gerechnet und geschrieben (dieselben Bausteine wie die Web-Seite Start). Die App rechnet nichts außer der laufenden Uhr (ab uhr.seit). Jeder Wert hat drei Zustände: wert (mit text), leer (es gibt nichts: Eingang „+“), unbekannt (noch nicht da). Ist eine Kachel für die Person aus (kacheln.<name> = false), steht ihr Wert auf unbekannt und die App zeigt die Kachel nicht.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["firma", "stand", "kacheln", "hauptbox", "beitrag", "zeitMonatName", "zeitMonat", "verfuegbar", "geldFeld", "hauptziel", "zeitHeute", "zeitHeuteText", "uhr", "gerade", "heuteMachbar"],
+  "properties": {
+    "firma": {
+      "type": "object", "additionalProperties": false, "required": ["kennung", "name"],
+      "properties": { "kennung": { "type": "string", "minLength": 1 }, "name": { "type": "string" } }
+    },
+    "stand": { "description": "Zeitpunkt der Rechnung (ISO 8601, UTC).", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$" },
+    "kacheln": {
+      "description": "Welche Teile die Seite zeigt (wie die Web-Seite: nach Recht, Bereichen der Firma und „nur über die Holding“).",
+      "type": "object", "additionalProperties": false,
+      "required": ["hauptbox", "zeit", "geld", "hauptziel", "zeitErfassen", "geradeDa", "heuteMachbar"],
+      "properties": {
+        "hauptbox": { "description": "Was die große Zahl oben ist; null: keine Hauptbox.", "enum": ["beitrag", "ziele", "geld", "hauptziel", null] },
+        "zeit": { "type": "boolean" }, "geld": { "type": "boolean" }, "hauptziel": { "type": "boolean" },
+        "zeitErfassen": { "type": "boolean" }, "geradeDa": { "type": "boolean" }, "heuteMachbar": { "type": "boolean" }
+      }
+    },
+    "hauptbox": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object", "additionalProperties": false, "required": ["art", "titel", "zahl"],
+          "properties": { "art": { "enum": ["beitrag", "ziele", "geld", "hauptziel"] }, "titel": { "type": "string" }, "zahl": { "$ref": "#/definitions/wert" } }
+        }
+      ]
+    },
+    "beitrag": { "description": "Mein Beitrag in Prozent (wert 0–100).", "$ref": "#/definitions/wert" },
+    "zeitMonatName": { "description": "Kurzer Monatsname im Feld „Zeit Nov.“.", "$ref": "#/definitions/wert" },
+    "zeitMonat": { "description": "Meine Zeit in diesem Monat; wert in Sekunden (ganze Minuten), text „79:15“.", "$ref": "#/definitions/wert" },
+    "verfuegbar": { "description": "Verfügbar in Cent, text „5.977,50 €“; leer: noch kein Startkontostand und nichts gebucht.", "$ref": "#/definitions/wert" },
+    "geldFeld": {
+      "description": "Das Geld-Feld unter der großen Zahl, so wie das Web es zeigt (Verfügbar, Ergebnis, Ausgelegt oder Schuldet dir); null: kein Feld.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object", "additionalProperties": false, "required": ["art", "titel", "betrag"],
+          "properties": { "art": { "enum": ["verfuegbar", "ergebnis", "ausgelegt", "schuldet"] }, "titel": { "type": "string" }, "betrag": { "$ref": "#/definitions/wert" } }
+        }
+      ]
+    },
+    "hauptziel": {
+      "type": "object", "additionalProperties": false,
+      "required": ["titel", "fortschritt", "naechsterTitel", "naechstesDatum", "naechsterAbstand"],
+      "properties": {
+        "kennung": { "type": "string" },
+        "titel": { "$ref": "#/definitions/wert" },
+        "fortschritt": { "description": "Ring: wert 0–100, text „31 %“.", "$ref": "#/definitions/wert" },
+        "naechsterTitel": { "description": "Als Nächstes: das erste offene Unterziel oder der erste offene Schritt.", "$ref": "#/definitions/wert" },
+        "naechstesDatum": { "description": "Frist des Hauptziels: das Datum („18. März 2027“, am Tag selbst „heute“).", "$ref": "#/definitions/wert" },
+        "naechsterAbstand": { "description": "Frist des Hauptziels: wie lange noch („in 4 Monaten“); ohne Frist die Plan-Ampel als Wort.", "$ref": "#/definitions/wert" },
+        "frist": { "$ref": "#/definitions/frist" },
+        "ampel": { "$ref": "#/definitions/pille" }
+      }
+    },
+    "zeitHeute": { "description": "Die Zahl in „Zeit erfassen“: läuft meine Uhr, die Zeit seit Start, sonst heute erfasst; wert in Sekunden.", "$ref": "#/definitions/wert" },
+    "zeitHeuteText": { "description": "„Heute erfasst“, „seit 09:30“ oder „Läuft in einer anderen Firma“.", "$ref": "#/definitions/wert" },
+    "uhr": {
+      "type": "object", "additionalProperties": false, "required": ["zustand"],
+      "properties": {
+        "zustand": { "enum": ["aus", "laeuft", "anderswo"] },
+        "seit": { "description": "Nur wenn sie läuft: Start (ISO 8601, UTC); die App zählt ab hier weiter.", "type": "string" }
+      }
+    },
+    "gerade": {
+      "type": "object", "additionalProperties": false, "required": ["anzahl", "personen", "aktive"],
+      "properties": {
+        "anzahl": { "description": "„2 von 6 da“; niemand da: wert 0, text „Niemand da“; leer: allein in der Firma (Eingang „+ Person“).", "$ref": "#/definitions/wert" },
+        "personen": { "description": "Nur wer gerade da ist, die eigene Person zuerst (vorname „Du“).", "type": "array", "items": { "$ref": "#/definitions/person" } },
+        "aktive": { "description": "Personen der Firma (ohne Archivierte).", "type": "integer", "minimum": 0 }
+      }
+    },
+    "heuteMachbar": {
+      "type": "object", "additionalProperties": false, "required": ["zustand", "zeilen", "anzahl"],
+      "properties": {
+        "zustand": { "$ref": "#/definitions/zustand" },
+        "zeilen": { "description": "Höchstens drei, das Dringende zuerst.", "type": "array", "maxItems": 3, "items": { "$ref": "#/definitions/machbar" } },
+        "anzahl": { "description": "Alle machbaren (ab 4 zeigt die Seite „Alle N anzeigen“).", "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "definitions": {
+    "zustand": { "enum": ["unbekannt", "leer", "wert"] },
+    "wert": {
+      "description": "Ein Wert mit drei Zuständen. wert: Zahl (falls es eine gibt) und fertiger text; leer und unbekannt ohne Zahl und Text.",
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["zustand", "text"],
+          "properties": { "zustand": { "const": "wert" }, "wert": { "type": "number" }, "text": { "type": "string" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["zustand"],
+          "properties": { "zustand": { "enum": ["leer", "unbekannt"] } }
+        }
+      ]
+    },
+    "frist": {
+      "type": "object", "additionalProperties": false, "required": ["datum", "noch", "ton"],
+      "properties": { "datum": { "type": "string" }, "noch": { "type": "string" }, "ton": { "enum": ["kritisch", "achtung", "neutral"] } }
+    },
+    "pille": {
+      "type": "object", "additionalProperties": false, "required": ["wort", "ton"],
+      "properties": { "wort": { "type": "string" }, "ton": { "enum": ["kritisch", "achtung"] } }
+    },
+    "person": {
+      "type": "object", "additionalProperties": false, "required": ["kennung", "name", "vorname", "kuerzel", "da"],
+      "properties": {
+        "kennung": { "type": "string" }, "name": { "type": "string" }, "vorname": { "type": "string" },
+        "kuerzel": { "type": "string", "minLength": 1 }, "da": { "type": "boolean" }, "ich": { "type": "boolean" }
+      }
+    },
+    "machbar": {
+      "type": "object", "additionalProperties": false, "required": ["kennung", "titel", "ziel", "dauer"],
+      "properties": {
+        "kennung": { "type": "string" }, "zielKennung": { "type": "string" },
+        "titel": { "type": "string" }, "ziel": { "type": "string" },
+        "dauer": { "description": "Geschätzte Restzeit („45 Min.“); leer, wenn nicht geschätzt.", "type": "string" },
+        "frist": { "$ref": "#/definitions/frist" },
+        "pille": { "$ref": "#/definitions/pille" }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ownview.app/vertrag/firmen.schema.json",
+  "title": "GET /api/app/v1/firmen",
+  "description": "Auftrag N2: die Firmen der angemeldeten Person für das Firmen-Menü (Name, Farbe, Kurzzeichen, Hinweis fürs Logo). „daten“ gibt es nur in den Beispiel-Dateien (welche Datei je Seite), der Server schickt es nicht.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["nutzer", "gewaehlt", "firmen"],
+  "properties": {
+    "nutzer": {
+      "type": "object", "additionalProperties": false, "required": ["name", "kuerzel"],
+      "properties": { "name": { "type": "string" }, "kuerzel": { "type": "string", "minLength": 1 } }
+    },
+    "gewaehlt": { "description": "Kennung der zuletzt gewählten Firma (wie im Web); null ohne Firma.", "type": ["string", "null"] },
+    "firmen": { "type": "array", "items": { "$ref": "#/definitions/firma" } }
+  },
+  "definitions": {
+    "firma": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kennung", "name", "farbe", "logo", "logoArt", "logoSchrift", "nurLesen"],
+      "properties": {
+        "kennung": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "farbe": { "description": "Firmenfarbe „#rrggbb“ (klein).", "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+        "logo": { "description": "Buchstabe(n) im Logo (erster Buchstabe oder zwei).", "type": "string", "minLength": 1, "maxLength": 8 },
+        "logoArt": { "description": "initiale, initialen, symbol (logoSymbol nennt es) oder bild (eigenes Bild; die App zeigt bis auf Weiteres den Buchstaben).", "enum": ["initiale", "initialen", "symbol", "bild"] },
+        "logoSymbol": { "type": "string" },
+        "logoSchrift": { "description": "Schrift auf der Firmenfarbe, dieselbe Grenze wie das Web (--auf-logo).", "enum": ["weiss", "schwarz"] },
+        "nurLesen": { "description": "Firma nur über die Holding sichtbar (nur lesen).", "type": "boolean" },
+        "holding": { "description": "Kennung der Holding, zu der die Firma als Tochter gehört. Fehlt bei Holdings und Einzelfirmen. Das Firmen-Menü gruppiert danach.", "type": "string", "minLength": 1 },
+        "daten": {
+          "description": "Nur Beispiel-Dateien: welche Datei je Seite.",
+          "type": "object", "additionalProperties": false, "required": ["start", "kalender", "ziele", "geld"],
+          "properties": { "start": { "type": "string" }, "kalender": { "type": "string" }, "ziele": { "type": "string" }, "geld": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
