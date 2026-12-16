@@ -66,18 +66,21 @@ final class Vorfuehrung: XCTestCase {
 
         // Kalender (N8): Wo stehen die Pille, im Menü „Woche“ und „Monat“, und der Termin? Der Termin Playtest Wool Moon
         // steht erst in der Woche (7. bis 13.12.) in der Liste; Tipp darauf öffnet die Seite „Termin“, ein Wisch vom linken
-        // Rand bringt zurück. Am Ende steht der Kalender wieder auf „Monat“.
+        // Rand bringt zurück. Am Ende steht der Kalender wieder auf „Monat“. Die Zeile über dem Raster ändert mit dem Zeitraum
+        // ihre Breite („Dezember“ gegen „7.12.2026 – 13.12.2026“), die Pille kann dabei in eine andere Zeile rutschen: Darum
+        // wird sie in der Woche (und das Menü „Monat“ darunter) ein zweites Mal gesucht.
         tippe(tabKalender, danach: 0.8)
         let kalenderZeitraum = knopf(Bedienkennung.kalenderPille)
         tippe(kalenderZeitraum, danach: 0.8)
         let woche = eintrag("Woche")
-        let monatKalender = eintrag("Monat")
         tippe(woche, danach: 0.8)
         let termin = knopf(Bedienkennung.kalenderTermin)
         tippe(termin, danach: 0.2)
         warteAufSeite(Bedienkennung.seiteTermin)
         zurueckWischen(danach: 0.8)
-        tippe(kalenderZeitraum, danach: 0.6)
+        let kalenderZeitraumWoche = knopf(Bedienkennung.kalenderPille)
+        tippe(kalenderZeitraumWoche, danach: 0.8)
+        let monatKalender = eintrag("Monat")
         tippe(monatKalender, danach: 0.6)
 
         // Geld: Wo steht die Pille, wo im Menü „Jahr“ und „Monat“?
@@ -115,7 +118,7 @@ final class Vorfuehrung: XCTestCase {
         tippe(woche, danach: 0.4)
         tippe(termin, danach: 0.8)
         zurueckWischen(danach: 0.5)
-        tippe(kalenderZeitraum, danach: 0.3)
+        tippe(kalenderZeitraumWoche, danach: 0.3)
         tippe(monatKalender, danach: 0.3)
         tippe(tabZiele, danach: 0.3)
         tippe(tabGeld, danach: 0.3)
