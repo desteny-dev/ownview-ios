@@ -1,0 +1,23 @@
+{
+  "beitrag": { "zustand": "wert", "wert": 0, "text": "0 %" },
+  "zeitMonatName": { "zustand": "wert", "text": "Nov." },
+  "zeitMonat": { "zustand": "wert", "wert": 0, "text": "0:00" },
+  "verfuegbar": { "zustand": "leer" },
+  "hauptziel": {
+    "titel": { "zustand": "leer" },
+    "fortschritt": { "zustand": "leer" },
+    "naechsterTitel": { "zustand": "leer" },
+    "naechstesDatum": { "zustand": "leer" },
+    "naechsterAbstand": { "zustand": "leer" }
+  },
+  "zeitHeute": { "zustand": "wert", "wert": 0, "text": "0:00" },
+  "zeitHeuteText": { "zustand": "wert", "text": "Heute erfasst" },
+  "gerade": {
+    "anzahl": { "zustand": "leer" },
+    "personen": []
+  },
+  "heuteMachbar": {
+    "zustand": "leer",
+    "zeilen": []
+  }
+}

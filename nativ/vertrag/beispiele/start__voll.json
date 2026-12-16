@@ -1,0 +1,30 @@
+{
+  "beitrag": { "zustand": "wert", "wert": 13, "text": "13 %" },
+  "zeitMonatName": { "zustand": "wert", "text": "Nov." },
+  "zeitMonat": { "zustand": "wert", "wert": 285300, "text": "79:15" },
+  "verfuegbar": { "zustand": "wert", "wert": 597750, "text": "5.977,50 €" },
+  "hauptziel": {
+    "titel": { "zustand": "wert", "text": "Spiel ‚Wool Moon‘" },
+    "fortschritt": { "zustand": "wert", "wert": 31, "text": "31 %" },
+    "naechsterTitel": { "zustand": "wert", "text": "Open World" },
+    "naechstesDatum": { "zustand": "wert", "text": "18. März 2027" },
+    "naechsterAbstand": { "zustand": "wert", "text": "in 4 Monaten" }
+  },
+  "zeitHeute": { "zustand": "wert", "wert": 0, "text": "0:00" },
+  "zeitHeuteText": { "zustand": "wert", "text": "Heute erfasst" },
+  "gerade": {
+    "anzahl": { "zustand": "wert", "wert": 2, "text": "2 von 6 da" },
+    "personen": [
+      { "kennung": "mia", "name": "Mia Hofer", "vorname": "Mia", "kuerzel": "MH", "da": true },
+      { "kennung": "leon", "name": "Leon Gruber", "vorname": "Leon", "kuerzel": "LG", "da": true }
+    ]
+  },
+  "heuteMachbar": {
+    "zustand": "wert",
+    "zeilen": [
+      { "kennung": "bosskampf", "titel": "Bosskampf testen", "ziel": "Spiel ‚Wool Moon‘", "dauer": "45 min" },
+      { "kennung": "trailer", "titel": "Trailer schneiden", "ziel": "Store-Seite", "dauer": "1 h" },
+      { "kennung": "shoptexte", "titel": "Shop-Texte schreiben", "ziel": "Store-Seite", "dauer": "30 min" }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "blattWochentag": { "zustand": "wert", "text": "DO" },
+  "blattTag": { "zustand": "wert", "wert": 19, "text": "19" },
+  "titel": { "zustand": "wert", "text": "Playtest mit Freunden" },
+  "zeile": { "zustand": "wert", "text": "Do., 19. Nov. · 18:00 bis 20:00" },
+  "monat": { "zustand": "wert", "text": "Nov." },
+  "person": { "kennung": "anna", "name": "Anna Berger", "vorname": "Anna", "kuerzel": "AB", "da": true }
+}

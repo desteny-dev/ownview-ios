@@ -1,0 +1,9 @@
+{
+  "erledigt": { "zustand": "wert", "wert": 33, "text": "33 %" },
+  "meineOffenen": { "zustand": "wert", "wert": 2, "text": "2" },
+  "personen": [
+    { "kennung": "anna", "name": "Anna Berger", "vorname": "Anna", "kuerzel": "AB", "da": true },
+    { "kennung": "mia", "name": "Mia Hofer", "vorname": "Mia", "kuerzel": "MH", "da": true },
+    { "kennung": "leon", "name": "Leon Gruber", "vorname": "Leon", "kuerzel": "LG", "da": true }
+  ]
+}

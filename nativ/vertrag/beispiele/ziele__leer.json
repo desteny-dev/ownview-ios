@@ -1,0 +1,7 @@
+{
+  "erledigt": { "zustand": "leer" },
+  "meineOffenen": { "zustand": "leer" },
+  "personen": [
+    { "kennung": "anna", "name": "Anna Berger", "vorname": "Anna", "kuerzel": "AB", "da": true }
+  ]
+}

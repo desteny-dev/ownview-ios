@@ -1,0 +1,21 @@
+{
+  "nutzer": { "name": "Anna Berger", "kuerzel": "AB" },
+  "firmen": [
+    {
+      "kennung": "nordlicht",
+      "name": "Nordlicht Games",
+      "farbe": "#6c4cef",
+      "logo": "N",
+      "logoSchrift": "weiss",
+      "daten": { "start": "start__voll", "kalender": "kalender__voll", "ziele": "ziele__voll", "geld": "geld__voll" }
+    },
+    {
+      "kennung": "sonnwend",
+      "name": "Atelier Sonnwend",
+      "farbe": "#f4ba1c",
+      "logo": "A",
+      "logoSchrift": "schwarz",
+      "daten": { "start": "start__leer", "kalender": "kalender__voll", "ziele": "ziele__leer", "geld": "geld__voll" }
+    }
+  ]
+}
