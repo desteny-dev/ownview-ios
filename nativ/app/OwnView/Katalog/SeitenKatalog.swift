@@ -1,0 +1,49 @@
+import SwiftUI
+
+/// Ein Eintrag der Liste aller Seiten. Der Bilder-Test (`OwnViewBilderTests`) macht aus jedem Eintrag drei Bilder
+/// `<name>__<groesse>.png` (klein, 13promax, 18promax).
+struct KatalogEintrag {
+    enum Modus: String {
+        case hell, dunkel
+    }
+
+    /// Dateiname der Bilder, eindeutig, nur a–z, 0–9 und `_`.
+    let name: String
+    /// Welche Seite.
+    let seite: String
+    /// Welcher Zustand der Seite.
+    let zustand: String
+    let modus: Modus
+    /// Baut die ganze App (Kopf, Seite, Tab-Leiste) mit einem eigenen Zustand aus den Beispiel-Daten.
+    let baue: @MainActor () -> AnyView
+}
+
+/// Liste aller Seiten und Zustände (Auftrag D1: 16 Einträge, dazu das Firmen-Menü). Der erste Eintrag einer Seite zeigt sie so,
+/// wie man sie normal sieht (hell). Jeder Eintrag baut sich seinen eigenen `AppZustand`.
+enum SeitenKatalog {
+    @MainActor
+    static var eintraege: [KatalogEintrag] {
+        var alle: [KatalogEintrag] = KatalogStart.eintraege
+        alle.append(contentsOf: KatalogTabs.eintraege)
+        return alle
+    }
+
+    /// So viele Einträge höchstens (mal drei Größen = Bilder).
+    static let hoechstens = 40
+
+    /// Ein Eintrag: Zustand aus den Beispiel-Daten, `einstellen` setzt Tab, Daten und Varianten.
+    @MainActor
+    static func eintrag(
+        _ name: String,
+        seite: String,
+        zustand: String,
+        modus: KatalogEintrag.Modus,
+        einstellen: @escaping @MainActor (AppZustand) -> Void
+    ) -> KatalogEintrag {
+        KatalogEintrag(name: name, seite: seite, zustand: zustand, modus: modus) {
+            let appZustand = AppZustand()
+            einstellen(appZustand)
+            return AnyView(Wurzel(zustand: appZustand))
+        }
+    }
+}

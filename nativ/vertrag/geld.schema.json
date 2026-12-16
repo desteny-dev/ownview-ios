@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ownview.app/vertrag/geld.schema.json",
+  "title": "GET /api/app/v1/firmen/<id>/geld?zeitraum=woche|monat|jahr&start=JJJJ-MM-TT",
+  "description": "Auftrag N4: alles, was die Seite Geld zeigt (Hauptbox, Karte Transaktionen, runde Knöpfe und die Vollbilder Transaktionen, Fixkosten, Schulden, Abteilungen), fertig gerechnet und geschrieben, mit denselben Bausteinen wie die Web-Seite. Gerechnet in der Zone aus dem Kopf X-Zeitzone. Die Hauptbox, die Karte und die Knöpfe gelten wie im Web immer für den Zeitraum um heute; transaktionen und abteilungen folgen start. Ohne volles Geld-Recht (zugang teilweise) zeigt die Web-App eine andere Seite: alle Zahlen sind unbekannt, die Listen leer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["zugang", "zeitraum", "heute", "start", "hauptbox", "karte", "knoepfe", "transaktionen", "fixkosten", "schulden", "abteilungen"],
+  "properties": {
+    "zugang": { "enum": ["voll", "teilweise"] },
+    "zeitraum": { "enum": ["woche", "monat", "jahr"] },
+    "heute": { "$ref": "#/definitions/tag" },
+    "start": { "description": "Erster Tag des Zeitraums um start (Vorgabe heute).", "$ref": "#/definitions/tag" },
+    "hauptbox": {
+      "type": "object", "additionalProperties": false,
+      "required": ["titel", "zahl", "eingang", "einnahmen", "ausgaben", "differenz", "schulden", "budget"],
+      "properties": {
+        "titel": { "description": "„Kapital“ oder „Ergebnis diesen Monat“ (Woche, Jahr).", "$ref": "#/definitions/wert" },
+        "zahl": { "description": "Die große Zahl: Kapital oder Ergebnis, „5.977,50 €“.", "$ref": "#/definitions/wert" },
+        "eingang": { "description": "Noch nichts gebucht und kein Startkonto: die Hauptbox ist der Eingang „Kontostand“; dann sind alle Felder leer.", "enum": ["Kontostand", null] },
+        "einnahmen": { "description": "„+8.220,00 €“", "$ref": "#/definitions/wert" },
+        "ausgaben": { "description": "„−1.655,50 €“", "$ref": "#/definitions/wert" },
+        "differenz": { "$ref": "#/definitions/wert" },
+        "schulden": { "description": "Was die Firma Personen schuldet, „483,00 €“.", "$ref": "#/definitions/wert" },
+        "budget": { "description": "Zeile „Budget übrig 120,00 €“, nur ohne sichtbaren Kontostand; sonst leer.", "$ref": "#/definitions/wert" }
+      }
+    },
+    "karte": {
+      "type": "object", "additionalProperties": false, "required": ["anzahl", "arten"],
+      "properties": {
+        "anzahl": { "description": "Buchungen im Zeitraum; leer, solange es keine gibt (dann der Eingang „Buchung“).", "$ref": "#/definitions/wert" },
+        "arten": { "description": "Höchstens vier Arten mit Betrag.", "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "betrag"],
+          "properties": { "name": { "type": "string" }, "betrag": { "$ref": "#/definitions/wert" } } } }
+      }
+    },
+    "knoepfe": {
+      "description": "Die runden Knöpfe; leer heißt: der Knopf steht ohne Wert (Abteilungen: der Knopf fehlt).",
+      "type": "object", "additionalProperties": false, "required": ["fixkosten", "schulden", "abteilungen"],
+      "properties": { "fixkosten": { "description": "„49,00 €/Mon“", "$ref": "#/definitions/wert" }, "schulden": { "$ref": "#/definitions/wert" }, "abteilungen": { "$ref": "#/definitions/wert" } }
+    },
+    "transaktionen": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "von", "bis", "differenz", "anzahl", "vergleich", "einnahmen", "ausgaben", "arten", "tage"],
+      "properties": {
+        "name": { "description": "„Dezember 2026“", "type": "string" },
+        "von": { "$ref": "#/definitions/tag" }, "bis": { "$ref": "#/definitions/tag" },
+        "differenz": { "description": "Leer: noch keine einzige Buchung.", "$ref": "#/definitions/wert" },
+        "anzahl": { "description": "„3 Buchungen“", "$ref": "#/definitions/wert" },
+        "vergleich": { "description": "„+120,00 € zum Vormonat“; leer ohne frühere Buchung.", "$ref": "#/definitions/wert" },
+        "einnahmen": { "$ref": "#/definitions/wert" }, "ausgaben": { "$ref": "#/definitions/wert" },
+        "arten": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "anteil", "betrag", "rhythmus"],
+          "properties": { "name": { "type": "string" }, "anteil": { "description": "„42 %“", "$ref": "#/definitions/wert" }, "betrag": { "$ref": "#/definitions/wert" }, "rhythmus": { "type": ["string", "null"] } } } },
+        "tage": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["tag", "titel", "buchungen"],
+          "properties": { "tag": { "$ref": "#/definitions/tag" }, "titel": { "type": "string" }, "buchungen": { "type": "array", "items": { "$ref": "#/definitions/buchung" } } } } }
+      }
+    },
+    "fixkosten": {
+      "type": "object", "additionalProperties": false, "required": ["proMonat", "proWoche", "proJahr", "gruppen"],
+      "properties": {
+        "proMonat": { "description": "Leer: noch keine Fixkosten (Eingang „Dauerauftrag“).", "$ref": "#/definitions/wert" },
+        "proWoche": { "$ref": "#/definitions/wert" }, "proJahr": { "$ref": "#/definitions/wert" },
+        "gruppen": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["rhythmus", "name", "eintraege"],
+          "properties": {
+            "rhythmus": { "enum": ["woche", "monat", "quartal", "jahr"] }, "name": { "type": "string" },
+            "eintraege": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "art", "tag", "betrag", "vielleichtBeendet"],
+              "properties": { "name": { "type": "string" }, "art": { "type": "string" }, "tag": { "description": "„am 28.“", "type": "string" }, "betrag": { "$ref": "#/definitions/wert" }, "vielleichtBeendet": { "type": "boolean" } } } }
+          } } }
+      }
+    },
+    "schulden": {
+      "type": "object", "additionalProperties": false, "required": ["summe", "personen"],
+      "properties": {
+        "summe": { "$ref": "#/definitions/wert" },
+        "personen": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "betrag", "ausgaben"],
+          "properties": { "name": { "type": "string" }, "betrag": { "$ref": "#/definitions/wert" },
+            "ausgaben": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["titel", "datum", "betrag"],
+              "properties": { "titel": { "type": "string" }, "datum": { "type": "string" }, "betrag": { "$ref": "#/definitions/wert" } } } } } } }
+      }
+    },
+    "abteilungen": {
+      "type": "object", "additionalProperties": false, "required": ["monat", "ohneAbteilung", "liste"],
+      "properties": {
+        "monat": { "type": "string" },
+        "ohneAbteilung": { "$ref": "#/definitions/wert" },
+        "liste": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "ausgaben", "budget", "uebrig", "ueber"],
+          "properties": { "name": { "type": "string" }, "ausgaben": { "$ref": "#/definitions/wert" }, "budget": { "description": "Leer: kein Budget.", "$ref": "#/definitions/wert" },
+            "uebrig": { "description": "„440,00 € übrig“ oder „20,00 € über Budget“.", "$ref": "#/definitions/wert" }, "ueber": { "type": "boolean" } } } }
+      }
+    }
+  },
+  "definitions": {
+    "tag": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "wert": {
+      "description": "Ein Wert mit drei Zuständen (wie start.schema.json); wert = Cent bei Geld.",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["zustand", "text"], "properties": { "zustand": { "const": "wert" }, "wert": { "type": "number" }, "text": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["zustand"], "properties": { "zustand": { "enum": ["leer", "unbekannt"] } } }
+      ]
+    },
+    "buchung": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kennung", "titel", "art", "betrag", "richtung", "rhythmus", "vorgemerkt", "zaehlt", "herkunft"],
+      "properties": {
+        "kennung": { "type": "string", "minLength": 1 },
+        "titel": { "description": "Gegenüber, sonst Zweck, sonst Art.", "type": "string" },
+        "art": { "type": "string" },
+        "betrag": { "description": "Mit Vorzeichen: „+1.500,00 €“, „−86,00 €“.", "$ref": "#/definitions/wert" },
+        "richtung": { "enum": ["ein", "aus"] },
+        "rhythmus": { "description": "„monatlich“ bei wiederkehrenden Buchungen.", "type": ["string", "null"] },
+        "vorgemerkt": { "type": "boolean" },
+        "zaehlt": { "description": "false: Umbuchung oder doppelt (zählt nicht in den Summen).", "type": "boolean" },
+        "herkunft": { "description": "„Import“ (eingelesen) oder „Von Hand“.", "enum": ["Import", "Von Hand"] }
+      }
+    }
+  }
+}
