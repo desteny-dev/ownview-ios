@@ -135,6 +135,12 @@ final class Vorfuehrung: XCTestCase {
         app.swipeDown(velocity: .fast)
         pause(0.3)
 
+        // 1b · Konto (N12, früh, weil die Aufnahme nach 28 s endet): öffnen, „Verlauf“ (Seite im Blatt), zurück, schließen.
+        tippe(konto, danach: 0.4)
+        tippe(kontoVerlauf, danach: 0.5)
+        zurueckWischen(danach: 0.3)
+        tippe(schliessen, danach: 0.2)
+
         // 2 · Kalender: Menü an der Pille, „Woche“, Termin antippen, zurück, wieder „Monat“. Dann die Tabs Ziele, Geld.
         tippe(tabKalender, danach: 0.3)
         tippe(kalenderZeitraum, danach: 0.4)
@@ -162,11 +168,7 @@ final class Vorfuehrung: XCTestCase {
         tippe(firmenPille, danach: 0.4)
         tippe(firmaZwei, danach: 0.4)
 
-        // 5 · Konto öffnen, „Verlauf“ (Seite im Blatt), zurück, Konto schließen (N12); „+“ öffnen und schließen.
-        tippe(konto, danach: 0.6)
-        tippe(kontoVerlauf, danach: 0.6)
-        zurueckWischen(danach: 0.4)
-        tippe(schliessen, danach: 0.3)
+        // 5 · „+“ öffnen und schließen (Konto steht schon bei 1b).
         tippe(neu, danach: 0.4)
         tippe(schliessenNeu, danach: 0.3)
 

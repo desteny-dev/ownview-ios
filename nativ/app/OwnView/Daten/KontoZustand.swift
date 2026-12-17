@@ -52,6 +52,11 @@ final class KontoZustand {
     func ladeVerlauf(firma: String?, sitzung: SitzungsZustand?) async {
         if case .da = verlauf, sitzung == nil || sitzung?.ohneServer == true { return }
         guard let sitzung, !sitzung.ohneServer else {
+            // Das Beispiel hat feste Tage: Ohne Server zählt auch „jetzt“ fest, sonst stünde dort „Do., 10. Dez.“ statt „Heute“.
+            if jetztFest == nil {
+                jetztFest = VerlaufBeispiel.jetzt
+                zone = VerlaufBeispiel.zone
+            }
             verlauf = .da(VerlaufBeispiel.eintraege, weiter: nil)
             return
         }
