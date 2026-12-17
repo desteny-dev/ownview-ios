@@ -33,7 +33,6 @@ enum SeitenKatalog {
     }
 
     /// So viele Einträge höchstens (mal drei Größen = Bilder).
-    static let hoechstens = 45
     static let hoechstens = 60
 
     /// Ein Eintrag: Zustand aus den Beispiel-Daten, `einstellen` setzt Tab, Daten und Varianten.
