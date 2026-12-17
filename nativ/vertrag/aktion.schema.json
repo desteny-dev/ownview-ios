@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ownview.app/vertrag/aktion.schema.json",
+  "title": "POST /api/app/v1/aktion",
+  "description": "Auftrag N13: die iPhone-App schreibt. Anfrage {firma, aktion, daten} (siehe definitions/anfrage). Jede Aktion geht über dieselben Bausteine wie die Web-App und rechnet nichts selbst; Rechte und Ablehnungen sind dieselben (403 ohne Recht, 401 ohne gültige Anmeldung, 409 wenn sich nichts ändern kann, 400 bei falschen Feldern; Fehler kommen als {error, feld?, grund?}). Die Antwort enthält die neue Ansicht (ansicht.daten passt zum Schema der Ansicht: start, kalender, ziele, geld oder team) und nennt in geaendert alle Ansichten, die sich durch die Aktion geändert haben. Gerechnet in der Zone aus dem Kopf X-Zeitzone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["aktion", "firma", "kennung", "geaendert", "ansicht"],
+  "properties": {
+    "aktion": { "$ref": "#/definitions/aktion" },
+    "firma": { "description": "Kennung der Firma (wie in firmen.schema.json).", "type": "string", "minLength": 1 },
+    "kennung": {
+      "description": "Kennung dessen, was angelegt oder geändert wurde: der Zeiteintrag (zeit-stoppen), der Schritt (schritt-abhaken), das Ziel oder der Punkt (ziel-anlegen), der Termin, die Buchung, das Mitglied (person-einladen). null bei zeit-starten.",
+      "type": ["string", "null"]
+    },
+    "geaendert": {
+      "description": "Alle Ansichten der Firma, die sich durch die Aktion geändert haben (die mitgelieferte ist dabei). Die App lädt die übrigen neu, wenn sie sie zeigt.",
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "$ref": "#/definitions/ansichtArt" }
+    },
+    "ansicht": {
+      "description": "Die neue Ansicht, so wie GET /api/app/v1/firmen/<id>/<art> sie jetzt liefert. zeit-starten, zeit-stoppen: start. schritt-abhaken, ziel-anlegen: ziele. termin-anlegen, termin-aendern: kalender, Woche des Termins. buchung-erfassen: geld, Monat der Buchung. person-einladen: team.",
+      "type": "object", "additionalProperties": false, "required": ["art", "daten"],
+      "properties": {
+        "art": { "$ref": "#/definitions/ansichtArt" },
+        "daten": { "description": "Passt zu <art>.schema.json in diesem Ordner.", "type": "object" }
+      }
+    }
+  },
+  "definitions": {
+    "aktion": { "enum": ["zeit-starten", "zeit-stoppen", "schritt-abhaken", "ziel-anlegen", "termin-anlegen", "termin-aendern", "buchung-erfassen", "person-einladen"] },
+    "ansichtArt": { "enum": ["start", "kalender", "ziele", "geld", "team"] },
+    "anfrage": {
+      "description": "Der Körper der Anfrage (Content-Type application/json). daten je Aktion: zeit-starten {schritt?}; zeit-stoppen {schritt?} (ohne Angabe bleibt der Schritt der laufenden Zeit, \"\" = ohne Schritt); schritt-abhaken {schritt, erledigt? (Standard true), datum? JJJJ-MM-TT für ein Mal eines wiederholten Schritts}; ziel-anlegen {titel, beschreibung?, frist?, start?, verantwortlich?, abteilung?, eltern? (dann ein Punkt unter diesem Ziel oder Punkt), soll?, einheit?, …}; termin-anlegen {titel, beginn, ende?, ganztag?, ort?, teilnehmer?, erinnerung?, beschreibung?}; termin-aendern {termin, titel?, beginn?, ende?, ganztag?, ort?, beschreibung?, erinnerung?, wiederholung?, wiederholungBis?, teilnehmer?}; buchung-erfassen {typ ausgabe|einnahme|ausgelegt, betrag (Euro), tag?, zweck?, art?, abteilung?}; person-einladen {email, name? oder personId?, rolleId?, abteilungId? oder zuordnungen?}.",
+      "type": "object", "additionalProperties": false, "required": ["firma", "aktion"],
+      "properties": {
+        "firma": { "type": "string", "minLength": 1 },
+        "aktion": { "$ref": "#/definitions/aktion" },
+        "daten": { "type": "object" }
+      }
+    }
+  }
+}
