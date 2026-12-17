@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// Geld (VORGABE §8, Daten aus N4 `geld.schema.json`): die Geld-Box (oder der Eingang „Kontostand“), darunter die Pille
-/// Zeitraum (Woche, Monat, Jahr) und die vier Kacheln als Raster 2 × 2. Seit Auftrag D3G kompakt (engere Abstände), damit
-/// die Seite auf einen Bildschirm passt. Alle Beträge kommen fertig aus den Daten.
+/// Zeitraum (Woche, Monat, Jahr) und die vier Kacheln als Raster 2 × 2. Seit Auftrag D3G kompakt (engere Abstände, 12 wie
+/// im Raster), damit die Seite auf einen Bildschirm passt. Unter den Kacheln bleibt Platz für eine Zeile kleiner Zusatz-Boxen
+/// (`ZusatzBoxen`, Auftrag D3R, NACHTRAG_D3G): auch mit ihr soll der Tab ohne Scrollen passen. Alle Beträge kommen fertig aus den Daten.
 /// Seit Auftrag D2 (DESIGN_D2 Punkt 1 und 2) ist die Box helles Gold mit dunkler Schrift und klarer Rangfolge: Kapital groß,
 /// darunter ein helles Glas-Feld für den Zeitraum (Ergebnis grün oder rot, Balken, Plus und Minus), und nur bei Schulden
 /// ein zweites Glas-Feld über die ganze Breite. Alle Symbole kommen aus `GeldSymbol` (ohne Kreis, fett, feste Größe).
@@ -28,7 +29,7 @@ struct GeldSeite: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Abstand.s16) {
+            VStack(alignment: .leading, spacing: Abstand.s12) {
                 hauptbox
                 HStack {
                     ZeitraumPille(auswahl: $zustand.zeitraum, optionen: Zeitraum.allCases, kennung: Bedienkennung.zeitraumPille)
