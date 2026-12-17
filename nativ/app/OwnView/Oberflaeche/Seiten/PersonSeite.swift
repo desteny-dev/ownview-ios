@@ -90,7 +90,7 @@ private struct PersonRolleKarte: View {
     let firma: String?
 
     var body: some View {
-        TeamListenKarte(titel: "Rolle", bereich: .smaragd, symbol: "person.text.rectangle") {
+        TeamListenKarte(titel: "In der Firma", bereich: .smaragd, symbol: "person.text.rectangle") {
             PersonDatenZeile(name: "Rolle", wert: TeamRechnung.rolle(person))
             if let firma, !firma.isEmpty {
                 TeamTrenner()

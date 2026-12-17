@@ -5,7 +5,7 @@ import XCTest
 /// ziehen · Tab Kalender (N8: Menü an der Pille, „Woche“ wählen, Termin antippen, von der Seite „Termin“ zurück, wieder
 /// „Monat“) · Ziele (N9: Menü an der Pille „Alle“, erste Karte antippen, von der Ziel-Seite zurück) · Geld · Pille „Monat“, „Jahr“ wählen,
 /// Feld „Schulden“ antippen und zurück (N10) · Tab Start · Firmen-Pille, zweite Firma ·
-/// Konto öffnen und schließen · „+“ öffnen und schließen. N11: vor der zweiten Firma noch Team in zwei Tipps (Firmen-Pille, „Team“),
+/// Konto öffnen und schließen · „+“ öffnen und schließen. N11: gleich nach Start Team in zwei Tipps (Firmen-Pille, „Team“),
 /// eine Person, zurück. `nativ/app/ci.sh video` stoppt die Aufnahme spätestens nach 28 s.
 ///
 /// Damit der Ablauf in die Zeit passt, sucht die Vorführung alle Stellen schon vor der Aufnahme (sie öffnet dafür einmal
@@ -142,6 +142,14 @@ final class Vorfuehrung: XCTestCase {
         app.swipeDown(velocity: .fast)
         pause(0.3)
 
+        // 1b · Team (N11) in zwei Tipps: Firmen-Pille, „Team“; eine Person antippen; mit der Zurück-Geste zweimal zurück.
+        // Gleich nach Start, weil `ci.sh video` die Aufnahme nach 28 s beendet und ein Schritt am Ende nie ins Video käme.
+        tippe(firmenPille, danach: 0.4)
+        tippe(firmenTeam, danach: 0.4)
+        tippe(teamPerson, danach: 0.5)
+        zurueckWischen(danach: 0.2)
+        zurueckWischen(danach: 0.3)
+
         // 2 · Kalender: Menü an der Pille, „Woche“, Termin antippen, zurück, wieder „Monat“. Dann die Tabs Ziele, Geld.
         tippe(tabKalender, danach: 0.3)
         tippe(kalenderZeitraum, danach: 0.4)
@@ -164,14 +172,9 @@ final class Vorfuehrung: XCTestCase {
         tippe(schulden, danach: 0.7)
         zurueckWischen(danach: 0.5)
 
-        // 4 · Tab Start, Team in zwei Tipps (Firmen-Pille, „Team“), eine Person, zurück, dann die Firmen-Pille und die zweite Firma.
+        // 4 · Tab Start, Firmen-Pille, zweite Firma.
         tippe(tabStart, danach: 0.3)
-        tippe(firmenPille, danach: 0.5)
-        tippe(firmenTeam, danach: 0.4)
-        tippe(teamPerson, danach: 0.5)
-        zurueckWischen(danach: 0.2)
-        zurueckWischen(danach: 0.3)
-        tippe(firmenPille, danach: 0.3)
+        tippe(firmenPille, danach: 0.4)
         tippe(firmaZwei, danach: 0.4)
 
         // 5 · Konto öffnen und schließen, „+“ öffnen und schließen.
