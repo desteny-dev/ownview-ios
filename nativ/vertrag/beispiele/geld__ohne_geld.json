@@ -1,0 +1,94 @@
+{
+  "zugang": "teilweise",
+  "zeitraum": "monat",
+  "heute": "2026-12-10",
+  "start": "2026-12-01",
+  "hauptbox": {
+    "titel": {
+      "zustand": "unbekannt"
+    },
+    "zahl": {
+      "zustand": "unbekannt"
+    },
+    "eingang": null,
+    "einnahmen": {
+      "zustand": "unbekannt"
+    },
+    "ausgaben": {
+      "zustand": "unbekannt"
+    },
+    "differenz": {
+      "zustand": "unbekannt"
+    },
+    "schulden": {
+      "zustand": "unbekannt"
+    },
+    "budget": {
+      "zustand": "unbekannt"
+    }
+  },
+  "karte": {
+    "anzahl": {
+      "zustand": "unbekannt"
+    },
+    "arten": []
+  },
+  "knoepfe": {
+    "fixkosten": {
+      "zustand": "unbekannt"
+    },
+    "schulden": {
+      "zustand": "unbekannt"
+    },
+    "abteilungen": {
+      "zustand": "unbekannt"
+    }
+  },
+  "transaktionen": {
+    "name": "Dezember 2026",
+    "von": "2026-12-01",
+    "bis": "2026-12-31",
+    "differenz": {
+      "zustand": "unbekannt"
+    },
+    "anzahl": {
+      "zustand": "unbekannt"
+    },
+    "vergleich": {
+      "zustand": "unbekannt"
+    },
+    "einnahmen": {
+      "zustand": "unbekannt"
+    },
+    "ausgaben": {
+      "zustand": "unbekannt"
+    },
+    "arten": [],
+    "tage": []
+  },
+  "fixkosten": {
+    "proMonat": {
+      "zustand": "unbekannt"
+    },
+    "proWoche": {
+      "zustand": "unbekannt"
+    },
+    "proJahr": {
+      "zustand": "unbekannt"
+    },
+    "gruppen": []
+  },
+  "schulden": {
+    "summe": {
+      "zustand": "unbekannt"
+    },
+    "personen": []
+  },
+  "abteilungen": {
+    "monat": "Dezember 2026",
+    "ohneAbteilung": {
+      "zustand": "unbekannt"
+    },
+    "liste": []
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "bereich": "firma",
+  "person": "alle",
+  "filter": {
+    "bereich": true,
+    "personen": [
+      {
+        "kennung": "anna",
+        "name": "Anna Berger",
+        "ich": true
+      },
+      {
+        "kennung": "mia",
+        "name": "Mia Hofer",
+        "ich": false
+      },
+      {
+        "kennung": "leon",
+        "name": "Leon Gruber",
+        "ich": false
+      },
+      {
+        "kennung": "jana",
+        "name": "Jana Wolf",
+        "ich": false
+      },
+      {
+        "kennung": "felix",
+        "name": "Felix Brandt",
+        "ich": false
+      },
+      {
+        "kennung": "sophie",
+        "name": "Sophie Lang",
+        "ich": false
+      }
+    ]
+  },
+  "hauptbox": {
+    "titel": "Erledigt",
+    "erledigt": {
+      "zustand": "wert",
+      "wert": 17,
+      "text": "17 %"
+    },
+    "erklaerung": "1 von 6 erledigt",
+    "zaehler": {
+      "moeglich": 5,
+      "wartet": 0,
+      "erledigt": 1
+    },
+    "meineOffenen": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0"
+    },
+    "frist": {
+      "art": "naechsteFrist",
+      "titel": "Nächste Frist",
+      "zuerst": "Plakat drucken",
+      "frist": {
+        "wert": "2026-12-16",
+        "datum": "16. Dez.",
+        "noch": "in 6 Tagen",
+        "ton": "neutral"
+      }
+    }
+  },
+  "ziele": [
+    {
+      "kennung": "wool-moon",
+      "titel": "Spiel Wool Moon",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "1 / 4"
+      },
+      "frist": {
+        "wert": "2027-03-18",
+        "datum": "18. März 2027",
+        "noch": "in 3 Monaten",
+        "ton": "neutral"
+      },
+      "fokus": true,
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-1",
+          "titel": "Open World",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "wert",
+            "text": "0 / 2"
+          },
+          "frist": {
+            "wert": "2027-01-19",
+            "datum": "19. Jan. 2027",
+            "noch": "in 1 Monat",
+            "ton": "neutral"
+          },
+          "kinder": [
+            {
+              "kennung": "m-2",
+              "titel": "Bosskampf testen",
+              "tiefe": 2,
+              "zustand": "moeglich",
+              "erledigt": false,
+              "stand": {
+                "zustand": "leer"
+              },
+              "kinder": []
+            },
+            {
+              "kennung": "m-3",
+              "titel": "Karte zeichnen",
+              "tiefe": 2,
+              "zustand": "moeglich",
+              "erledigt": false,
+              "stand": {
+                "zustand": "leer"
+              },
+              "kinder": []
+            }
+          ]
+        },
+        {
+          "kennung": "m-4",
+          "titel": "Testversion",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-5",
+          "titel": "Prototyp",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    },
+    {
+      "kennung": "messestand",
+      "titel": "Messestand planen",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "0 / 2"
+      },
+      "frist": {
+        "wert": "2026-12-16",
+        "datum": "16. Dez.",
+        "noch": "in 6 Tagen",
+        "ton": "neutral"
+      },
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-6",
+          "titel": "Plakat drucken",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-7",
+          "titel": "Demo vorbereiten",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    }
+  ]
+}
