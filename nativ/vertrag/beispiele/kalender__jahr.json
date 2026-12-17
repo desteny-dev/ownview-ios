@@ -1,0 +1,147 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "zeitraum": "jahr",
+  "start": "2026-01-01",
+  "heute": "2026-12-10",
+  "person": "anna",
+  "zeitraumText": "2026",
+  "hauptbox": {
+    "titel": "Dieses Jahr",
+    "zeit": {
+      "zustand": "wert",
+      "wert": 30600,
+      "text": "8:30"
+    },
+    "laeuft": {
+      "zustand": "leer"
+    },
+    "kapazitaet": {
+      "zustand": "leer"
+    },
+    "pruefen": {
+      "zustand": "wert",
+      "wert": 2,
+      "text": "2 Zeiten prüfen"
+    },
+    "schnittTitel": "Ø Woche",
+    "schnitt": {
+      "zustand": "wert",
+      "wert": 15300,
+      "text": "4:15"
+    },
+    "naechsterTermin": {
+      "kennung": "playtest",
+      "datum": "2026-12-11",
+      "titel": "Playtest Wool Moon",
+      "ganztag": false,
+      "blattOben": "FR",
+      "blattTag": {
+        "zustand": "wert",
+        "wert": 11,
+        "text": "11"
+      },
+      "unter": "14:00 – 15:00 · morgen",
+      "wann": "Fr 11. · 14:00"
+    }
+  },
+  "monate": [
+    {
+      "monat": 1,
+      "name": "Jän.",
+      "nameLang": "Jänner 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 2,
+      "name": "Feb.",
+      "nameLang": "Februar 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 3,
+      "name": "März",
+      "nameLang": "März 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 4,
+      "name": "Apr.",
+      "nameLang": "April 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 5,
+      "name": "Mai",
+      "nameLang": "Mai 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 6,
+      "name": "Juni",
+      "nameLang": "Juni 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 7,
+      "name": "Juli",
+      "nameLang": "Juli 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 8,
+      "name": "Aug.",
+      "nameLang": "August 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 9,
+      "name": "Sep.",
+      "nameLang": "September 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 10,
+      "name": "Okt.",
+      "nameLang": "Oktober 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 11,
+      "name": "Nov.",
+      "nameLang": "November 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 12,
+      "name": "Dez.",
+      "nameLang": "Dezember 2026",
+      "zeit": {
+        "zustand": "wert",
+        "wert": 30600,
+        "text": "8:30"
+      }
+    }
+  ]
+}

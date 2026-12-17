@@ -1,0 +1,441 @@
+{
+  "zugang": "voll",
+  "zeitraum": "jahr",
+  "heute": "2026-12-10",
+  "start": "2026-01-01",
+  "hauptbox": {
+    "titel": {
+      "zustand": "wert",
+      "text": "Kapital"
+    },
+    "zahl": {
+      "zustand": "wert",
+      "wert": 597750,
+      "text": "5.977,50 €"
+    },
+    "eingang": null,
+    "einnahmen": {
+      "zustand": "wert",
+      "wert": 390000,
+      "text": "+3.900,00 €"
+    },
+    "ausgaben": {
+      "zustand": "wert",
+      "wert": 235300,
+      "text": "−2.353,00 €"
+    },
+    "differenz": {
+      "zustand": "wert",
+      "wert": 154700,
+      "text": "+1.547,00 €"
+    },
+    "schulden": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "budget": {
+      "zustand": "leer"
+    }
+  },
+  "karte": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 11,
+      "text": "11"
+    },
+    "arten": [
+      {
+        "name": "Miete und Wohnen",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 190000,
+          "text": "1.900,00 €"
+        }
+      },
+      {
+        "name": "Sonstiges",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 30600,
+          "text": "306,00 €"
+        }
+      },
+      {
+        "name": "Abos und Software",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 14700,
+          "text": "147,00 €"
+        }
+      }
+    ]
+  },
+  "knoepfe": {
+    "fixkosten": {
+      "zustand": "leer"
+    },
+    "schulden": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "abteilungen": {
+      "zustand": "leer"
+    }
+  },
+  "transaktionen": {
+    "name": "2026",
+    "von": "2026-01-01",
+    "bis": "2026-12-31",
+    "differenz": {
+      "zustand": "wert",
+      "wert": 154700,
+      "text": "+1.547,00 €"
+    },
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 11,
+      "text": "11 Buchungen"
+    },
+    "vergleich": {
+      "zustand": "leer"
+    },
+    "einnahmen": {
+      "zustand": "wert",
+      "wert": 390000,
+      "text": "+3.900,00 €"
+    },
+    "ausgaben": {
+      "zustand": "wert",
+      "wert": 235300,
+      "text": "−2.353,00 €"
+    },
+    "arten": [
+      {
+        "name": "Miete und Wohnen",
+        "anteil": {
+          "zustand": "wert",
+          "wert": 81,
+          "text": "81 %"
+        },
+        "betrag": {
+          "zustand": "wert",
+          "wert": 190000,
+          "text": "1.900,00 €"
+        },
+        "rhythmus": "monatlich"
+      },
+      {
+        "name": "Sonstiges",
+        "anteil": {
+          "zustand": "wert",
+          "wert": 13,
+          "text": "13 %"
+        },
+        "betrag": {
+          "zustand": "wert",
+          "wert": 30600,
+          "text": "306,00 €"
+        },
+        "rhythmus": null
+      },
+      {
+        "name": "Abos und Software",
+        "anteil": {
+          "zustand": "wert",
+          "wert": 6,
+          "text": "6 %"
+        },
+        "betrag": {
+          "zustand": "wert",
+          "wert": 14700,
+          "text": "147,00 €"
+        },
+        "rhythmus": "monatlich"
+      }
+    ],
+    "tage": [
+      {
+        "tag": "2026-12-09",
+        "titel": "9. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-1",
+            "titel": "Testgeräte privat",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -12000,
+              "text": "−120,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-08",
+        "titel": "8. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-2",
+            "titel": "Druckerpapier",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -4000,
+              "text": "−40,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-07",
+        "titel": "7. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-3",
+            "titel": "Fahrt zur Messe",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -6000,
+              "text": "−60,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-04",
+        "titel": "4. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-4",
+            "titel": "Grafikmaterial",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -8600,
+              "text": "−86,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-03",
+        "titel": "3. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-5",
+            "titel": "Software-Abo",
+            "art": "Abos und Software",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -4900,
+              "text": "−49,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": "monatlich",
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-02",
+        "titel": "2. Dez.",
+        "buchungen": [
+          {
+            "kennung": "e:i-6",
+            "titel": "Vorschuss Verlag",
+            "art": "Kunden",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 150000,
+              "text": "+1.500,00 €"
+            },
+            "richtung": "ein",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-11-28",
+        "titel": "28. Nov.",
+        "buchungen": [
+          {
+            "kennung": "i:m-11",
+            "titel": "Büromiete Hafenstraße",
+            "art": "Miete und Wohnen",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -95000,
+              "text": "−950,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": "monatlich",
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      },
+      {
+        "tag": "2026-11-20",
+        "titel": "20. Nov.",
+        "buchungen": [
+          {
+            "kennung": "e:i-11",
+            "titel": "Rechnung Studio Süd",
+            "art": "Kunden",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 240000,
+              "text": "+2.400,00 €"
+            },
+            "richtung": "ein",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-11-03",
+        "titel": "3. Nov.",
+        "buchungen": [
+          {
+            "kennung": "i:a-11",
+            "titel": "Software-Abo",
+            "art": "Abos und Software",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -4900,
+              "text": "−49,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": "monatlich",
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      },
+      {
+        "tag": "2026-10-28",
+        "titel": "28. Okt.",
+        "buchungen": [
+          {
+            "kennung": "i:m-10",
+            "titel": "Büromiete Hafenstraße",
+            "art": "Miete und Wohnen",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -95000,
+              "text": "−950,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": "monatlich",
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      },
+      {
+        "tag": "2026-10-03",
+        "titel": "3. Okt.",
+        "buchungen": [
+          {
+            "kennung": "i:a-10",
+            "titel": "Software-Abo",
+            "art": "Abos und Software",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -4900,
+              "text": "−49,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": "monatlich",
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Import"
+          }
+        ]
+      }
+    ]
+  },
+  "fixkosten": {
+    "proMonat": {
+      "zustand": "leer"
+    },
+    "proWoche": {
+      "zustand": "leer"
+    },
+    "proJahr": {
+      "zustand": "leer"
+    },
+    "gruppen": []
+  },
+  "schulden": {
+    "summe": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "personen": [
+      {
+        "name": "Mia Hofer",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 12000,
+          "text": "120,00 €"
+        },
+        "ausgaben": [
+          {
+            "titel": "Testgeräte privat",
+            "datum": "9. Dez.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 12000,
+              "text": "120,00 €"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "abteilungen": {
+    "monat": "Dezember 2026",
+    "ohneAbteilung": {
+      "zustand": "wert",
+      "wert": 35500,
+      "text": "355,00 €"
+    },
+    "liste": []
+  }
+}
