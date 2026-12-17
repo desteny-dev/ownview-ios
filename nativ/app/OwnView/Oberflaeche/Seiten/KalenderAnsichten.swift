@@ -117,7 +117,7 @@ struct TagesZeilenAnsicht: View {
                 }
                 switch zeile {
                 case .termin(let termin):
-                    TerminZeile(termin: termin, datum: datum, zustand: zustand)
+                    KalenderTerminZeile(termin: termin, datum: datum, zustand: zustand)
                 case .frist(let frist):
                     FristZeile(frist: frist)
                 case .zeit(let text):
@@ -129,7 +129,7 @@ struct TagesZeilenAnsicht: View {
 }
 
 /// Ein Termin: blauer Strich, Titel, Zeit; „›“ zeigt, dass eine Seite aufgeht.
-struct TerminZeile: View {
+struct KalenderTerminZeile: View {
     let termin: KalenderTermin
     let datum: String
     let zustand: AppZustand
