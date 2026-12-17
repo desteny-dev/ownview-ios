@@ -1,0 +1,231 @@
+{
+  "zugang": "voll",
+  "zeitraum": "woche",
+  "heute": "2026-12-10",
+  "start": "2026-12-07",
+  "hauptbox": {
+    "titel": {
+      "zustand": "wert",
+      "text": "Kapital"
+    },
+    "zahl": {
+      "zustand": "wert",
+      "wert": 597750,
+      "text": "5.977,50 €"
+    },
+    "eingang": null,
+    "einnahmen": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0,00 €"
+    },
+    "ausgaben": {
+      "zustand": "wert",
+      "wert": 22000,
+      "text": "−220,00 €"
+    },
+    "differenz": {
+      "zustand": "wert",
+      "wert": -22000,
+      "text": "−220,00 €"
+    },
+    "schulden": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "budget": {
+      "zustand": "leer"
+    }
+  },
+  "karte": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 3,
+      "text": "3"
+    },
+    "arten": [
+      {
+        "name": "Sonstiges",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 22000,
+          "text": "220,00 €"
+        }
+      }
+    ]
+  },
+  "knoepfe": {
+    "fixkosten": {
+      "zustand": "leer"
+    },
+    "schulden": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "abteilungen": {
+      "zustand": "leer"
+    }
+  },
+  "transaktionen": {
+    "name": "7.12.–13.12.2026",
+    "von": "2026-12-07",
+    "bis": "2026-12-13",
+    "differenz": {
+      "zustand": "wert",
+      "wert": -22000,
+      "text": "−220,00 €"
+    },
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 3,
+      "text": "3 Buchungen"
+    },
+    "vergleich": {
+      "zustand": "wert",
+      "wert": -158500,
+      "text": "−1.585,00 € zur Vorwoche"
+    },
+    "einnahmen": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0,00 €"
+    },
+    "ausgaben": {
+      "zustand": "wert",
+      "wert": 22000,
+      "text": "−220,00 €"
+    },
+    "arten": [
+      {
+        "name": "Sonstiges",
+        "anteil": {
+          "zustand": "wert",
+          "wert": 100,
+          "text": "100 %"
+        },
+        "betrag": {
+          "zustand": "wert",
+          "wert": 22000,
+          "text": "220,00 €"
+        },
+        "rhythmus": null
+      }
+    ],
+    "tage": [
+      {
+        "tag": "2026-12-09",
+        "titel": "9. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-1",
+            "titel": "Testgeräte privat",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -12000,
+              "text": "−120,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-08",
+        "titel": "8. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-2",
+            "titel": "Druckerpapier",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -4000,
+              "text": "−40,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-07",
+        "titel": "7. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-3",
+            "titel": "Fahrt zur Messe",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -6000,
+              "text": "−60,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand"
+          }
+        ]
+      }
+    ]
+  },
+  "fixkosten": {
+    "proMonat": {
+      "zustand": "leer"
+    },
+    "proWoche": {
+      "zustand": "leer"
+    },
+    "proJahr": {
+      "zustand": "leer"
+    },
+    "gruppen": []
+  },
+  "schulden": {
+    "summe": {
+      "zustand": "wert",
+      "wert": 12000,
+      "text": "120,00 €"
+    },
+    "personen": [
+      {
+        "name": "Mia Hofer",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 12000,
+          "text": "120,00 €"
+        },
+        "ausgaben": [
+          {
+            "titel": "Testgeräte privat",
+            "datum": "9. Dez.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 12000,
+              "text": "120,00 €"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "abteilungen": {
+    "monat": "Dezember 2026",
+    "ohneAbteilung": {
+      "zustand": "wert",
+      "wert": 35500,
+      "text": "355,00 €"
+    },
+    "liste": []
+  }
+}

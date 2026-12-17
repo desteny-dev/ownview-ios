@@ -1,0 +1,253 @@
+{
+  "firma": {
+    "kennung": "lichtung",
+    "name": "Kollektiv Lichtung"
+  },
+  "stand": "2026-12-10T11:02:04.653Z",
+  "kacheln": {
+    "hauptbox": "beitrag",
+    "zeit": true,
+    "geld": true,
+    "hauptziel": true,
+    "zeitErfassen": true,
+    "geradeDa": true,
+    "heuteMachbar": true
+  },
+  "hauptbox": {
+    "art": "beitrag",
+    "titel": "Mein Beitrag",
+    "zahl": {
+      "zustand": "wert",
+      "wert": 31,
+      "text": "31 %"
+    }
+  },
+  "beitrag": {
+    "zustand": "wert",
+    "wert": 31,
+    "text": "31 %"
+  },
+  "zeitMonatName": {
+    "zustand": "wert",
+    "text": "Dez."
+  },
+  "zeitMonat": {
+    "zustand": "wert",
+    "wert": 7200,
+    "text": "2:00"
+  },
+  "verfuegbar": {
+    "zustand": "unbekannt"
+  },
+  "geldFeld": {
+    "art": "ausgelegt",
+    "titel": "Ausgelegt Dez.",
+    "betrag": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0,00 €"
+    }
+  },
+  "hauptziel": {
+    "kennung": "ausstellung",
+    "titel": {
+      "zustand": "wert",
+      "text": "Ausstellung Frühling"
+    },
+    "fortschritt": {
+      "zustand": "wert",
+      "wert": 33,
+      "text": "33 %"
+    },
+    "naechsterTitel": {
+      "zustand": "wert",
+      "text": "Bilder rahmen"
+    },
+    "naechstesDatum": {
+      "zustand": "wert",
+      "text": "18. Feb. 2027"
+    },
+    "naechsterAbstand": {
+      "zustand": "wert",
+      "text": "in 2 Monaten"
+    },
+    "frist": {
+      "datum": "18. Feb. 2027",
+      "noch": "in 2 Monaten",
+      "ton": "neutral"
+    }
+  },
+  "zeitHeute": {
+    "zustand": "wert",
+    "wert": 7200,
+    "text": "2:00"
+  },
+  "zeitHeuteText": {
+    "zustand": "wert",
+    "text": "Heute erfasst"
+  },
+  "uhr": {
+    "zustand": "aus"
+  },
+  "gerade": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 1,
+      "text": "1 von 3 da"
+    },
+    "personen": [
+      {
+        "kennung": "jakob",
+        "name": "Jakob Stein",
+        "vorname": "Jakob",
+        "kuerzel": "JS",
+        "da": true,
+        "ich": false
+      }
+    ],
+    "aktive": 3
+  },
+  "heuteMachbar": {
+    "zustand": "wert",
+    "zeilen": [
+      {
+        "kennung": "m-1",
+        "zielKennung": "ausstellung",
+        "titel": "Bilder rahmen",
+        "ziel": "Ausstellung Frühling",
+        "dauer": "180 Min."
+      },
+      {
+        "kennung": "m-2",
+        "zielKennung": "ausstellung",
+        "titel": "Einladungen",
+        "ziel": "Ausstellung Frühling",
+        "dauer": ""
+      }
+    ],
+    "anzahl": 2
+  },
+  "uebersicht": {
+    "hauptziel": {
+      "kennung": "ausstellung",
+      "titel": {
+        "zustand": "wert",
+        "text": "Ausstellung Frühling"
+      },
+      "fortschritt": {
+        "zustand": "wert",
+        "wert": 33,
+        "text": "33 %"
+      },
+      "meilensteine": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1 von 3 Meilensteinen"
+      },
+      "naechster": {
+        "zustand": "wert",
+        "text": "Bilder rahmen"
+      },
+      "naechstesDatum": {
+        "zustand": "wert",
+        "text": "18. Feb. 2027"
+      },
+      "naechsterAbstand": {
+        "zustand": "wert",
+        "text": "in 2 Monaten"
+      }
+    },
+    "zeit": {
+      "an": true,
+      "heute": {
+        "zustand": "wert",
+        "wert": 7200,
+        "text": "2:00"
+      },
+      "woche": {
+        "zustand": "wert",
+        "wert": 7200,
+        "text": "2:00"
+      }
+    },
+    "geld": {
+      "an": false,
+      "verfuegbar": {
+        "zustand": "unbekannt"
+      },
+      "veraenderung": {
+        "zustand": "unbekannt"
+      },
+      "zeitraum": "diesen Monat"
+    },
+    "team": {
+      "an": true,
+      "da": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1"
+      },
+      "gesamt": {
+        "zustand": "wert",
+        "wert": 3,
+        "text": "3"
+      },
+      "text": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1 von 3 da"
+      },
+      "personen": [
+        {
+          "kennung": "jakob",
+          "name": "Jakob Stein",
+          "vorname": "Jakob",
+          "kuerzel": "JS",
+          "ich": false,
+          "seit": {
+            "zustand": "wert",
+            "text": "seit 10:32 da"
+          }
+        }
+      ]
+    },
+    "heute": {
+      "zustand": "wert",
+      "termin": {
+        "kennung": "werkstattrunde",
+        "datum": "2026-12-12",
+        "titel": "Werkstattrunde",
+        "ganztag": false,
+        "blattOben": "SA",
+        "blattTag": {
+          "zustand": "wert",
+          "wert": 12,
+          "text": "12"
+        },
+        "unter": "10:00 – 11:00 · in 2 Tagen",
+        "wann": "Sa 12. · 10:00"
+      },
+      "aufgaben": [
+        {
+          "kennung": "m-1",
+          "zielKennung": "ausstellung",
+          "titel": "Bilder rahmen",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 180,
+            "text": "180 Min."
+          }
+        },
+        {
+          "kennung": "m-2",
+          "zielKennung": "ausstellung",
+          "titel": "Einladungen",
+          "dauer": {
+            "zustand": "leer"
+          }
+        }
+      ],
+      "anzahl": 2
+    }
+  }
+}
