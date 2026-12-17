@@ -176,8 +176,8 @@ struct GeldTransaktionenSeite: View {
         GeldUnterseiteRahmen(titel: GeldUnterseite.transaktionen.titel, kennung: Bedienkennung.seiteGeldTransaktionen) {
             GeldKopfKarte(
                 titel: zeitraum?.name ?? "Zeitraum",
-                zahl: zeitraum?.differenz ?? Wert.unbekannt,
-                ton: GeldRechnung.ton(zeitraum?.differenz ?? Wert.unbekannt),
+                zahl: ansicht.hauptbox.differenz,
+                ton: GeldRechnung.ton(ansicht.hauptbox.differenz),
                 hinweis: hinweis
             )
             switch GeldRechnung.inhalt(tage: tage, geladen: ansicht.istGeladen) {
