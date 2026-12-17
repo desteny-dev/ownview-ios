@@ -118,6 +118,8 @@ final class Vorfuehrung: XCTestCase {
         warteAufSeite(Bedienkennung.seiteKontoVerlauf)
         zurueckWischen(danach: 0.8)
         schliesseBlatt(schliessen, Bedienkennung.kontoBlatt)
+        // Das Konto-Blatt (mit eigener Navigation) braucht auf dem Runner länger zum Wegfahren; ein Tipp auf „+“ währenddessen ginge ins Leere.
+        pause(1.2)
         oeffneBlatt(neu, Bedienkennung.neuBlatt)
         let schliessenNeu = knopf(Bedienkennung.blattSchliessen)
         schliesseBlatt(schliessenNeu, Bedienkennung.neuBlatt)
@@ -139,7 +141,7 @@ final class Vorfuehrung: XCTestCase {
         tippe(konto, danach: 0.4)
         tippe(kontoVerlauf, danach: 0.5)
         zurueckWischen(danach: 0.3)
-        tippe(schliessen, danach: 0.2)
+        tippe(schliessen, danach: 0.7)
 
         // 2 · Kalender: Menü an der Pille, „Woche“, Termin antippen, zurück, wieder „Monat“. Dann die Tabs Ziele, Geld.
         tippe(tabKalender, danach: 0.3)
