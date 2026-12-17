@@ -234,23 +234,10 @@ struct GeldSchuldenFeld: View {
             aktion?()
         } label: {
             GeldGlas(verlauf: verlauf, senkrecht: Abstand.s4) {
-                HStack(spacing: Abstand.s8) {
-                    GeldSymbol(name: "creditcard", farbe: verlauf.minus)
-                    Text("Schulden")
-                        .schrift(.text)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                    Text(schulden.summe.text ?? "")
-                        .fontWeight(.bold)
-                        .schrift(.kopf)
-                        .lineLimit(1)
-                        .layoutPriority(1)
-                    Spacer(minLength: Abstand.s8)
-                    Text(personen)
-                        .schrift(.neben)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                    GeldSymbol(name: "chevron.right", farbe: verlauf.schrift)
+                // Ist die Zeile zu schmal (kleines iPhone), fällt „1 Person“ weg, statt dass „Schulden“ gekürzt wird.
+                ViewThatFits(in: .horizontal) {
+                    zeile(mitPersonen: true)
+                    zeile(mitPersonen: false)
                 }
                 .frame(minHeight: Mass.tippMin)
             }
@@ -260,6 +247,29 @@ struct GeldSchuldenFeld: View {
         .accessibilityLabel("Schulden \(schulden.summe.text ?? ""), \(personen)")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(Bedienkennung.geldSchuldenFeld)
+    }
+
+    private func zeile(mitPersonen: Bool) -> some View {
+        HStack(spacing: Abstand.s8) {
+            GeldSymbol(name: "creditcard", farbe: verlauf.minus)
+            Text("Schulden")
+                .schrift(.text)
+                .lineLimit(1)
+                .fixedSize()
+            Text(schulden.summe.text ?? "")
+                .fontWeight(.bold)
+                .schrift(.kopf, schrumpft: 0.8)
+                .lineLimit(1)
+                .layoutPriority(1)
+            Spacer(minLength: Abstand.s8)
+            if mitPersonen {
+                Text(personen)
+                    .schrift(.neben)
+                    .lineLimit(1)
+                    .fixedSize()
+            }
+            GeldSymbol(name: "chevron.right", farbe: verlauf.schrift)
+        }
     }
 }
 

@@ -66,8 +66,9 @@ struct GeldBuchungZeile: View {
 }
 
 
-/// Eine Kachel unter der Geld-Box (Auftrag D3G Punkt 2): weiß, Kopf mit Symbol-Feld und „›“, darunter genau eine Zahl.
-/// Leer: „+ Wort“ in Gold; lädt: grauer Platzhalter. Alle vier gleich hoch (eine Zeile `blattTitel` unter dem Kopf).
+/// Eine Kachel unter der Geld-Box (Auftrag D3G Punkt 2): weiß, oben links das Symbol-Feld, oben rechts genau eine Zahl,
+/// darunter über die volle Breite der Titel mit „›“ (wie die Listen-Kacheln von Erinnerungen). So passt „Transaktionen“
+/// auch auf dem kleinen iPhone ganz. Leer: „+ Wort“ in Gold; lädt: grauer Platzhalter. Alle vier gleich hoch.
 struct GeldSeitenKachel: View {
     let unterseite: GeldUnterseite
     let inhalt: GeldKachelInhalt
@@ -77,8 +78,22 @@ struct GeldSeitenKachel: View {
     var body: some View {
         Button(action: aktion) {
             VStack(alignment: .leading, spacing: Abstand.s8) {
-                KartenKopf(titel: unterseite.titel, bereich: .gold, symbol: unterseite.symbol, pfeil: true)
-                wert
+                HStack(alignment: .center, spacing: Abstand.s8) {
+                    SymbolFeld(symbol: unterseite.symbol, bereich: .gold)
+                    Spacer(minLength: 0)
+                    wert
+                }
+                HStack(spacing: Abstand.s4) {
+                    Text(unterseite.titel)
+                        .schrift(.kopf, schrumpft: 0.8)
+                        .foregroundStyle(Farbe.text.wert)
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .schrift(.kleinFett)
+                        .foregroundStyle(Farbe.nebentext.wert)
+                        .accessibilityHidden(true)
+                }
             }
             .padding(Abstand.innenRand)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -108,7 +123,7 @@ struct GeldSeitenKachel: View {
                     .schrift(.kopf)
                     .accessibilityHidden(true)
                 Text(wort)
-                    .schrift(.blattTitel, schrumpft: 0.7)
+                    .schrift(.blattTitel, schrumpft: 0.6)
                     .lineLimit(1)
             }
             .foregroundStyle(BereichFarbe.gold.schrift.farbe)
@@ -117,7 +132,7 @@ struct GeldSeitenKachel: View {
 
     private func zeile(_ text: String, farbe: UIColor) -> some View {
         Text(text)
-            .schrift(.blattTitel, schrumpft: 0.7)
+            .schrift(.blattTitel, schrumpft: 0.6)
             .foregroundStyle(farbe.farbe)
             .lineLimit(1)
     }
