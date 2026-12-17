@@ -8,6 +8,11 @@ struct StartSeite: View {
     let zustand: AppZustand
 
     private var daten: UebersichtAnsicht { zustand.start.uebersicht }
+    /// Heute schon erfasste Sekunden vor „Start“ (N14), ab denen die laufende Uhr zählt; 0 = ab Start.
+    private var zeitBasis: Double {
+        guard let beginn = zustand.start.uhr?.beginn else { return 0 }
+        return zustand.zeitBasisSekunden(beginn: beginn, jetzt: zustand.festeZeit ?? Date())
+    }
 
     var body: some View {
         ScrollView {
@@ -19,7 +24,7 @@ struct StartSeite: View {
                 HStack(alignment: .top, spacing: Abstand.zwischenKacheln) {
                     if daten.zeit.an {
                         ZeitKachel(zeit: daten.zeit, uhr: zustand.start.uhr, arbeitet: zustand.arbeitet.contains(Vorgang.zeit),
-                                   festeZeit: zustand.festeZeit) {
+                                   festeZeit: zustand.festeZeit, basis: zeitBasis) {
                             zustand.tab = .kalender
                         } umschalten: {
                             Task { await zustand.zeitUmschalten() }
@@ -142,6 +147,8 @@ private struct ZeitKachel: View {
     let arbeitet: Bool
     /// Katalog: feste Uhr (die Zeit steht still); nil = echte Uhr, jede Sekunde neu.
     let festeZeit: Date?
+    /// Heute schon erfasste Sekunden vor dem Start: die Zahl zählt ab hier weiter (springt nach „Start“ nicht auf 0).
+    let basis: Double
     let aktion: @MainActor () -> Void
     let umschalten: @MainActor () -> Void
 
@@ -169,7 +176,7 @@ private struct ZeitKachel: View {
         .sensoryFeedback(.impact(weight: .medium), trigger: tipps)
     }
 
-    /// Die laufende Uhr: groß die Zeit seit Start, darunter „seit 9:12“.
+    /// Die laufende Uhr: groß die Zeit heute (Basis vor dem Start plus Zeit seit Start), darunter „seit 9:12“.
     @ViewBuilder
     private func laufend(_ beginn: Date) -> some View {
         Group {
@@ -188,12 +195,13 @@ private struct ZeitKachel: View {
     }
 
     private func laufendeZahl(_ beginn: Date, bis jetzt: Date) -> some View {
-        Text(UhrAnsicht.dauer(von: beginn, bis: jetzt))
+        let gezeigt = UhrAnsicht.dauer(von: beginn.addingTimeInterval(-basis), bis: jetzt)
+        return Text(gezeigt)
             .schrift(.zahl, schrumpft: 0.8)
             .foregroundStyle(BereichFarbe.blau.schrift.farbe)
             .lineLimit(1)
             .monospacedDigit()
-            .accessibilityLabel("Zeit läuft, \(UhrAnsicht.dauer(von: beginn, bis: jetzt))")
+            .accessibilityLabel("Zeit läuft, heute \(gezeigt)")
     }
 
     @ViewBuilder

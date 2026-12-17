@@ -89,6 +89,8 @@ final class AppZustand {
     var meldung: String?
     /// Feste Uhr für Katalog-Bilder (die laufende Zeit steht dann still); nil = die echte Uhr.
     @ObservationIgnored var festeZeit: Date?
+    /// N14: heute erfasste Zeit vor „Start“ (nur im Speicher); die laufende Uhr zählt ab hier weiter.
+    var zeitBasis: ZeitBasis?
 
     /// Zeitraum der Pille auf Geld. Ein Wechsel holt diesen Zeitraum.
     var zeitraum: Zeitraum = .monat {
@@ -406,13 +408,34 @@ final class AppZustand {
 
     /// Kachel Zeit: läuft die eigene Uhr, `zeit-stoppen`, sonst `zeit-starten`. Läuft sie in einer anderen Firma oder ist
     /// noch nichts da, geschieht nichts (der Server würde 409 antworten).
+    /// Beim Start merkt sich die App die heute schon erfasste Zeit (Basis), bevor die Antwort kommt: der Server liefert danach
+    /// nur die Zeit seit Start, die Kachel soll aber nicht auf 0 springen (sie zählt ab der Basis weiter).
     @discardableResult
-    func zeitUmschalten() async -> String? {
+    func zeitUmschalten(jetzt: Date = Date()) async -> String? {
         switch start.uhr?.zustand {
-        case .laeuft?: return await vorgang(Vorgang.zeit, "zeit-stoppen")
-        case .aus?: return await vorgang(Vorgang.zeit, "zeit-starten")
+        case .laeuft?:
+            let satz = await vorgang(Vorgang.zeit, "zeit-stoppen")
+            if satz == nil { zeitBasis = nil }
+            return satz
+        case .aus?:
+            let alt = zeitBasis
+            if let firma = firma?.kennung, start.uebersicht.zeit.heute.zustand == .wert, let sekunden = start.uebersicht.zeit.heute.wert {
+                zeitBasis = ZeitBasis(firma: firma, gemerkt: jetzt, sekunden: sekunden)
+            }
+            let satz = await vorgang(Vorgang.zeit, "zeit-starten")
+            if satz != nil { zeitBasis = alt }
+            return satz
         case .anderswo?, nil: return nil
         }
+    }
+
+    /// Sekunden, ab denen die laufende Uhr in der Kachel zählt: die gemerkte Basis, wenn sie zu dieser Firma und diesem Lauf
+    /// gehört (gemerkt am selben Tag, kurz vor `beginn`); sonst 0 (die Uhr lief schon, z. B. im Web gestartet).
+    func zeitBasisSekunden(beginn: Date, jetzt: Date, kalender: Calendar = .current) -> Double {
+        guard let basis = zeitBasis, basis.firma == firma?.kennung,
+              kalender.isDate(basis.gemerkt, inSameDayAs: jetzt),
+              beginn >= basis.gemerkt.addingTimeInterval(-ZeitBasis.spielraum) else { return 0 }
+        return basis.sekunden
     }
 
     /// Kreis eines Schritts: abhaken (oder, wenn er erledigt ist, wieder öffnen).
@@ -696,4 +719,15 @@ struct TerminEingabe: Equatable, Sendable {
         schreiber.timeZone = zone
         return schreiber.string(from: zeitpunkt)
     }
+}
+
+/// N14: die heute schon erfasste Zeit beim Tipp auf „Start“. Solange die Uhr läuft, liefert der Server nur die Zeit seit Start;
+/// die Kachel zeigt Basis plus laufende Zeit, damit die Zahl nach „Start“ nicht auf 0 springt und nach „Stopp“ stimmt.
+struct ZeitBasis: Equatable, Sendable {
+    /// Der Server stempelt den Start mit seiner Uhr; so viel darf sie vor der Uhr des Geräts liegen.
+    static let spielraum: TimeInterval = 120
+
+    var firma: String
+    var gemerkt: Date
+    var sekunden: Double
 }
