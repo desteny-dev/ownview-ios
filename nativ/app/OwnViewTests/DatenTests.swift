@@ -178,6 +178,10 @@ final class DatenTests: XCTestCase {
             "tm_team", "tm_team_dunkel", "tm_team_allein", "tm_team_allein_dunkel",
             "tm_person", "tm_person_dunkel", "tm_person_ich", "tm_person_ich_dunkel",
             "tm_person_ohne_rechte", "tm_person_ohne_rechte_dunkel",
+            // Auftrag N14: die App handelt (Zeit läuft, Knopf arbeitet, Fehlersatz, Blatt „Neuer Termin“ leer und ausgefüllt).
+            "ak_zeit_laeuft", "ak_zeit_laeuft_dunkel", "ak_knopf_arbeitet", "ak_knopf_arbeitet_dunkel",
+            "ak_fehlersatz", "ak_fehlersatz_dunkel", "ak_termin_leer", "ak_termin_leer_dunkel",
+            "ak_termin_ausgefuellt", "ak_termin_ausgefuellt_dunkel",
         ]
         XCTAssertEqual(SeitenKatalog.eintraege.map(\.name), erwartet)
     }
