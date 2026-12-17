@@ -32,8 +32,10 @@ enum SeitenKatalog {
         return alle
     }
 
-    /// So viele Einträge höchstens (mal drei Größen = Bilder).
-    static let hoechstens = 60
+    /// So viele Einträge höchstens (mal drei Größen = Bilder). Grund der Grenze ist die Zeit des App-Baus auf GitHub:
+    /// der Bilder-Schritt braucht etwa 7 s je Eintrag (68 Einträge = 458 s am 17.12.2026); 120 sind etwa 14 Minuten,
+    /// die Grenze des ganzen Laufs sind 45 Minuten. Nicht je Auftrag hochsetzen, sondern nur hier mit neuem Grund.
+    static let hoechstens = 120
 
     /// Ein Eintrag: Zustand aus den Beispiel-Daten, `einstellen` setzt Tab, Daten und Varianten.
     @MainActor
