@@ -86,8 +86,15 @@ enum BildHilfe {
     }
 
     /// Das Bild einer Seite auf einem Gerät (im Fenster der App gezeichnet). Entsteht kein Bild, schlägt der Test fehl.
+    /// N14: Unter Last war einmal ein Bild ganz einfarbig (gezeichnet, bevor die Seite da war); es wird dann genau einmal neu
+    /// gezeichnet (im Log `OWNVIEW_NEU`), bleibt es leer, schlägt der Test fehl.
     static func bild(von ansicht: AnyView, modus: KatalogEintrag.Modus, geraet: Geraet, name: String) throws -> UIImage {
-        try XCTUnwrap(try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name), "Kein Bild: \(name) \(geraet.name)")
+        if let bild = try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name) {
+            return bild
+        }
+        print("OWNVIEW_NEU \(name) \(geraet.name): leeres Bild, zweiter Versuch")
+        warte(0.5)
+        return try XCTUnwrap(try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name), "Kein Bild: \(name) \(geraet.name)")
     }
 
     /// Zeichnet die Seite an ihrem echten Platz im Fenster der App.
@@ -163,9 +170,19 @@ enum BildHilfe {
         format.preferredRange = .standard
         let rahmen = regler.view.bounds
         let seite: UIView = regler.view
+        // N14: Unter Last war ein Blatt nur halb gezeichnet (Hintergrund und Karten fehlten). Darum wird jede Seite zweimal
+        // gezeichnet: das erste Mal zum Aufwärmen, nach einer kurzen Pause gilt das zweite. Weichen beide ab, steht es im Log.
         var gezeichnet = false
-        let bild = UIGraphicsImageRenderer(bounds: rahmen, format: format).image { _ in
+        let renderer = UIGraphicsImageRenderer(bounds: rahmen, format: format)
+        let vorab = renderer.image { _ in
+            _ = seite.drawHierarchy(in: rahmen, afterScreenUpdates: true)
+        }
+        warte(0.15)
+        let bild = renderer.image { _ in
             gezeichnet = seite.drawHierarchy(in: rahmen, afterScreenUpdates: true)
+        }
+        if let a = vorab.cgImage?.dataProvider?.data, let b = bild.cgImage?.dataProvider?.data, (a as Data) != (b as Data) {
+            print("OWNVIEW_ANDERS \(name) \(geraet.name): erstes Bild wich vom zweiten ab")
         }
 
         // Für das Log: Ränder und, wo es sie gibt, Navigationsleiste und scrollende Fläche.
