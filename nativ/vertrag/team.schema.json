@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ownview.app/vertrag/team.schema.json",
+  "title": "GET /api/app/v1/firmen/<id>/team",
+  "description": "Auftrag N4: die Seite Team, fertig gerechnet und geschrieben, mit denselben Bausteinen wie die Web-Seite. Rechte wie im Web: die Personen-Liste ist die, die die Person sieht; wessen Zeit sie nicht sehen darf, dessen Anwesenheit und Zeit sind unbekannt, und dann auch „Heute da“. Gerechnet in der Zone aus dem Kopf X-Zeitzone (Uhrzeit „seit 9:12 da“).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hauptbox", "personen", "abteilungen"],
+  "properties": {
+    "hauptbox": {
+      "type": "object", "additionalProperties": false, "required": ["titel", "da", "von", "text", "fehlt", "eingang"],
+      "properties": {
+        "titel": { "const": "Heute da" },
+        "da": { "description": "Wie viele gerade da sind.", "$ref": "#/definitions/wert" },
+        "von": { "description": "Wie viele Personen im Team sind (unbekannt ohne Team-Recht).", "$ref": "#/definitions/wert" },
+        "text": { "description": "„2 von 3“", "$ref": "#/definitions/wert" },
+        "fehlt": { "description": "„Alle da“, „Ben ist nicht da“, „2 abwesend · 1 nicht da“.", "$ref": "#/definitions/wert" },
+        "eingang": { "description": "Allein in der Firma: die Hauptbox ist der Eingang „Person“; dann sind alle Werte leer.", "enum": ["Person", null] }
+      }
+    },
+    "personen": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["kennung", "name", "kurzName", "position", "orte", "anwesenheit", "zeit", "eingeladen", "ich"],
+        "properties": {
+          "kennung": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "kurzName": { "description": "„Anna B.“ (Name auf der Kachel)", "type": "string" },
+          "position": { "type": "string" },
+          "orte": { "description": "Wo die Person in der Liste steht (je Abteilung einmal, sonst ohne Abteilung) und welche Rolle dort unter dem Namen steht.",
+            "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["abteilung", "rolle"],
+              "properties": { "abteilung": { "type": ["string", "null"] }, "rolle": { "description": "„Leitung“, eine Rolle oder die Position.", "type": "string" } } } },
+          "anwesenheit": { "description": "„da“, „nicht da“ oder „abwesend“.", "$ref": "#/definitions/wert" },
+          "zeit": { "description": "„seit 9:12 da“; leer, wenn die Person nicht da ist.", "$ref": "#/definitions/wert" },
+          "eingeladen": { "type": "boolean" },
+          "ich": { "type": "boolean" }
+        }
+      }
+    },
+    "abteilungen": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["name", "personen", "da"],
+        "properties": { "name": { "type": "string" }, "personen": { "type": "integer", "minimum": 0 }, "da": { "description": "„1 von 2“", "$ref": "#/definitions/wert" } } }
+    }
+  },
+  "definitions": {
+    "wert": {
+      "description": "Ein Wert mit drei Zuständen (wie start.schema.json).",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["zustand", "text"], "properties": { "zustand": { "const": "wert" }, "wert": { "type": "number" }, "text": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["zustand"], "properties": { "zustand": { "enum": ["leer", "unbekannt"] } } }
+      ]
+    }
+  }
+}
