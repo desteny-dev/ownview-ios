@@ -1,0 +1,305 @@
+{
+  "firma": {
+    "kennung": "nordlicht",
+    "name": "Nordlicht Games"
+  },
+  "stand": "2026-12-10T11:02:04.222Z",
+  "kacheln": {
+    "hauptbox": "beitrag",
+    "zeit": true,
+    "geld": true,
+    "hauptziel": true,
+    "zeitErfassen": true,
+    "geradeDa": true,
+    "heuteMachbar": true
+  },
+  "hauptbox": {
+    "art": "beitrag",
+    "titel": "Mein Beitrag",
+    "zahl": {
+      "zustand": "wert",
+      "wert": 23,
+      "text": "23 %"
+    }
+  },
+  "beitrag": {
+    "zustand": "wert",
+    "wert": 23,
+    "text": "23 %"
+  },
+  "zeitMonatName": {
+    "zustand": "wert",
+    "text": "Dez."
+  },
+  "zeitMonat": {
+    "zustand": "wert",
+    "wert": 30600,
+    "text": "8:30"
+  },
+  "verfuegbar": {
+    "zustand": "wert",
+    "wert": 597750,
+    "text": "5.977,50 €"
+  },
+  "geldFeld": {
+    "art": "verfuegbar",
+    "titel": "Verfügbar",
+    "betrag": {
+      "zustand": "wert",
+      "wert": 597750,
+      "text": "5.977,50 €"
+    }
+  },
+  "hauptziel": {
+    "kennung": "wool-moon",
+    "titel": {
+      "zustand": "wert",
+      "text": "Spiel Wool Moon"
+    },
+    "fortschritt": {
+      "zustand": "wert",
+      "wert": 25,
+      "text": "25 %"
+    },
+    "naechsterTitel": {
+      "zustand": "wert",
+      "text": "Open World"
+    },
+    "naechstesDatum": {
+      "zustand": "wert",
+      "text": "18. März 2027"
+    },
+    "naechsterAbstand": {
+      "zustand": "wert",
+      "text": "in 3 Monaten"
+    },
+    "frist": {
+      "datum": "18. März 2027",
+      "noch": "in 3 Monaten",
+      "ton": "neutral"
+    }
+  },
+  "zeitHeute": {
+    "zustand": "wert",
+    "wert": 5400,
+    "text": "1:30"
+  },
+  "zeitHeuteText": {
+    "zustand": "wert",
+    "text": "Heute erfasst"
+  },
+  "uhr": {
+    "zustand": "aus"
+  },
+  "gerade": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 2,
+      "text": "2 von 6 da"
+    },
+    "personen": [
+      {
+        "kennung": "mia",
+        "name": "Mia Hofer",
+        "vorname": "Mia",
+        "kuerzel": "MH",
+        "da": true,
+        "ich": false
+      },
+      {
+        "kennung": "leon",
+        "name": "Leon Gruber",
+        "vorname": "Leon",
+        "kuerzel": "LG",
+        "da": true,
+        "ich": false
+      }
+    ],
+    "aktive": 6
+  },
+  "heuteMachbar": {
+    "zustand": "wert",
+    "zeilen": [
+      {
+        "kennung": "m-1",
+        "zielKennung": "messestand",
+        "titel": "Plakat drucken",
+        "ziel": "Messestand planen",
+        "dauer": "60 Min.",
+        "pille": {
+          "wort": "zu knapp",
+          "ton": "kritisch"
+        }
+      },
+      {
+        "kennung": "m-2",
+        "zielKennung": "messestand",
+        "titel": "Demo vorbereiten",
+        "ziel": "Messestand planen",
+        "dauer": "120 Min.",
+        "pille": {
+          "wort": "zu knapp",
+          "ton": "kritisch"
+        }
+      },
+      {
+        "kennung": "m-3",
+        "zielKennung": "wool-moon",
+        "titel": "Bosskampf testen",
+        "ziel": "Spiel Wool Moon",
+        "dauer": "90 Min."
+      }
+    ],
+    "anzahl": 5
+  },
+  "uebersicht": {
+    "hauptziel": {
+      "kennung": "wool-moon",
+      "titel": {
+        "zustand": "wert",
+        "text": "Spiel Wool Moon"
+      },
+      "fortschritt": {
+        "zustand": "wert",
+        "wert": 25,
+        "text": "25 %"
+      },
+      "meilensteine": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1 von 3 Meilensteinen"
+      },
+      "naechster": {
+        "zustand": "wert",
+        "text": "Open World"
+      },
+      "naechstesDatum": {
+        "zustand": "wert",
+        "text": "19. Jan. 2027"
+      },
+      "naechsterAbstand": {
+        "zustand": "wert",
+        "text": "in 1 Monat"
+      }
+    },
+    "zeit": {
+      "an": true,
+      "heute": {
+        "zustand": "wert",
+        "wert": 5400,
+        "text": "1:30"
+      },
+      "woche": {
+        "zustand": "wert",
+        "wert": 30600,
+        "text": "8:30"
+      }
+    },
+    "geld": {
+      "an": true,
+      "verfuegbar": {
+        "zustand": "wert",
+        "wert": 597750,
+        "text": "5.977,50 €"
+      },
+      "veraenderung": {
+        "zustand": "wert",
+        "wert": 114500,
+        "text": "+1.145,00 €"
+      },
+      "zeitraum": "diesen Monat"
+    },
+    "team": {
+      "an": true,
+      "da": {
+        "zustand": "wert",
+        "wert": 2,
+        "text": "2"
+      },
+      "gesamt": {
+        "zustand": "wert",
+        "wert": 6,
+        "text": "6"
+      },
+      "text": {
+        "zustand": "wert",
+        "wert": 2,
+        "text": "2 von 6 da"
+      },
+      "personen": [
+        {
+          "kennung": "mia",
+          "name": "Mia Hofer",
+          "vorname": "Mia",
+          "kuerzel": "MH",
+          "ich": false,
+          "seit": {
+            "zustand": "wert",
+            "text": "seit 9:14 da"
+          }
+        },
+        {
+          "kennung": "leon",
+          "name": "Leon Gruber",
+          "vorname": "Leon",
+          "kuerzel": "LG",
+          "ich": false,
+          "seit": {
+            "zustand": "wert",
+            "text": "seit 10:08 da"
+          }
+        }
+      ]
+    },
+    "heute": {
+      "zustand": "wert",
+      "termin": {
+        "kennung": "playtest",
+        "datum": "2026-12-11",
+        "titel": "Playtest Wool Moon",
+        "ganztag": false,
+        "blattOben": "FR",
+        "blattTag": {
+          "zustand": "wert",
+          "wert": 11,
+          "text": "11"
+        },
+        "unter": "14:00 – 15:00 · morgen",
+        "wann": "Fr 11. · 14:00"
+      },
+      "aufgaben": [
+        {
+          "kennung": "m-1",
+          "zielKennung": "messestand",
+          "titel": "Plakat drucken",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 60,
+            "text": "60 Min."
+          }
+        },
+        {
+          "kennung": "m-2",
+          "zielKennung": "messestand",
+          "titel": "Demo vorbereiten",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 120,
+            "text": "120 Min."
+          }
+        },
+        {
+          "kennung": "m-3",
+          "zielKennung": "wool-moon",
+          "titel": "Bosskampf testen",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 90,
+            "text": "90 Min."
+          }
+        }
+      ],
+      "anzahl": 5
+    }
+  }
+}
