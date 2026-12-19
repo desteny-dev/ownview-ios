@@ -39,9 +39,10 @@ enum SeitenKatalog {
     /// So viele Einträge höchstens (mal drei Größen = Bilder). Grund der Grenze ist die Zeit des App-Baus auf GitHub:
     /// der Bilder-Schritt braucht etwa 7 s je Eintrag (68 Einträge = 458 s am 17.12.2026); 120 sind etwa 14 Minuten,
     /// die Grenze des ganzen Laufs sind 45 Minuten. Nicht je Auftrag hochsetzen, sondern nur hier mit neuem Grund.
-    /// Auftrag D4 (19.12.2026): 126, die Seite Dokumente braucht 6 Einträge (voll hell und dunkel, gefiltert, leer, geöffnet,
-    /// Blatt „Neues Dokument“), etwa 42 s mehr; zusammen etwa 15 Minuten, weit unter den 45 Minuten des Laufs.
-    static let hoechstens = 126
+    /// Auftrag D4 (19.12.2026): 135. Die Seite Dokumente braucht 6 Einträge (voll hell und dunkel, gefiltert, leer, geöffnet,
+    /// Blatt „Neues Dokument“), dazu die 9 aus D3R Teil 5 und 7 im Ausgangsstand (zl_ziel_ohne …, ak_termin_ort …).
+    /// Gemessen: Lauf 50502432788 mit 135 Einträgen, Bilder-Schritt 501 s, weit unter den 45 Minuten des Laufs.
+    static let hoechstens = 135
 
     /// Ein Eintrag: Zustand aus den Beispiel-Daten, `einstellen` setzt Tab, Daten und Varianten.
     @MainActor

@@ -161,7 +161,10 @@ final class DatenTests: XCTestCase {
             "kal_termin", "kal_termin_dunkel", "kal_leer", "kal_leer_dunkel",
             // Auftrag N9: die Seite Ziele (Liste, gefiltert, leer, Ziel-Seite, Kalender-Ansicht).
             "zl_liste", "zl_liste_dunkel", "zl_gefiltert", "zl_gefiltert_dunkel", "zl_leer", "zl_leer_dunkel",
-            "zl_ziel", "zl_ziel_dunkel", "zl_kalender", "zl_kalender_dunkel",
+            "zl_ziel", "zl_ziel_dunkel",
+            // Auftrag D3R Teil 7: Ziel ohne Unterziele, Erledigt-Liste, alles erledigt.
+            "zl_ziel_ohne", "zl_ziel_ohne_dunkel", "zl_erledigt", "zl_erledigt_dunkel", "zl_alles_erledigt",
+            "zl_kalender", "zl_kalender_dunkel",
             // Auftrag N10: Geld mit Unterseiten (Seite, Woche, Jahr, vier Unterseiten, leer), alles mit gd_ am Anfang.
             "gd_seite", "gd_seite_dunkel", "gd_woche", "gd_jahr",
             "gd_transaktionen", "gd_transaktionen_dunkel", "gd_fixkosten", "gd_fixkosten_dunkel",
@@ -187,6 +190,8 @@ final class DatenTests: XCTestCase {
             "ak_zeit_laeuft", "ak_zeit_laeuft_dunkel", "ak_knopf_arbeitet", "ak_knopf_arbeitet_dunkel",
             "ak_fehlersatz", "ak_fehlersatz_dunkel", "ak_termin_leer", "ak_termin_leer_dunkel",
             "ak_termin_ausgefuellt", "ak_termin_ausgefuellt_dunkel",
+            // Auftrag D3R Teil 5: die Blätter „Ort“ und „Eingeladen“ über „Neuer Termin“.
+            "ak_termin_ort", "ak_termin_ort_dunkel", "ak_termin_eingeladen", "ak_termin_eingeladen_dunkel",
             // Auftrag D4: die Seite Dokumente (voll, gefiltert, leer, ein Dokument geöffnet, Blatt „Neues Dokument“).
             "dk_voll", "dk_voll_dunkel", "dk_gefiltert", "dk_leer", "dk_offen", "dk_hochladen",
         ]
