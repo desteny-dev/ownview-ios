@@ -1,0 +1,297 @@
+{
+  "firma": {
+    "kennung": "baeckerei",
+    "name": "Bäckerei Sonnenkorn"
+  },
+  "stand": "2026-12-10T11:02:20.900Z",
+  "kacheln": {
+    "hauptbox": "beitrag",
+    "zeit": true,
+    "geld": true,
+    "hauptziel": true,
+    "zeitErfassen": true,
+    "geradeDa": true,
+    "heuteMachbar": true
+  },
+  "hauptbox": {
+    "art": "beitrag",
+    "titel": "Mein Beitrag",
+    "zahl": {
+      "zustand": "wert",
+      "wert": 18,
+      "text": "18 %"
+    }
+  },
+  "beitrag": {
+    "zustand": "wert",
+    "wert": 18,
+    "text": "18 %"
+  },
+  "zeitMonatName": {
+    "zustand": "wert",
+    "text": "Dez."
+  },
+  "zeitMonat": {
+    "zustand": "wert",
+    "wert": 61200,
+    "text": "17:00"
+  },
+  "verfuegbar": {
+    "zustand": "wert",
+    "wert": 1392400,
+    "text": "13.924,00 €"
+  },
+  "geldFeld": {
+    "art": "verfuegbar",
+    "titel": "Verfügbar",
+    "betrag": {
+      "zustand": "wert",
+      "wert": 1392400,
+      "text": "13.924,00 €"
+    }
+  },
+  "hauptziel": {
+    "kennung": "zweite-filiale",
+    "titel": {
+      "zustand": "wert",
+      "text": "Zweite Filiale eröffnen"
+    },
+    "fortschritt": {
+      "zustand": "wert",
+      "wert": 33,
+      "text": "33 %"
+    },
+    "naechsterTitel": {
+      "zustand": "wert",
+      "text": "Standort finden"
+    },
+    "naechstesDatum": {
+      "zustand": "wert",
+      "text": "28. Juni 2027"
+    },
+    "naechsterAbstand": {
+      "zustand": "wert",
+      "text": "in 6 Monaten"
+    },
+    "frist": {
+      "datum": "28. Juni 2027",
+      "noch": "in 6 Monaten",
+      "ton": "neutral"
+    }
+  },
+  "zeitHeute": {
+    "zustand": "wert",
+    "wert": 5400,
+    "text": "1:30"
+  },
+  "zeitHeuteText": {
+    "zustand": "wert",
+    "text": "Heute erfasst"
+  },
+  "uhr": {
+    "zustand": "aus"
+  },
+  "gerade": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 2,
+      "text": "2 von 6 da"
+    },
+    "personen": [
+      {
+        "kennung": "mia",
+        "name": "Mia Hofer",
+        "vorname": "Mia",
+        "kuerzel": "MH",
+        "da": true,
+        "ich": false
+      },
+      {
+        "kennung": "leon",
+        "name": "Leon Gruber",
+        "vorname": "Leon",
+        "kuerzel": "LG",
+        "da": true,
+        "ich": false
+      }
+    ],
+    "aktive": 6
+  },
+  "heuteMachbar": {
+    "zustand": "wert",
+    "zeilen": [
+      {
+        "kennung": "m-1",
+        "zielKennung": "neue-torte",
+        "titel": "Verkostung im Team",
+        "ziel": "Neue Torte ins Sortiment",
+        "dauer": "60 Min."
+      },
+      {
+        "kennung": "m-2",
+        "zielKennung": "neue-torte",
+        "titel": "Preis festlegen",
+        "ziel": "Neue Torte ins Sortiment",
+        "dauer": "30 Min."
+      },
+      {
+        "kennung": "standort",
+        "zielKennung": "zweite-filiale",
+        "titel": "Standort finden",
+        "ziel": "Zweite Filiale eröffnen",
+        "dauer": "360 Min."
+      }
+    ],
+    "anzahl": 3
+  },
+  "uebersicht": {
+    "hauptziel": {
+      "kennung": "zweite-filiale",
+      "titel": {
+        "zustand": "wert",
+        "text": "Zweite Filiale eröffnen"
+      },
+      "fortschritt": {
+        "zustand": "wert",
+        "wert": 33,
+        "text": "33 %"
+      },
+      "meilensteine": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1 von 3 Meilensteinen"
+      },
+      "naechster": {
+        "zustand": "wert",
+        "text": "Standort finden"
+      },
+      "naechstesDatum": {
+        "zustand": "wert",
+        "text": "9. Jan. 2027"
+      },
+      "naechsterAbstand": {
+        "zustand": "wert",
+        "text": "in 30 Tagen"
+      }
+    },
+    "zeit": {
+      "an": true,
+      "heute": {
+        "zustand": "wert",
+        "wert": 5400,
+        "text": "1:30"
+      },
+      "woche": {
+        "zustand": "wert",
+        "wert": 43200,
+        "text": "12:00"
+      }
+    },
+    "geld": {
+      "an": true,
+      "verfuegbar": {
+        "zustand": "wert",
+        "wert": 1392400,
+        "text": "13.924,00 €"
+      },
+      "veraenderung": {
+        "zustand": "wert",
+        "wert": 184100,
+        "text": "+1.841,00 €"
+      },
+      "zeitraum": "diesen Monat"
+    },
+    "team": {
+      "an": true,
+      "da": {
+        "zustand": "wert",
+        "wert": 2,
+        "text": "2"
+      },
+      "gesamt": {
+        "zustand": "wert",
+        "wert": 6,
+        "text": "6"
+      },
+      "text": {
+        "zustand": "wert",
+        "wert": 2,
+        "text": "2 von 6 da"
+      },
+      "personen": [
+        {
+          "kennung": "mia",
+          "name": "Mia Hofer",
+          "vorname": "Mia",
+          "kuerzel": "MH",
+          "ich": false,
+          "seit": {
+            "zustand": "wert",
+            "text": "seit 6:00 da"
+          }
+        },
+        {
+          "kennung": "leon",
+          "name": "Leon Gruber",
+          "vorname": "Leon",
+          "kuerzel": "LG",
+          "ich": false,
+          "seit": {
+            "zustand": "wert",
+            "text": "seit 9:15 da"
+          }
+        }
+      ]
+    },
+    "heute": {
+      "zustand": "wert",
+      "termin": {
+        "kennung": "mehl-lieferung",
+        "datum": "2026-12-11",
+        "titel": "Mehl-Lieferung",
+        "ganztag": false,
+        "blattOben": "FR",
+        "blattTag": {
+          "zustand": "wert",
+          "wert": 11,
+          "text": "11"
+        },
+        "unter": "07:00 – 08:00 · morgen",
+        "wann": "Fr 11. · 07:00"
+      },
+      "aufgaben": [
+        {
+          "kennung": "m-1",
+          "zielKennung": "neue-torte",
+          "titel": "Verkostung im Team",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 60,
+            "text": "60 Min."
+          }
+        },
+        {
+          "kennung": "m-2",
+          "zielKennung": "neue-torte",
+          "titel": "Preis festlegen",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 30,
+            "text": "30 Min."
+          }
+        },
+        {
+          "kennung": "standort",
+          "zielKennung": "zweite-filiale",
+          "titel": "Standort finden",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 360,
+            "text": "360 Min."
+          }
+        }
+      ],
+      "anzahl": 3
+    }
+  }
+}
