@@ -164,6 +164,42 @@ final class AktionTests: XCTestCase {
         XCTAssertNil(zustand.meldung)
     }
 
+    /// Nach „Start“ springt die Zahl nicht auf 0: die Kachel zählt ab der heute schon erfassten Zeit (1:30) weiter.
+    /// Lief die Uhr schon (z. B. im Web gestartet), gibt es keine Basis; nach „Stopp“ ist sie weg.
+    func testZeitZaehltAbHeuteWeiter() async throws {
+        let zustand = try await geladen()
+        XCTAssertEqual(zustand.start.uebersicht.zeit.heute.gezeigt, "1:30")
+        let gedrueckt = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-17T08:12:00Z"))
+        let laeuft = try start(uhr: ["zustand": "laeuft", "seit": "2026-12-17T08:12:01.000Z"])
+        NachgestellterServer.setze(aktionPfad, status: 200,
+                                   inhalt: try antwort("zeit-starten", kennung: nil, geaendert: ["start"], art: "start", daten: laeuft))
+        await zustand.zeitUmschalten(jetzt: gedrueckt)
+        await zustand.abrufFertig()
+
+        let beginn = try XCTUnwrap(zustand.start.uhr?.beginn)
+        let spaeter = beginn.addingTimeInterval(65)
+        let basis = zustand.zeitBasisSekunden(beginn: beginn, jetzt: spaeter)
+        XCTAssertEqual(basis, 5_400)
+        XCTAssertEqual(UhrAnsicht.dauer(von: beginn.addingTimeInterval(-basis), bis: spaeter), "1:31")
+        // Eine Uhr, die lange vor dem Tipp lief, gehört nicht zu dieser Basis.
+        XCTAssertEqual(zustand.zeitBasisSekunden(beginn: gedrueckt.addingTimeInterval(-3_600), jetzt: spaeter), 0)
+
+        let aus = try objekt("start__voll")
+        NachgestellterServer.setze(aktionPfad, status: 200,
+                                   inhalt: try antwort("zeit-stoppen", kennung: nil, geaendert: ["start"], art: "start", daten: aus))
+        await zustand.zeitUmschalten()
+        await zustand.abrufFertig()
+        XCTAssertNil(zustand.zeitBasis)
+    }
+
+    /// Lehnt der Server den Start ab, bleibt keine Basis stehen.
+    func testZeitBasisNachAblehnungWeg() async throws {
+        let zustand = try await geladen()
+        NachgestellterServer.setze(aktionPfad, status: 403, inhalt: #"{"error":"Keine Berechtigung."}"#)
+        await zustand.zeitUmschalten()
+        XCTAssertNil(zustand.zeitBasis)
+    }
+
     /// Stopp: läuft die Uhr, schickt die Kachel `zeit-stoppen`; danach steht die Zahl aus der Antwort (nie „lädt“).
     func testZeitStoppenWennSieLaeuft() async throws {
         let zustand = try await geladen(uhr: ["zustand": "laeuft", "seit": "2026-12-17T08:12:00.000Z"])
