@@ -42,8 +42,9 @@ enum SeitenKatalog {
     /// Auftrag D4 (19.12.2026): 135. Die Seite Dokumente braucht 6 Einträge (voll hell und dunkel, gefiltert, leer, geöffnet,
     /// Blatt „Neues Dokument“), dazu die 9 aus D3R Teil 5 und 7 im Ausgangsstand (zl_ziel_ohne …, ak_termin_ort …).
     /// Gemessen: Lauf 50502432788 mit 135 Einträgen, Bilder-Schritt 501 s, weit unter den 45 Minuten des Laufs.
-    /// Auftrag D4B: 134 (gd_dokumente_leer hell und dunkel weg, die Kachel öffnet jetzt die Seite Dokumente mit den dk_-Einträgen;
-    /// neu gd_transaktionen_bueroklammer). Grenze bleibt 135.
+    /// Auftrag D4B: 124 (Ausgangsstand nativ/z6 125; gd_dokumente_leer hell und dunkel weg, die Kachel öffnet jetzt die Seite
+    /// Dokumente mit den dk_-Einträgen; neu gd_transaktionen_bueroklammer). Gemessen: Lauf 50521026748, Bilder-Schritt 418 s.
+    /// Grenze bleibt 135.
     static let hoechstens = 135
 
     /// Ein Eintrag: Zustand aus den Beispiel-Daten, `einstellen` setzt Tab, Daten und Varianten.
