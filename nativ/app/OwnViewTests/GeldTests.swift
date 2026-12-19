@@ -347,4 +347,15 @@ final class GeldTests: XCTestCase {
         XCTAssertEqual(GeldRechnung.buchungenText(1), "1 Buchung")
         XCTAssertEqual(GeldRechnung.buchungenText(6), "6 Buchungen")
     }
+
+    /// Bilder Runde 2 (D3R): leere Unterseiten zeigen im Kopf „0,00 €“ statt des grauen Lade-Platzhalters.
+    func testKopfZeigtLeerAlsNull() throws {
+        let leer = try lade("geld__leer")
+        XCTAssertEqual(GeldRechnung.kopfText(try XCTUnwrap(leer.fixkosten?.proMonat)), "0,00\u{00A0}€")
+        XCTAssertEqual(GeldRechnung.kopfText(leer.hauptbox.differenz), "0,00\u{00A0}€")
+        XCTAssertNil(GeldRechnung.kopfText(Wert.unbekannt))
+        let posten = try lade("geld__posten")
+        let monat = try XCTUnwrap(posten.fixkosten?.proMonat)
+        XCTAssertEqual(GeldRechnung.kopfText(monat), monat.gezeigt)
+    }
 }

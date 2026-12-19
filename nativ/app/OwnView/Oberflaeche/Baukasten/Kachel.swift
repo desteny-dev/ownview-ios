@@ -96,7 +96,7 @@ struct Kachel<Fuss: View>: View {
             switch wert.zustand {
             case .wert:
                 Text(wert.text ?? "")
-                    .schrift(.blattTitel, schrumpft: 0.6)
+                    .schrift(.blattTitel, schrumpft: 0.5)
                     .lineLimit(1)
                     .layoutPriority(1)
             case .leer:

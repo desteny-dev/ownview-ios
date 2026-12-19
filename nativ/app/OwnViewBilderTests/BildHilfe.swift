@@ -86,8 +86,17 @@ enum BildHilfe {
     }
 
     /// Das Bild einer Seite auf einem Gerät (im Fenster der App gezeichnet). Entsteht kein Bild, schlägt der Test fehl.
+    /// D3R Lauf 50493617574: `ak_knopf_arbeitet` (drehendes Rad) kam auf einem Gerät einmal einfarbig zurück, auf den anderen nicht.
+    /// Darum wird ein leeres Bild bis zu zweimal neu gezeichnet; bleibt es leer, schlägt der Test weiter fehl.
     static func bild(von ansicht: AnyView, modus: KatalogEintrag.Modus, geraet: Geraet, name: String) throws -> UIImage {
-        try XCTUnwrap(try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name), "Kein Bild: \(name) \(geraet.name)")
+        for versuch in 1...3 {
+            if let bild = try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name) {
+                return bild
+            }
+            print("OWNVIEW_LEER \(name) \(geraet.name) Versuch \(versuch)")
+            warte(0.3)
+        }
+        return try XCTUnwrap(nil as UIImage?, "Kein Bild: \(name) \(geraet.name) (dreimal einfarbig)")
     }
 
     /// Zeichnet die Seite an ihrem echten Platz im Fenster der App.

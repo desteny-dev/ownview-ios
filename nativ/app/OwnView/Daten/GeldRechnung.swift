@@ -288,6 +288,18 @@ extension GeldRechnung {
         }
     }
 
+    /// Die Zahl in der Kopf-Box einer Unterseite (Bilder Runde 2, D3R): geladen und leer heißt null, nicht „lädt“. Nur wenn
+    /// wirklich nichts geladen ist, bleibt der Platzhalter (nil).
+    static func kopfText(_ wert: Wert) -> String? {
+        if let text = wert.gezeigt {
+            return text
+        }
+        return wert.istLeer ? nullEuro : nil
+    }
+
+    /// Null Euro in der Schreibweise des Servers (geschütztes Leerzeichen vor €).
+    static let nullEuro = "0,00\u{00A0}€"
+
     // MARK: Filter
 
     /// Passt die Buchung zum Filter? „ein“ = Einnahme, „aus“ = Ausgabe.

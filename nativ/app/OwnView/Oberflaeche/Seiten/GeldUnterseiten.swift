@@ -130,11 +130,11 @@ struct GeldKopfKarte: View {
                 .schrift(.neben)
                 .lineLimit(1)
                 .truncationMode(.tail)
-            if let text = zahl.gezeigt, ton == .neutral {
+            if let text = GeldRechnung.kopfText(zahl), ton == .neutral {
                 Text(text)
                     .schrift(.zahl, schrumpft: 0.6)
                     .lineLimit(1)
-            } else if let text = zahl.gezeigt {
+            } else if let text = GeldRechnung.kopfText(zahl) {
                 Text(text)
                     .schrift(.zahl, schrumpft: 0.6)
                     .foregroundStyle(ton.farbe(auf: verlauf).farbe)
