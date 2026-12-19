@@ -1,0 +1,183 @@
+{
+  "hauptbox": {
+    "titel": "Heute da",
+    "da": {
+      "zustand": "wert",
+      "wert": 2,
+      "text": "2"
+    },
+    "von": {
+      "zustand": "wert",
+      "wert": 6,
+      "text": "6"
+    },
+    "text": {
+      "zustand": "wert",
+      "text": "2 von 6"
+    },
+    "fehlt": {
+      "zustand": "wert",
+      "text": "1 abwesend · 3 nicht da"
+    },
+    "eingang": null
+  },
+  "personen": [
+    {
+      "kennung": "anna",
+      "name": "Anna Berger",
+      "kurzName": "Anna B.",
+      "position": "Inhaber",
+      "orte": [
+        {
+          "abteilung": null,
+          "rolle": "Inhaber"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "nicht da"
+      },
+      "zeit": {
+        "zustand": "leer"
+      },
+      "eingeladen": false,
+      "ich": true
+    },
+    {
+      "kennung": "mia",
+      "name": "Mia Hofer",
+      "kurzName": "Mia H.",
+      "position": "Mitarbeitende",
+      "orte": [
+        {
+          "abteilung": "Backstube",
+          "rolle": "Leitung"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "da"
+      },
+      "zeit": {
+        "zustand": "wert",
+        "text": "seit 6:00 da"
+      },
+      "eingeladen": false,
+      "ich": false
+    },
+    {
+      "kennung": "leon",
+      "name": "Leon Gruber",
+      "kurzName": "Leon G.",
+      "position": "Mitarbeitende",
+      "orte": [
+        {
+          "abteilung": "Lieferung",
+          "rolle": "Leitung"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "da"
+      },
+      "zeit": {
+        "zustand": "wert",
+        "text": "seit 9:15 da"
+      },
+      "eingeladen": false,
+      "ich": false
+    },
+    {
+      "kennung": "jana",
+      "name": "Jana Wolf",
+      "kurzName": "Jana W.",
+      "position": "Mitarbeitende",
+      "orte": [
+        {
+          "abteilung": "Verkauf",
+          "rolle": "Mitarbeitende"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "abwesend"
+      },
+      "zeit": {
+        "zustand": "leer"
+      },
+      "eingeladen": false,
+      "ich": false
+    },
+    {
+      "kennung": "felix",
+      "name": "Felix Brandt",
+      "kurzName": "Felix B.",
+      "position": "Mitarbeitende",
+      "orte": [
+        {
+          "abteilung": "Backstube",
+          "rolle": "Mitarbeitende"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "nicht da"
+      },
+      "zeit": {
+        "zustand": "leer"
+      },
+      "eingeladen": false,
+      "ich": false
+    },
+    {
+      "kennung": "sophie",
+      "name": "Sophie Lang",
+      "kurzName": "Sophie L.",
+      "position": "Mitarbeitende",
+      "orte": [
+        {
+          "abteilung": "Verkauf",
+          "rolle": "Leitung"
+        }
+      ],
+      "anwesenheit": {
+        "zustand": "wert",
+        "text": "nicht da"
+      },
+      "zeit": {
+        "zustand": "leer"
+      },
+      "eingeladen": false,
+      "ich": false
+    }
+  ],
+  "abteilungen": [
+    {
+      "name": "Backstube",
+      "personen": 2,
+      "da": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1 von 2"
+      }
+    },
+    {
+      "name": "Verkauf",
+      "personen": 2,
+      "da": {
+        "zustand": "wert",
+        "wert": 0,
+        "text": "0 von 2"
+      }
+    },
+    {
+      "name": "Lieferung",
+      "personen": 1,
+      "da": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1 von 1"
+      }
+    }
+  ]
+}

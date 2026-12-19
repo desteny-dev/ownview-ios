@@ -1,0 +1,167 @@
+{
+  "aktion": "zeit-stoppen",
+  "firma": "online",
+  "kennung": "zeiteintrag-1",
+  "geaendert": [
+    "start",
+    "kalender",
+    "team"
+  ],
+  "ansicht": {
+    "art": "start",
+    "daten": {
+      "firma": {
+        "kennung": "online",
+        "name": "Sonnenkorn Online"
+      },
+      "stand": "2026-12-10T11:02:22.568Z",
+      "kacheln": {
+        "hauptbox": "beitrag",
+        "zeit": true,
+        "geld": true,
+        "hauptziel": true,
+        "zeitErfassen": true,
+        "geradeDa": true,
+        "heuteMachbar": true
+      },
+      "hauptbox": {
+        "art": "beitrag",
+        "titel": "Mein Beitrag",
+        "zahl": {
+          "zustand": "wert",
+          "wert": 100,
+          "text": "100 %"
+        }
+      },
+      "beitrag": {
+        "zustand": "wert",
+        "wert": 100,
+        "text": "100 %"
+      },
+      "zeitMonatName": {
+        "zustand": "wert",
+        "text": "Dez."
+      },
+      "zeitMonat": {
+        "zustand": "wert",
+        "wert": 5400,
+        "text": "1:30"
+      },
+      "verfuegbar": {
+        "zustand": "leer"
+      },
+      "geldFeld": {
+        "art": "verfuegbar",
+        "titel": "Verfügbar",
+        "betrag": {
+          "zustand": "leer"
+        }
+      },
+      "hauptziel": {
+        "titel": {
+          "zustand": "leer"
+        },
+        "fortschritt": {
+          "zustand": "leer"
+        },
+        "naechsterTitel": {
+          "zustand": "leer"
+        },
+        "naechstesDatum": {
+          "zustand": "leer"
+        },
+        "naechsterAbstand": {
+          "zustand": "leer"
+        }
+      },
+      "zeitHeute": {
+        "zustand": "wert",
+        "wert": 5400,
+        "text": "1:30"
+      },
+      "zeitHeuteText": {
+        "zustand": "wert",
+        "text": "Heute erfasst"
+      },
+      "uhr": {
+        "zustand": "aus"
+      },
+      "gerade": {
+        "anzahl": {
+          "zustand": "leer"
+        },
+        "personen": [],
+        "aktive": 1
+      },
+      "heuteMachbar": {
+        "zustand": "leer",
+        "zeilen": [],
+        "anzahl": 0
+      },
+      "uebersicht": {
+        "hauptziel": {
+          "titel": {
+            "zustand": "leer"
+          },
+          "fortschritt": {
+            "zustand": "leer"
+          },
+          "meilensteine": {
+            "zustand": "leer"
+          },
+          "naechster": {
+            "zustand": "leer"
+          },
+          "naechstesDatum": {
+            "zustand": "leer"
+          },
+          "naechsterAbstand": {
+            "zustand": "leer"
+          }
+        },
+        "zeit": {
+          "an": true,
+          "heute": {
+            "zustand": "wert",
+            "wert": 5400,
+            "text": "1:30"
+          },
+          "woche": {
+            "zustand": "wert",
+            "wert": 5400,
+            "text": "1:30"
+          }
+        },
+        "geld": {
+          "an": true,
+          "verfuegbar": {
+            "zustand": "leer"
+          },
+          "veraenderung": {
+            "zustand": "leer"
+          },
+          "zeitraum": "diesen Monat"
+        },
+        "team": {
+          "an": true,
+          "da": {
+            "zustand": "leer"
+          },
+          "gesamt": {
+            "zustand": "leer"
+          },
+          "text": {
+            "zustand": "leer"
+          },
+          "personen": []
+        },
+        "heute": {
+          "zustand": "leer",
+          "termin": null,
+          "aufgaben": [],
+          "anzahl": 0
+        }
+      }
+    }
+  }
+}
