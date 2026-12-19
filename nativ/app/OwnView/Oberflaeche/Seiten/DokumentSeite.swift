@@ -159,7 +159,7 @@ struct DokumentSeite: View {
             }
             .accessibilityIdentifier(Bedienkennung.dokumentArt)
             DokumentTrennlinie()
-            DokumentWahlZeile(wort: "Buchung", wert: eintrag.buchung?.zeile ?? "Keine", gesetzt: eintrag.buchung != nil,
+            DokumentWahlZeile(wort: "Buchung", wert: eintrag.buchung?.kurz ?? "Keine", gesetzt: eintrag.buchung != nil,
                               symbol: eintrag.buchung == nil ? nil : "paperclip") {
                 nameAktiv = false
                 wahl = .buchung

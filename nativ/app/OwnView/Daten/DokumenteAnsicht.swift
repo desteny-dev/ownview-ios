@@ -194,6 +194,9 @@ struct DokumentBuchung: Decodable, Sendable, Equatable, Identifiable, Hashable {
 
     /// „Mehl · 4. Dez. · −310,00 €“.
     var zeile: String { [titel, datumText, betrag.gezeigt ?? ""].filter { !$0.isEmpty }.joined(separator: " · ") }
+
+    /// „Mehl · −310,00 €“: kurz für die Zeile „Buchung“ (passt auch auf das kleine iPhone; Lauf 50505503383 schnitt die lange Form ab).
+    var kurz: String { [titel, betrag.gezeigt ?? ""].filter { !$0.isEmpty }.joined(separator: " · ") }
 }
 
 

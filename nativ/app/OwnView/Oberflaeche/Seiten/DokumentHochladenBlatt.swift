@@ -187,7 +187,7 @@ struct DokumentHochladenBlatt: View {
             }
             .accessibilityIdentifier(Bedienkennung.dokumentArt)
             DokumentTrennlinie()
-            DokumentWahlZeile(wort: "Buchung", wert: gewaehlteBuchung?.zeile ?? "Keine", gesetzt: gewaehlteBuchung != nil,
+            DokumentWahlZeile(wort: "Buchung", wert: gewaehlteBuchung?.kurz ?? "Keine", gesetzt: gewaehlteBuchung != nil,
                               symbol: gewaehlteBuchung == nil ? nil : "paperclip") {
                 nameAktiv = false
                 wahl = .buchung

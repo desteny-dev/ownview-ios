@@ -192,9 +192,11 @@ struct DokumentZeile: View {
                     Text(eintrag.name)
                         .schrift(.text)
                         .lineLimit(1)
+                    // zwei Zeilen erlaubt: auf dem kleinen iPhone passt „Rechnung · 10. Dez. · 22 KB“ nicht in eine (Lauf 50505503383)
                     Text(eintrag.unterzeile)
                         .schrift(.neben)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                     if let buchung = eintrag.buchung {
                         DokumentBueroklammer(text: buchung.titel)
                     }

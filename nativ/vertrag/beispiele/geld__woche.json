@@ -135,7 +135,8 @@
             "rhythmus": null,
             "vorgemerkt": false,
             "zaehlt": true,
-            "herkunft": "Von Hand"
+            "herkunft": "Von Hand",
+            "dokumente": 0
           },
           {
             "kennung": "e:i-2",
@@ -150,7 +151,8 @@
             "rhythmus": null,
             "vorgemerkt": false,
             "zaehlt": true,
-            "herkunft": "Von Hand"
+            "herkunft": "Von Hand",
+            "dokumente": 0
           }
         ]
       },
@@ -171,7 +173,8 @@
             "rhythmus": null,
             "vorgemerkt": false,
             "zaehlt": true,
-            "herkunft": "Von Hand"
+            "herkunft": "Von Hand",
+            "dokumente": 0
           },
           {
             "kennung": "a:e-4",
@@ -186,7 +189,8 @@
             "rhythmus": null,
             "vorgemerkt": false,
             "zaehlt": true,
-            "herkunft": "Von Hand"
+            "herkunft": "Von Hand",
+            "dokumente": 0
           }
         ]
       },
@@ -207,7 +211,8 @@
             "rhythmus": null,
             "vorgemerkt": false,
             "zaehlt": true,
-            "herkunft": "Von Hand"
+            "herkunft": "Von Hand",
+            "dokumente": 0
           }
         ]
       }

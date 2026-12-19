@@ -16,8 +16,8 @@
     },
     "unter": {
       "zustand": "wert",
-      "wert": 193,
-      "text": "1 Dokument · 193 Byte"
+      "wert": 86000,
+      "text": "1 Dokument · 86 KB"
     }
   },
   "filter": {
@@ -76,8 +76,8 @@
       "typ": "pdf",
       "datum": "2026-12-10",
       "datumText": "10. Dez.",
-      "groesse": "193 Byte",
-      "bytes": 193,
+      "groesse": "86 KB",
+      "bytes": 86000,
       "vorschau": true,
       "buchung": {
         "kennung": "a:e-8",
