@@ -10,8 +10,10 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    # Auftrag T1: Version 0.1. Die Build-Nummer setzt der TestFlight-Lauf (nativ/app/ci/testflight.sh) aus der GitHub-Lauf-Nummer.
-    MARKETING_VERSION: "0.1"
+    # Nachtrag T1: Version 1.1, höher als die 1.0 der alten Capacitor-App mit derselben Bundle-ID (sie hat schon TestFlight-Builds),
+    # damit kein Upload an einer kleineren Version scheitert, auch nicht, falls 1.0 je freigegeben wurde.
+    # Die Build-Nummer setzt der TestFlight-Lauf (nativ/app/ci/testflight.sh): Datum und Uhrzeit UTC, yyyyMMddHHmm.
+    MARKETING_VERSION: "1.1"
     CURRENT_PROJECT_VERSION: "1"
 targets:
   OwnView:

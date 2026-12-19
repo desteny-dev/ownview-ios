@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       build_nummer:
-        description: "Build-Nummer (leer lassen = Lauf-Nummer)"
+        description: "Build-Nummer (leer lassen = Datum und Uhrzeit, z. B. 202612192305)"
         required: false
         default: ""
         type: string
@@ -41,7 +41,8 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 45
     env:
-      BUILD_NUMMER: ${{ inputs.build_nummer }}
+      # Der Schritt „Build-Nummer“ legt daraus (oder aus Datum und Uhrzeit) BUILD_NUMMER für alle späteren Schritte fest.
+      BUILD_NUMMER_EINGABE: ${{ inputs.build_nummer }}
     steps:
       - uses: actions/checkout@v4
       - name: Neuestes Xcode waehlen

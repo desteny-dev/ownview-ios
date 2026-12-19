@@ -131,7 +131,7 @@ archiv_pruefen() { # $1 = Archiv, $2 = erwartete Build-Nummer, $3 = signiert|uns
       "UIDeviceFamily.0=1"; do
     schluessel=${schluessel_soll%%=*}; soll=${schluessel_soll#*=}
     wert=$(archiv_wert "$plist" "$schluessel")
-    if [ "$wert" = "$soll" ]; then melde ok "$schluessel = $wert"; else melde FEHLER "$schluessel = „$wert“, erwartet „$soll“"; fi
+    if [ "$wert" = "$soll" ]; then melde ok "$schluessel = $wert"; else melde FEHLER "$schluessel = „${wert}“, erwartet „${soll}“"; fi
   done
   wert=$(archiv_wert "$plist" NSCameraUsageDescription)
   if [ -n "$wert" ]; then melde ok "NSCameraUsageDescription = $wert"; else melde FEHLER "NSCameraUsageDescription fehlt (Dokument-Kamera)"; fi
@@ -140,7 +140,7 @@ archiv_pruefen() { # $1 = Archiv, $2 = erwartete Build-Nummer, $3 = signiert|uns
   done
   # Apple nimmt seit 28.04.2026 nur Bauten mit dem iOS-26-SDK (Xcode 26) oder neuer.
   wert=$(archiv_wert "$plist" DTPlatformVersion)
-  if [ -n "$wert" ] && [ "${wert%%.*}" -ge 26 ] 2>/dev/null; then melde ok "SDK iOS $wert (Pflicht: 26 oder neuer)"; else melde FEHLER "SDK iOS „$wert“, Apple verlangt 26 oder neuer"; fi
+  if [ -n "$wert" ] && [ "${wert%%.*}" -ge 26 ] 2>/dev/null; then melde ok "SDK iOS $wert (Pflicht: 26 oder neuer)"; else melde FEHLER "SDK iOS „${wert}“, Apple verlangt 26 oder neuer"; fi
   if [ -f "$app/PrivacyInfo.xcprivacy" ] && plutil -lint "$app/PrivacyInfo.xcprivacy" >/dev/null; then
     melde ok "PrivacyInfo.xcprivacy im App-Paket, gültig"
   else

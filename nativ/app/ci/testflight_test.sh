@@ -93,7 +93,7 @@ EOF
 # Gleiche Umgebung für jeden Aufruf: Attrappen vorn im PATH, eigene Ordner, keine echten Secrets aus der Umgebung.
 lauf() { # Rest = Argumente; Ausgabe nach $AUSGABE, Ende-Code nach $ENDE
   AUSGABE=$(env -u ASC_KEY_ID -u ASC_ISSUER_ID -u ASC_KEY_P8 -u APPLE_TEAM_ID -u BUILD_NUMMER \
-    -u GITHUB_RUN_NUMBER -u GITHUB_RUN_ATTEMPT -u GITHUB_ACTIONS \
+    -u GITHUB_RUN_NUMBER -u GITHUB_RUN_ATTEMPT -u GITHUB_ACTIONS -u GITHUB_ENV -u BUILD_NUMMER_EINGABE \
     PATH="$ATTRAPPEN:$PATH" HOME="$TMP/home" OWNVIEW_BAU="$TMP/bau" OWNVIEW_LAUF="$TMP/lauf" AUFRUFE_DATEI="$AUFRUFE" \
     "$@" 2>&1)
   ENDE=$?
@@ -114,6 +114,10 @@ enthaelt() { printf '%s' "$AUSGABE" | grep -F -q -- "$1"; }
 echo "== 0. Syntax"
 for datei in nativ/app/ci/testflight.sh nativ/app/ci.sh nativ/app/ci/testflight_test.sh; do
   if bash -n "$datei"; then ok "bash -n $datei"; else rot "bash -n $datei"; fi
+  # bash 3.2 (macOS) zählt die Bytes von „“ zum Variablennamen: Dollar-wert-Anführungszeichen wird zu einer unbekannten Variable und bricht mit
+  # set -u ab (GitHub-Lauf 50543453156). Darum steht vor einem Nicht-ASCII-Zeichen immer ${name} (mit Klammern).
+  treffer=$(LC_ALL=C grep -n -E '[$][A-Za-z_][A-Za-z0-9_]*[^[:alnum:][:punct:][:space:]]' "$datei" || true)
+  if [ -z "$treffer" ]; then ok "bash 3.2: keine Variable direkt vor einem Umlaut oder „“ in $datei"; else rot "bash 3.2: \${name} nötig in $datei: $treffer"; fi
 done
 
 echo "== 1. Fehlende Secrets"
@@ -134,9 +138,9 @@ for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
       if [ "$anderer" != "$name" ] && enthaelt "Das GitHub-Secret $anderer fehlt"; then andere=1; fi
     done
     if [ "$ENDE" -eq 1 ] && enthaelt "Das GitHub-Secret $name fehlt; trag unter" && enthaelt "ANLEITUNG_TESTFLIGHT.md" && [ "$andere" -eq 0 ]; then
-      ok "nur $name fehlt („$leer“): Ende 1, ein klarer Satz nur zu $name"
+      ok "nur $name fehlt („${leer}“): Ende 1, ein klarer Satz nur zu $name"
     else
-      rot "nur $name fehlt („$leer“): Ende $ENDE, Ausgabe: $AUSGABE"
+      rot "nur $name fehlt („${leer}“): Ende $ENDE, Ausgabe: $AUSGABE"
     fi
   done
 done
@@ -175,15 +179,27 @@ pruefe_nummer() { # $1 = erwartet (oder FEHLER), Rest = Umgebung
   if [ "$soll" = FEHLER ]; then
     if [ "$ENDE" -eq 1 ] && enthaelt "FEHLER:"; then ok "nummer $* → Abbruch mit Meldung"; else rot "nummer $*: Ende $ENDE, $AUSGABE"; fi
   elif [ "$ENDE" -eq 0 ] && [ "$AUSGABE" = "$soll" ]; then ok "nummer $* → $soll"
-  else rot "nummer $*: „$AUSGABE“ statt $soll"; fi
+  else rot "nummer $*: „${AUSGABE}“ statt $soll"; fi
 }
-pruefe_nummer 17 GITHUB_RUN_NUMBER=17
-pruefe_nummer 17 GITHUB_RUN_NUMBER=17 GITHUB_RUN_ATTEMPT=1
-pruefe_nummer 17.2 GITHUB_RUN_NUMBER=17 GITHUB_RUN_ATTEMPT=2
-pruefe_nummer 42 GITHUB_RUN_NUMBER=17 BUILD_NUMMER=42
-pruefe_nummer 42.1 GITHUB_RUN_NUMBER=17 BUILD_NUMMER=" 42.1 "
-pruefe_nummer FEHLER GITHUB_RUN_NUMBER=17 BUILD_NUMMER=4a
-pruefe_nummer FEHLER
+pruefe_nummer 202612192305 BUILD_NUMMER=202612192305
+pruefe_nummer 42.1 BUILD_NUMMER=" 42.1 "
+pruefe_nummer 202701010000 BUILD_NUMMER_EINGABE=202701010000
+pruefe_nummer 202612192305 BUILD_NUMMER=202612192305 BUILD_NUMMER_EINGABE=202701010000
+pruefe_nummer FEHLER BUILD_NUMMER=4a
+pruefe_nummer FEHLER BUILD_NUMMER_EINGABE=morgen
+# Ohne Angabe: Datum und Uhrzeit UTC (yyyyMMddHHmm), nie kleiner als vor dem Aufruf; weit über den alten Codemagic-Nummern.
+vorher=$(date -u +%Y%m%d%H%M)
+lauf GITHUB_ENV="$TMP/github_env" bash "$SKRIPT" nummer
+if [ "$ENDE" -eq 0 ] && printf '%s' "$AUSGABE" | grep -Eq '^20[0-9]{10}$' && [ "$AUSGABE" -ge "$vorher" ]; then
+  ok "ohne Angabe: Datum und Uhrzeit ($AUSGABE)"
+else
+  rot "ohne Angabe: „${AUSGABE}“ (Ende $ENDE), erwartet yyyyMMddHHmm ab $vorher"
+fi
+if [ -f "$TMP/github_env" ] && [ "$(cat "$TMP/github_env")" = "BUILD_NUMMER=$AUSGABE" ]; then
+  ok "Nummer über GITHUB_ENV an die späteren Schritte"
+else
+  rot "GITHUB_ENV: „$(cat "$TMP/github_env" 2>/dev/null)“"
+fi
 
 echo "== 4. Schlüssel-Datei"
 PFAD="$TMP/home/private_keys/AuthKey_$KEY_ID.p8"
@@ -198,7 +214,7 @@ if [ "$ENDE" -eq 0 ] && [ ! -e "$PFAD" ]; then ok "aufraeumen löscht die Schlü
 
 echo "== 5. Ganzer Ablauf mit Attrappen"
 : > "$AUFRUFE"
-lauf "${ALLE[@]}" GITHUB_RUN_NUMBER=23 bash "$SKRIPT" alles
+lauf "${ALLE[@]}" BUILD_NUMMER=23 bash "$SKRIPT" alles
 if [ "$ENDE" -eq 0 ]; then ok "alles: Ende 0"; else rot "alles: Ende $ENDE"; printf '%s\n' "$AUSGABE" | tail -n 30; fi
 REIHE=$(grep -o -E '^(xcodegen generate|xcodebuild .* archive$|xcodebuild -exportArchive|xcrun altool --upload-app)' "$AUFRUFE" \
   | sed -E 's/^xcodebuild .* archive$/archive/' | tr '\n' '|')
@@ -250,6 +266,11 @@ if grep -n 'testflight.sh geheimnisse' "$YML" | head -n 1 | grep -q . && \
   ok "Secrets werden vor dem Mac-Teil geprüft"
 else
   rot "Secrets-Prüfung steht nicht vor dem Mac-Teil"
+fi
+if grep -q 'BUILD_NUMMER_EINGABE: \${{ inputs.build_nummer }}' "$YML" && ! grep -q '^ *BUILD_NUMMER:' "$YML"; then
+  ok "Eingabe als BUILD_NUMMER_EINGABE (BUILD_NUMMER kommt aus dem Schritt „nummer“ über GITHUB_ENV)"
+else
+  rot "Workflow: Eingabe nicht als BUILD_NUMMER_EINGABE oder BUILD_NUMMER fest im env (überdeckt GITHUB_ENV)"
 fi
 if grep -q 'upload-artifact' "$YML"; then rot "Workflow lädt ein Artefakt hoch (öffentliches Repo)"; else ok "kein Artefakt (öffentliches Repo)"; fi
 

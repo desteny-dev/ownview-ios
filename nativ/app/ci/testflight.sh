@@ -5,8 +5,9 @@
 #   testflight.sh geheimnisse   prüft die vier GitHub-Secrets (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID); fehlt
 #                               eines oder hat es offensichtlich die falsche Form, je ein deutscher Satz und Ende 1. Läuft in
 #                               Sekunden, vor jedem Mac-Schritt.
-#   testflight.sh nummer        zeigt die Build-Nummer: BUILD_NUMMER (Eingabe beim Start), sonst GitHub-Lauf-Nummer
-#                               (GITHUB_RUN_NUMBER; beim Wiederholen desselben Laufs „<Nummer>.<Versuch>“)
+#   testflight.sh nummer        legt die Build-Nummer fest und zeigt sie: Datum und Uhrzeit UTC (yyyyMMddHHmm), außer
+#                               BUILD_NUMMER oder BUILD_NUMMER_EINGABE ist gesetzt; auf GitHub über GITHUB_ENV an die späteren
+#                               Schritte (Begründung bei nummer_setzen)
 #   testflight.sh schluessel    schreibt ASC_KEY_P8 nach ~/private_keys/AuthKey_<ASC_KEY_ID>.p8 (nur auf dem Mac-Rechner von
 #                               GitHub, nie ins Repo; dort sucht auch altool)
 #   testflight.sh archiv        signiertes Release-Archiv (nativ/app/ci.sh archiv mit automatischer Signierung)
@@ -54,7 +55,7 @@ geheimnisse() {
   for name in $GEHEIMNISSE; do
     wert="${!name:-}"
     if [ -z "$(ohne_leerzeichen "$wert")" ]; then
-      fehler "Das GitHub-Secret $name fehlt; trag unter „$SECRETS_ORT“ $(inhalt "$name") ein (siehe $ANLEITUNG)."
+      fehler "Das GitHub-Secret $name fehlt; trag unter „${SECRETS_ORT}“ $(inhalt "$name") ein (siehe $ANLEITUNG)."
       fehlt=1
     fi
   done
@@ -91,22 +92,23 @@ geheimnisse() {
 }
 
 # Setzt NUMMER (ohne Unter-Shell, damit eine Fehler-Meldung sichtbar bleibt und der Abbruch wirkt).
+# Regel (Nachtrag T1): Die Build-Nummer muss höher sein als jede bisherige der App, auch als die alten Codemagic-Nummern
+# (dort „letzte TestFlight-Nummer + 1“, also kleine Zahlen). Darum Datum und Uhrzeit in UTC, yyyyMMddHHmm (z. B. 202612192305):
+# steigt mit jedem Lauf von selbst, liegt weit über den alten Nummern und braucht keine Abfrage bei Apple.
+# Reihenfolge: BUILD_NUMMER (vom Schritt „nummer“ über GITHUB_ENV an die späteren Schritte weitergegeben, oder von Hand)
+# → BUILD_NUMMER_EINGABE (Feld „Build-Nummer“ beim Start) → jetzt.
 nummer_setzen() {
-  local n
+  local n quelle=BUILD_NUMMER
   n=$(ohne_leerzeichen "${BUILD_NUMMER:-}")
+  if [ -z "$n" ]; then n=$(ohne_leerzeichen "${BUILD_NUMMER_EINGABE:-}"); quelle=Eingabe; fi
   if [ -n "$n" ]; then
     if ! printf '%s' "$n" | grep -Eq '^[0-9]+(\.[0-9]+){0,2}$'; then
-      fehler "Die eingegebene Build-Nummer „$n“ ist keine gültige Nummer (nur Ziffern, höchstens zwei Punkte, z. B. 42 oder 42.1)."
+      fehler "Die Build-Nummer „${n}“ ($quelle) ist keine gültige Nummer (nur Ziffern, höchstens zwei Punkte, z. B. 202612192305)."
       exit 1
     fi
     NUMMER=$n; return
   fi
-  if [ -z "${GITHUB_RUN_NUMBER:-}" ]; then
-    fehler "Keine Build-Nummer: weder BUILD_NUMMER noch GITHUB_RUN_NUMBER ist gesetzt."
-    exit 1
-  fi
-  # Ein wiederholter Lauf behält seine Lauf-Nummer; Apple nimmt dieselbe Build-Nummer aber nur einmal an.
-  if [ "${GITHUB_RUN_ATTEMPT:-1}" -gt 1 ]; then NUMMER="${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"; else NUMMER=$GITHUB_RUN_NUMBER; fi
+  NUMMER=$(date -u +%Y%m%d%H%M)
 }
 
 schluessel_pfad() { echo "$SCHLUESSEL_ORDNER/AuthKey_$(ohne_leerzeichen "$ASC_KEY_ID").p8"; }
@@ -228,7 +230,11 @@ aufraeumen() {
 
 case "${1:-}" in
   geheimnisse) geheimnisse ;;
-  nummer) nummer_setzen; echo "$NUMMER" ;;
+  nummer)
+    nummer_setzen
+    # Einmal festlegen und an die späteren Schritte geben, damit Archiv und Meldungen dieselbe Nummer haben.
+    if [ -n "${GITHUB_ENV:-}" ]; then echo "BUILD_NUMMER=$NUMMER" >> "$GITHUB_ENV"; fi
+    echo "$NUMMER" ;;
   schluessel) schluessel ;;
   archiv) archiv ;;
   export) export_ipa ;;
