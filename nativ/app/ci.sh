@@ -114,7 +114,8 @@ archiv_wert() { # $1 = Info.plist, $2 = Schlüssel → Wert (leer, wenn er fehlt
 archiv_pruefen() { # $1 = Archiv, $2 = erwartete Build-Nummer, $3 = signiert|unsigniert
   local app="$1/Products/Applications/OwnView.app" plist fehler=0 wert schluessel soll version
   plist="$app/Info.plist"
-  # Die Version steht nur in project.yml (MARKETING_VERSION: "0.1").
+  # Die Version steht nur in project.yml (MARKETING_VERSION). Das App-Symbol trägt actool auf dem iPhone verschachtelt ein:
+  # CFBundleIcons → CFBundlePrimaryIcon → CFBundleIconName (oben steht kein CFBundleIconName, Lauf 50545412459).
   version=$(awk -F'"' '/^ *MARKETING_VERSION:/ { print $2; exit }' nativ/app/project.yml)
   melde() { # $1 = ok|FEHLER, Rest = Text
     echo "ARCHIV_PRUEFUNG $*"
@@ -126,7 +127,7 @@ archiv_pruefen() { # $1 = Archiv, $2 = erwartete Build-Nummer, $3 = signiert|uns
       "CFBundleShortVersionString=$version" \
       "CFBundleVersion=$2" \
       "CFBundleDisplayName=OwnView" \
-      "CFBundleIconName=AppIcon" \
+      "CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName=AppIcon" \
       "ITSAppUsesNonExemptEncryption=false" \
       "UIDeviceFamily.0=1"; do
     schluessel=${schluessel_soll%%=*}; soll=${schluessel_soll#*=}

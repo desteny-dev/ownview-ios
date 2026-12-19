@@ -62,7 +62,7 @@ elif [ -n "$archiv" ]; then
   app="$archiv/Products/Applications/OwnView.app"
   mkdir -p "$app"
   printf '%s\n' "CFBundleIdentifier=at.desteny.ownview" "CFBundleShortVersionString=$(awk -F'"' '/^ *MARKETING_VERSION:/ { print $2; exit }' nativ/app/project.yml)" \
-    "CFBundleVersion=$nummer" "CFBundleDisplayName=OwnView" "CFBundleIconName=AppIcon" "ITSAppUsesNonExemptEncryption=false" \
+    "CFBundleVersion=$nummer" "CFBundleDisplayName=OwnView" "CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName=AppIcon" "ITSAppUsesNonExemptEncryption=false" \
     "UIDeviceFamily.0=1" "NSCameraUsageDescription=Zum Scannen" "DTPlatformVersion=26.2" "MinimumOSVersion=26.0" > "$app/Info.plist"
   echo "manifest" > "$app/PrivacyInfo.xcprivacy"; echo "car" > "$app/Assets.car"
 fi
