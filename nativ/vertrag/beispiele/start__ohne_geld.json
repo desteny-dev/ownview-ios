@@ -1,0 +1,253 @@
+{
+  "firma": {
+    "kennung": "cafe",
+    "name": "Café am Markt"
+  },
+  "stand": "2026-12-10T11:02:21.584Z",
+  "kacheln": {
+    "hauptbox": "beitrag",
+    "zeit": true,
+    "geld": true,
+    "hauptziel": true,
+    "zeitErfassen": true,
+    "geradeDa": true,
+    "heuteMachbar": true
+  },
+  "hauptbox": {
+    "art": "beitrag",
+    "titel": "Mein Beitrag",
+    "zahl": {
+      "zustand": "wert",
+      "wert": 27,
+      "text": "27 %"
+    }
+  },
+  "beitrag": {
+    "zustand": "wert",
+    "wert": 27,
+    "text": "27 %"
+  },
+  "zeitMonatName": {
+    "zustand": "wert",
+    "text": "Dez."
+  },
+  "zeitMonat": {
+    "zustand": "wert",
+    "wert": 10800,
+    "text": "3:00"
+  },
+  "verfuegbar": {
+    "zustand": "unbekannt"
+  },
+  "geldFeld": {
+    "art": "ausgelegt",
+    "titel": "Ausgelegt Dez.",
+    "betrag": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0,00 €"
+    }
+  },
+  "hauptziel": {
+    "kennung": "sommerterrasse",
+    "titel": {
+      "zustand": "wert",
+      "text": "Sommerterrasse"
+    },
+    "fortschritt": {
+      "zustand": "wert",
+      "wert": 33,
+      "text": "33 %"
+    },
+    "naechsterTitel": {
+      "zustand": "wert",
+      "text": "Möbel aussuchen"
+    },
+    "naechstesDatum": {
+      "zustand": "wert",
+      "text": "9. Apr. 2027"
+    },
+    "naechsterAbstand": {
+      "zustand": "wert",
+      "text": "in 3 Monaten"
+    },
+    "frist": {
+      "datum": "9. Apr. 2027",
+      "noch": "in 3 Monaten",
+      "ton": "neutral"
+    }
+  },
+  "zeitHeute": {
+    "zustand": "wert",
+    "wert": 0,
+    "text": "0:00"
+  },
+  "zeitHeuteText": {
+    "zustand": "wert",
+    "text": "Heute erfasst"
+  },
+  "uhr": {
+    "zustand": "aus"
+  },
+  "gerade": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 1,
+      "text": "1 von 3 da"
+    },
+    "personen": [
+      {
+        "kennung": "paul",
+        "name": "Paul Winter",
+        "vorname": "Paul",
+        "kuerzel": "PW",
+        "da": true,
+        "ich": false
+      }
+    ],
+    "aktive": 3
+  },
+  "heuteMachbar": {
+    "zustand": "wert",
+    "zeilen": [
+      {
+        "kennung": "m-1",
+        "zielKennung": "sommerterrasse",
+        "titel": "Möbel aussuchen",
+        "ziel": "Sommerterrasse",
+        "dauer": "120 Min."
+      },
+      {
+        "kennung": "m-2",
+        "zielKennung": "sommerterrasse",
+        "titel": "Speisekarte Sommer",
+        "ziel": "Sommerterrasse",
+        "dauer": ""
+      }
+    ],
+    "anzahl": 2
+  },
+  "uebersicht": {
+    "hauptziel": {
+      "kennung": "sommerterrasse",
+      "titel": {
+        "zustand": "wert",
+        "text": "Sommerterrasse"
+      },
+      "fortschritt": {
+        "zustand": "wert",
+        "wert": 33,
+        "text": "33 %"
+      },
+      "meilensteine": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1 von 3 Meilensteinen"
+      },
+      "naechster": {
+        "zustand": "wert",
+        "text": "Möbel aussuchen"
+      },
+      "naechstesDatum": {
+        "zustand": "wert",
+        "text": "9. Apr. 2027"
+      },
+      "naechsterAbstand": {
+        "zustand": "wert",
+        "text": "in 3 Monaten"
+      }
+    },
+    "zeit": {
+      "an": true,
+      "heute": {
+        "zustand": "wert",
+        "wert": 0,
+        "text": "0:00"
+      },
+      "woche": {
+        "zustand": "wert",
+        "wert": 10800,
+        "text": "3:00"
+      }
+    },
+    "geld": {
+      "an": false,
+      "verfuegbar": {
+        "zustand": "unbekannt"
+      },
+      "veraenderung": {
+        "zustand": "unbekannt"
+      },
+      "zeitraum": "diesen Monat"
+    },
+    "team": {
+      "an": true,
+      "da": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1"
+      },
+      "gesamt": {
+        "zustand": "wert",
+        "wert": 3,
+        "text": "3"
+      },
+      "text": {
+        "zustand": "wert",
+        "wert": 1,
+        "text": "1 von 3 da"
+      },
+      "personen": [
+        {
+          "kennung": "paul",
+          "name": "Paul Winter",
+          "vorname": "Paul",
+          "kuerzel": "PW",
+          "ich": false,
+          "seit": {
+            "zustand": "wert",
+            "text": "seit 9:00 da"
+          }
+        }
+      ]
+    },
+    "heute": {
+      "zustand": "wert",
+      "termin": {
+        "kennung": "kaffee-verkostung",
+        "datum": "2026-12-12",
+        "titel": "Kaffee-Verkostung",
+        "ganztag": false,
+        "blattOben": "SA",
+        "blattTag": {
+          "zustand": "wert",
+          "wert": 12,
+          "text": "12"
+        },
+        "unter": "09:00 – 10:00 · in 2 Tagen",
+        "wann": "Sa 12. · 09:00"
+      },
+      "aufgaben": [
+        {
+          "kennung": "m-1",
+          "zielKennung": "sommerterrasse",
+          "titel": "Möbel aussuchen",
+          "dauer": {
+            "zustand": "wert",
+            "wert": 120,
+            "text": "120 Min."
+          }
+        },
+        {
+          "kennung": "m-2",
+          "zielKennung": "sommerterrasse",
+          "titel": "Speisekarte Sommer",
+          "dauer": {
+            "zustand": "leer"
+          }
+        }
+      ],
+      "anzahl": 2
+    }
+  }
+}
