@@ -4,16 +4,19 @@ import SwiftUI
 /// der Knopf arbeitet (Rad statt Wort, bis die Antwort da ist), das Blatt „Neuer Termin“ leer und ausgefüllt, und der Fehlersatz
 /// unter dem Kopf. Die Uhr steht für die Bilder still (`festeZeit`), damit sie immer gleich aussehen. Nur erfundene Daten.
 enum KatalogAktion {
-    /// 17.12.2026, 13:35 UTC (14:35 in Wien); die Zeit läuft seit 12:12 UTC, also 1:23.
+    /// 17.12.2026, 13:35 UTC (14:35 in Wien); die Zeit läuft seit 12:12 UTC, also 1:23 (dazu 1:30 von heute davor).
     static let jetzt = Date(timeIntervalSince1970: 1_797_514_500)
     static let seit = "2026-12-17T12:12:00Z"
 
     @MainActor
     static var eintraege: [KatalogEintrag] {
         var alle: [KatalogEintrag] = []
-        alle += paar("ak_zeit_laeuft", seite: "Start", zustand: "Zeit läuft: Dauer seit dem Start (1:23), „seit …“, Knopf „Stopp“") { zustand in
+        alle += paar("ak_zeit_laeuft", seite: "Start", zustand: "Zeit läuft: heute 1:30 vor dem Start plus 1:23 seit dem Start = 2:53, „seit …“, Knopf „Stopp“") { zustand in
             zustand.festeZeit = jetzt
             zustand.start.uhr = UhrAnsicht(zustand: .laeuft, seit: seit)
+            if let firma = zustand.firma?.kennung, let beginn = zustand.start.uhr?.beginn {
+                zustand.zeitBasis = ZeitBasis(firma: firma, gemerkt: beginn, sekunden: 5_400)
+            }
         }
         alle += paar("ak_knopf_arbeitet", seite: "Start", zustand: "Knopf arbeitet: nach „Start“ dreht sich ruhig ein Rad, bis die Antwort da ist") { zustand in
             zustand.start.uhr = UhrAnsicht(zustand: .aus)

@@ -85,25 +85,50 @@ enum BildHilfe {
         "\(Int(rand.top.rounded()))/\(Int(rand.bottom.rounded()))"
     }
 
-    /// Das Bild einer Seite auf einem Gerät (im Fenster der App gezeichnet). Entsteht kein Bild, schlägt der Test fehl.
-    /// D3R Lauf 50493617574: `ak_knopf_arbeitet` (drehendes Rad) kam auf einem Gerät einmal einfarbig zurück, auf den anderen nicht.
-    /// Darum wird ein leeres Bild bis zu zweimal neu gezeichnet; bleibt es leer, schlägt der Test weiter fehl.
+    /// Was beim Zeichnen herauskam (N14): ein Bild, nichts (`drawHierarchy` meldet false) oder ein einfarbiges Bild.
+    enum Zeichnung {
+        case bild(UIImage)
+        case nichtGezeichnet
+        case einfarbig
+    }
+
+    struct BildFehler: Error, CustomStringConvertible {
+        let description: String
+    }
+
+    /// Der Seiten-Regler des letzten Bildes, nur schwach gehalten: ist er nach dem Bild nicht frei, hält ihn noch etwas fest
+    /// (im Log `nicht_frei`).
+    static weak var letzterRegler: UIViewController?
+
+    /// Höchster Speicherstand des Test-Prozesses bisher in MB (`ru_maxrss`, auf Apple-Systemen in Byte).
+    static func speicherMB() -> Int {
+        var nutzung = rusage()
+        guard getrusage(RUSAGE_SELF, &nutzung) == 0 else { return -1 }
+        return Int(nutzung.ru_maxrss / 1_048_576)
+    }
+
+    /// Das Bild einer Seite auf einem Gerät (im Fenster der App gezeichnet). Entsteht kein Bild, schlägt der Test fehl und
+    /// sagt, warum: nichts gezeichnet oder einfarbig.
     static func bild(von ansicht: AnyView, modus: KatalogEintrag.Modus, geraet: Geraet, name: String) throws -> UIImage {
-        for versuch in 1...3 {
-            if let bild = try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name) {
-                return bild
-            }
-            print("OWNVIEW_LEER \(name) \(geraet.name) Versuch \(versuch)")
-            warte(0.3)
+        let satz: String
+        switch try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name) {
+        case .bild(let bild):
+            return bild
+        case .nichtGezeichnet:
+            satz = "Kein Bild: \(name) \(geraet.name): drawHierarchy hat nichts gezeichnet (gezeichnet=false)"
+        case .einfarbig:
+            satz = "Kein Bild: \(name) \(geraet.name): gezeichnet, aber einfarbig (jeder Punkt wie die Ecke oben links)"
         }
-        return try XCTUnwrap(nil as UIImage?, "Kein Bild: \(name) \(geraet.name) (dreimal einfarbig)")
+        print("OWNVIEW_LEER \(satz) speicher_mb=\(speicherMB())")
+        XCTFail(satz)
+        throw BildFehler(description: satz)
     }
 
     /// Zeichnet die Seite an ihrem echten Platz im Fenster der App.
     /// 1 · Das Fenster bekommt die Größe des Geräts und rückt so weit nach unten, dass oben genau der Rand des Geräts bleibt.
     /// 2 · Was an den Rändern dann noch fehlt (oder zu viel ist), gleicht `additionalSafeAreaInsets` aus.
     /// 3 · Die Seite wird in der Pixel-Dichte des Geräts gezeichnet.
-    private static func bildImFenster(von ansicht: AnyView, modus: KatalogEintrag.Modus, geraet: Geraet, name: String) throws -> UIImage? {
+    private static func bildImFenster(von ansicht: AnyView, modus: KatalogEintrag.Modus, geraet: Geraet, name: String) throws -> Zeichnung {
         let stil: UIUserInterfaceStyle = modus == .dunkel ? .dark : .light
         let farbschema: ColorScheme = modus == .dunkel ? .dark : .light
         let fenster = try hauptFenster()
@@ -176,10 +201,12 @@ enum BildHilfe {
         let bild = UIGraphicsImageRenderer(bounds: rahmen, format: format).image { _ in
             gezeichnet = seite.drawHierarchy(in: rahmen, afterScreenUpdates: true)
         }
+        letzterRegler = regler
 
         // Für das Log: Ränder und, wo es sie gibt, Navigationsleiste und scrollende Fläche.
         var zeile = "OWNVIEW_RAND \(name) \(geraet.name) fenster_y=\(Int(versatz)) fenster=\(text(fenster.safeAreaInsets))"
         zeile += " seite=\(text(seite.safeAreaInsets)) eigen=\(text(regler.additionalSafeAreaInsets)) gezeichnet=\(gezeichnet)"
+        zeile += " speicher_mb=\(speicherMB())"
         if let leiste = ersteLeiste(in: seite) {
             let platz = leiste.convert(leiste.bounds, to: seite)
             zeile += " leiste=\(Int(platz.minY))-\(Int(platz.maxY))"
@@ -200,10 +227,13 @@ enum BildHilfe {
         fenster.overrideUserInterfaceStyle = .unspecified
         fenster.frame = bildschirm
 
-        guard gezeichnet, let cg = bild.cgImage, abweichendePunkte(cg) > 0 else {
-            return nil
+        guard gezeichnet else {
+            return .nichtGezeichnet
         }
-        return bild
+        guard let cg = bild.cgImage, abweichendePunkte(cg) > 0 else {
+            return .einfarbig
+        }
+        return .bild(bild)
     }
 
     static func pruefenUndSchreiben(_ bild: UIImage, geraet: Geraet, datei: URL) throws {

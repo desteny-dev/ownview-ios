@@ -300,6 +300,36 @@ extension GeldRechnung {
     /// Null Euro in der Schreibweise des Servers (geschütztes Leerzeichen vor €).
     static let nullEuro = "0,00\u{00A0}€"
 
+    /// Ganze Euro für die enge Geld-Kachel auf Start (D3R: „13.924,00 €“ wurde auf dem kleinen iPhone abgeschnitten,
+    /// und unter 13 pt darf die Zahl nicht schrumpfen): „13.924,56 €“ → „13.925 €“, kaufmännisch gerundet.
+    /// Was nicht nach „Ziffern mit Punkten, Komma, zwei Cent-Ziffern“ aussieht, bleibt unverändert.
+    static func ohneCent(_ text: String) -> String {
+        guard let komma = text.lastIndex(of: ",") else { return text }
+        let vorne = text[..<komma]
+        let hinten = text[text.index(after: komma)...]
+        let cent = hinten.prefix(while: { $0.isASCII && $0.isNumber })
+        let zeichen = vorne.prefix(while: { !($0.isASCII && $0.isNumber) })
+        let ziffern = vorne.dropFirst(zeichen.count)
+        guard cent.count == 2, let centZahl = Int(cent), !ziffern.isEmpty,
+              ziffern.allSatisfy({ ($0.isASCII && $0.isNumber) || $0 == "." }),
+              var euro = Int(ziffern.filter({ $0 != "." })) else { return text }
+        if centZahl >= 50 { euro += 1 }
+        let roh = String(euro)
+        var mitPunkt = ""
+        for (stelle, ziffer) in roh.enumerated() {
+            if stelle > 0, (roh.count - stelle) % 3 == 0 { mitPunkt.append(".") }
+            mitPunkt.append(ziffer)
+        }
+        return String(zeichen) + mitPunkt + String(hinten.dropFirst(2))
+    }
+
+    /// Derselbe Wert mit ganzen Euro im Text (Zustand und Zahl bleiben).
+    static func ohneCent(_ wert: Wert) -> Wert {
+        var kurz = wert
+        if let text = wert.text { kurz.text = ohneCent(text) }
+        return kurz
+    }
+
     // MARK: Filter
 
     /// Passt die Buchung zum Filter? „ein“ = Einnahme, „aus“ = Ausgabe.

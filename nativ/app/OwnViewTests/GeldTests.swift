@@ -358,4 +358,19 @@ final class GeldTests: XCTestCase {
         let monat = try XCTUnwrap(posten.fixkosten?.proMonat)
         XCTAssertEqual(GeldRechnung.kopfText(monat), monat.gezeigt)
     }
+
+    /// D3R: die Geld-Kachel auf Start zeigt ganze Euro, damit die Zahl auf dem kleinen iPhone ganz zu sehen ist.
+    func testKachelZeigtGanzeEuro() {
+        XCTAssertEqual(GeldRechnung.ohneCent("13.924,00 €"), "13.924 €")
+        XCTAssertEqual(GeldRechnung.ohneCent("13.924,56\u{00A0}€"), "13.925\u{00A0}€")
+        XCTAssertEqual(GeldRechnung.ohneCent("999,50 €"), "1.000 €")
+        XCTAssertEqual(GeldRechnung.ohneCent("−1.234,49 €"), "−1.234 €")
+        XCTAssertEqual(GeldRechnung.ohneCent("0,00 €"), "0 €")
+        XCTAssertEqual(GeldRechnung.ohneCent("unbekannt"), "unbekannt")
+        XCTAssertEqual(GeldRechnung.ohneCent("1,5 €"), "1,5 €")
+        let wert = GeldRechnung.ohneCent(Wert(zustand: .wert, wert: 1_392_400, text: "13.924,00 €"))
+        XCTAssertEqual(wert.text, "13.924 €")
+        XCTAssertEqual(wert.wert, 1_392_400)
+        XCTAssertEqual(GeldRechnung.ohneCent(Wert.leer), Wert.leer)
+    }
 }
