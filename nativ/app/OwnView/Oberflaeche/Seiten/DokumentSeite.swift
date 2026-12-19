@@ -92,7 +92,7 @@ struct DokumentSeite: View {
         if seiten.isEmpty {
             ZStack {
                 RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous)
-                    .fill(BereichFarbe.gold.zart.farbe)
+                    .fill(Farbe.karte.wert)
                 if laedt {
                     ProgressView()
                         .tint(Farbe.text.wert)
@@ -128,7 +128,7 @@ struct DokumentSeite: View {
         }
     }
 
-    /// Je Feld eine Zeile in der zarten Farbe des Bereichs.
+    /// Je Feld eine Zeile, zusammen in einer weißen Karte (`weisseKarte`).
     private var felder: some View {
         VStack(spacing: 0) {
             HStack(spacing: Abstand.s12) {
@@ -161,7 +161,7 @@ struct DokumentSeite: View {
             }
             .accessibilityIdentifier(Bedienkennung.dokumentBuchung)
         }
-        .background(BereichFarbe.gold.zart.farbe, in: RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous))
+        .weisseKarte()
     }
 
     /// „PDF · 340 KB · hochgeladen am 10. Dez.“
@@ -203,7 +203,7 @@ struct DokumentSeite: View {
 
 // MARK: - Zeilen und Blätter zur Wahl
 
-/// Eine Zeile „Wort … Wahl ›“ in einer zarten Karte; die ganze Zeile ist tippbar und öffnet ein Blatt zur Wahl.
+/// Eine Zeile „Wort … Wahl ›“ in einer weißen Karte; die ganze Zeile ist tippbar und öffnet ein Blatt zur Wahl.
 struct DokumentWahlZeile: View {
     let wort: String
     let wert: String
@@ -314,7 +314,7 @@ struct DokumentAuswahlBlatt: View {
                         .accessibilityAddTraits(zeile.id == gewaehlt ? .isSelected : [])
                     }
                 }
-                .background(BereichFarbe.gold.zart.farbe, in: RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous))
+                .weisseKarte()
                 .padding(.horizontal, Abstand.seitenRand)
                 .padding(.bottom, Abstand.s24)
             }

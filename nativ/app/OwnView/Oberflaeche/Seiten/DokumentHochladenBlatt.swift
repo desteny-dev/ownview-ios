@@ -194,7 +194,7 @@ struct DokumentHochladenBlatt: View {
             }
             .accessibilityIdentifier(Bedienkennung.dokumentBuchung)
         }
-        .background(BereichFarbe.gold.zart.farbe, in: RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous))
+        .weisseKarte()
     }
 
     // MARK: Datei übernehmen
@@ -282,7 +282,7 @@ struct DokumentHochladenBlatt: View {
 
 // MARK: - Bausteine des Blatts
 
-/// Ein Weg zur Datei: Symbol-Feld des Bereichs und ein Wort, auf der zarten Farbe (nie weiß).
+/// Ein Weg zur Datei: Symbol-Feld des Bereichs und ein Wort, weiß wie die Zusatz-Boxen (`weisseKarte`, Nachtrag D4B).
 struct DokumentWegKnopf: View {
     let symbol: String
     let wort: String
@@ -299,7 +299,7 @@ struct DokumentWegKnopf: View {
             }
             .padding(Abstand.s12)
             .frame(maxWidth: .infinity, minHeight: Mass.zusatzBox, alignment: .topLeading)
-            .background(BereichFarbe.gold.zart.farbe, in: RoundedRectangle(cornerRadius: Ecke.zusatzBox, style: .continuous))
+            .weisseKarte(ecke: Ecke.zusatzBox)
             .contentShape(RoundedRectangle(cornerRadius: Ecke.zusatzBox, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -343,7 +343,7 @@ struct DokumentGewaehltZeile: View {
         }
         .padding(Abstand.s12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(BereichFarbe.gold.zart.farbe, in: RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous))
+        .weisseKarte()
         .accessibilityElement(children: .combine)
     }
 

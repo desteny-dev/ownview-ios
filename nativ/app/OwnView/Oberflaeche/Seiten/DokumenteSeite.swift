@@ -3,7 +3,7 @@ import SwiftUI
 // Auftrag D4: die Seite Dokumente einer Firma (Rechnungen, Belege, Verträge, Sonstiges) nach VORGABE §14:
 // Kopf mit kleinem Titel neben dem runden Zurück-Knopf, die goldene Hauptbox (Zahl, „3 Dokumente · 1,2 MB“, „+“),
 // oben rechts in der Box der wichtigste Filter (Art), darunter genau EINE kompakte Filterzeile (Zeitraum), dann die
-// Dokumente als Zeilen in der Farbe des Bereichs (nie weiß). Alle Abstände und der Rand kommen vom `SeitenStapel` (Auftrag D4B).
+// Dokumente als weiße Zeilen wie alle Listen der App (`weisseKarte`, Nachtrag D4B). Alle Abstände und der Rand kommen vom `SeitenStapel` (Auftrag D4B).
 // Leer: die leere Hauptbox mit „+“ und einem Wort, darunter höchstens drei Zusatz-Boxen (nie die Hauptaktion).
 // Löschen nach der Löschregel (E6): sofort weg, 5 s „Rückgängig“ unten.
 // Geöffnet über die Kachel „Dokumente“ auf der Seite Geld (`GeldUnterseiteZiel`, Auftrag D4B).
@@ -173,7 +173,7 @@ struct DokumenteSeite: View {
 // MARK: - Bausteine der Seite
 
 /// Eine Zeile der Liste: Vorschau (oder Symbol der Art), Name, „Rechnung · 10. Dez. · 340 KB“, Büroklammer mit der Buchung.
-/// Grund in der zarten Farbe des Bereichs (nie weiß), Schrift in Textfarbe (Paar „text auf gold zart“).
+/// Weißer Grund wie alle Listen-Zeilen der App (`weisseKarte`, Nachtrag D4B), Schrift in Textfarbe.
 struct DokumentZeile: View {
     let eintrag: DokumentEintrag
     let vorschau: Data?
@@ -205,7 +205,7 @@ struct DokumentZeile: View {
             }
             .padding(Abstand.s12)
             .frame(maxWidth: .infinity, minHeight: Mass.zeile, alignment: .leading)
-            .background(BereichFarbe.gold.zart.farbe, in: RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous))
+            .weisseKarte()
             .contentShape(RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -261,7 +261,7 @@ struct DokumentBueroklammer: View {
     }
 }
 
-/// Ein ruhiger Satz in der zarten Farbe des Bereichs (gesperrt, nichts für diese Wahl).
+/// Ein ruhiger Satz in einer weißen Karte (gesperrt, nichts für diese Wahl).
 struct DokumenteSatzBox: View {
     let satz: String
 
@@ -272,7 +272,7 @@ struct DokumenteSatzBox: View {
             .fixedSize(horizontal: false, vertical: true)
             .padding(Abstand.s16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(BereichFarbe.gold.zart.farbe, in: RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous))
+            .weisseKarte()
     }
 }
 
@@ -303,7 +303,7 @@ struct DokumentRueckgaengig: View {
         .padding(.leading, Abstand.s16)
         .padding(.trailing, Abstand.s8)
         .padding(.vertical, Abstand.s8)
-        .background(BereichFarbe.gold.zart.farbe, in: RoundedRectangle(cornerRadius: Ecke.karte, style: .continuous))
+        .weisseKarte()
         // Die Leiste schwebt unten über der Seite (safeAreaInset), außerhalb des SeitenStapel: derselbe Rand wie der Stapel.
         .padding(.horizontal, Abstand.seitenRand)
         .padding(.bottom, Abstand.s8)
