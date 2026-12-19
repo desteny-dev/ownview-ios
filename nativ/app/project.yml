@@ -28,6 +28,8 @@ targets:
         PRODUCT_NAME: OwnView
         # Auftrag N6: „Mit Apple fortfahren“ braucht das Recht Sign in with Apple (dieselbe App-ID hat es schon, siehe ios/App/App/App.entitlements)
         CODE_SIGN_ENTITLEMENTS: OwnView/OwnView.entitlements
+        # Auftrag D3R: seit dem Anmelde-Logo gibt es Bilder.xcassets; XcodeGen setzt sonst AppIcon voraus, das es (noch) nicht gibt
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
