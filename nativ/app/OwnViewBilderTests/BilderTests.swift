@@ -42,9 +42,7 @@ final class BilderTests: XCTestCase {
         print("OWNVIEW_BILDER seiten=\(alle.count) bilder=\(geschrieben)")
         XCTAssertEqual(geschrieben, alle.count * BildHilfe.geraete.count)
         BeispielDaten.nichtGelesen = []
-        XCTAssertTrue(ohneDaten.isEmpty, "Beispiel-Daten beim Zeichnen nicht gelesen:
-" + ohneDaten.joined(separator: "
-"))
+        XCTAssertTrue(ohneDaten.isEmpty, "Beispiel-Daten beim Zeichnen nicht gelesen:\n" + ohneDaten.joined(separator: "\n"))
     }
 
     /// Maße des Simulators, auf dem der Test läuft (zum Vergleich mit den festen Größen).

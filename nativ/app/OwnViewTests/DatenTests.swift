@@ -181,9 +181,7 @@ final class DatenTests: XCTestCase {
             fehlt += BeispielDaten.nichtGelesen.map { "\(eintrag.name): \($0)" }
         }
         BeispielDaten.nichtGelesen = []
-        XCTAssertTrue(fehlt.isEmpty, "Beispiel-Daten nicht gelesen:
-" + fehlt.joined(separator: "
-"))
+        XCTAssertTrue(fehlt.isEmpty, "Beispiel-Daten nicht gelesen:\n" + fehlt.joined(separator: "\n"))
     }
 
     /// Nachtrag N1B: das Menü zeigt die Holding mit ihren Töchtern in einem Abschnitt, die Einzelfirma in einem eigenen.
