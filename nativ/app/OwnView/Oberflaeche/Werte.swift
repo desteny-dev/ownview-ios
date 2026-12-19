@@ -543,6 +543,9 @@ enum Ecke {
 enum Mass {
     /// Tippfläche mindestens 44 × 44.
     static let tippMin: CGFloat = 44
+    /// Platz in der Kopf-Leiste einer geöffneten Seite, der nicht dem Titel gehört: Zurück-Knopf und ein Knopf rechts
+    /// (je `tippMin`), die Ränder (je `Abstand.seitenRand`) und die Lücke nach dem Zurück-Knopf (`Abstand.s12`).
+    static var kopfReserve: CGFloat { 2 * tippMin + 2 * Abstand.seitenRand + Abstand.s12 }
     /// Zeile mindestens 52 hoch.
     static let zeile: CGFloat = 52
     /// Hauptknopf: Kapsel 50 hoch.
