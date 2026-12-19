@@ -1,0 +1,111 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "bereich": "firma",
+  "person": "alle",
+  "filter": {
+    "bereich": false,
+    "personen": [
+      {
+        "kennung": "paul",
+        "name": "Paul Winter",
+        "ich": false
+      },
+      {
+        "kennung": "anna",
+        "name": "Anna Berger",
+        "ich": true
+      },
+      {
+        "kennung": "lisa",
+        "name": "Lisa Moser",
+        "ich": false
+      }
+    ]
+  },
+  "hauptbox": {
+    "titel": "Erledigt",
+    "erledigt": {
+      "zustand": "wert",
+      "wert": 33,
+      "text": "33 %"
+    },
+    "erklaerung": "1 von 3 erledigt",
+    "zaehler": {
+      "moeglich": 2,
+      "wartet": 0,
+      "erledigt": 1
+    },
+    "meineOffenen": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0"
+    },
+    "frist": {
+      "art": "naechsteFrist",
+      "titel": "Nächste Frist",
+      "zuerst": "Möbel aussuchen",
+      "frist": {
+        "wert": "2027-04-09",
+        "datum": "9. Apr. 2027",
+        "noch": "in 3 Monaten",
+        "ton": "neutral"
+      }
+    }
+  },
+  "ziele": [
+    {
+      "kennung": "sommerterrasse",
+      "titel": "Sommerterrasse",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "1 / 3"
+      },
+      "frist": {
+        "wert": "2027-04-09",
+        "datum": "9. Apr. 2027",
+        "noch": "in 3 Monaten",
+        "ton": "neutral"
+      },
+      "fokus": true,
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-1",
+          "titel": "Möbel aussuchen",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-2",
+          "titel": "Speisekarte Sommer",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-3",
+          "titel": "Genehmigung holen",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    }
+  ]
+}

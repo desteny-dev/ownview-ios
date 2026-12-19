@@ -1,0 +1,160 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "zeitraum": "woche",
+  "start": "2026-12-07",
+  "heute": "2026-12-10",
+  "person": "anna",
+  "zeitraumText": "7. Dez. – 13. Dez.",
+  "hauptbox": {
+    "titel": "Diese Woche",
+    "zeit": {
+      "zustand": "wert",
+      "wert": 43200,
+      "text": "12:00"
+    },
+    "laeuft": {
+      "zustand": "leer"
+    },
+    "kapazitaet": {
+      "zustand": "leer"
+    },
+    "pruefen": {
+      "zustand": "wert",
+      "wert": 2,
+      "text": "2 Zeiten prüfen"
+    },
+    "schnittTitel": "Ø Woche",
+    "schnitt": {
+      "zustand": "wert",
+      "wert": 30600,
+      "text": "8:30"
+    },
+    "naechsterTermin": {
+      "kennung": "mehl-lieferung",
+      "datum": "2026-12-11",
+      "titel": "Mehl-Lieferung",
+      "ganztag": false,
+      "blattOben": "FR",
+      "blattTag": {
+        "zustand": "wert",
+        "wert": 11,
+        "text": "11"
+      },
+      "unter": "07:00 – 08:00 · morgen",
+      "wann": "Fr 11. · 07:00"
+    }
+  },
+  "tage": [
+    {
+      "datum": "2026-12-07",
+      "tag": 7,
+      "wochentag": "Mo",
+      "datumText": "Montag, 7. Dez.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-12-08",
+      "tag": 8,
+      "wochentag": "Di",
+      "datumText": "Dienstag, 8. Dez.",
+      "heute": false,
+      "zeit": {
+        "zustand": "wert",
+        "wert": 16200,
+        "text": "4:30"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-12-09",
+      "tag": 9,
+      "wochentag": "Mi",
+      "datumText": "Mittwoch, 9. Dez.",
+      "heute": false,
+      "zeit": {
+        "zustand": "wert",
+        "wert": 21600,
+        "text": "6:00"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-12-10",
+      "tag": 10,
+      "wochentag": "Do",
+      "datumText": "Donnerstag, 10. Dez.",
+      "heute": true,
+      "zeit": {
+        "zustand": "wert",
+        "wert": 5400,
+        "text": "1:30"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-12-11",
+      "tag": 11,
+      "wochentag": "Fr",
+      "datumText": "Freitag, 11. Dez.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [
+        {
+          "kennung": "mehl-lieferung",
+          "titel": "Mehl-Lieferung",
+          "zeit": "07:00 – 08:00",
+          "ganztag": false
+        }
+      ],
+      "fristen": []
+    },
+    {
+      "datum": "2026-12-12",
+      "tag": 12,
+      "wochentag": "Sa",
+      "datumText": "Samstag, 12. Dez.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [],
+      "fristen": []
+    },
+    {
+      "datum": "2026-12-13",
+      "tag": 13,
+      "wochentag": "So",
+      "datumText": "Sonntag, 13. Dez.",
+      "heute": false,
+      "zeit": {
+        "zustand": "leer"
+      },
+      "pruefen": false,
+      "termine": [
+        {
+          "kennung": "besichtigung",
+          "titel": "Besichtigung Ladenlokal",
+          "zeit": "10:00 – 11:30",
+          "ganztag": false
+        }
+      ],
+      "fristen": []
+    }
+  ]
+}
