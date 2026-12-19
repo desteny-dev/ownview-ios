@@ -1,0 +1,68 @@
+{
+  "zugang": "voll",
+  "art": "alle",
+  "zeitraum": "alle",
+  "heute": "2026-12-10",
+  "von": null,
+  "bis": null,
+  "name": "Alle Dokumente",
+  "leer": true,
+  "hauptbox": {
+    "titel": "Dokumente",
+    "zahl": {
+      "zustand": "leer"
+    },
+    "unter": {
+      "zustand": "leer"
+    }
+  },
+  "filter": {
+    "arten": [
+      {
+        "art": "alle",
+        "name": "Alle",
+        "anzahl": 0
+      },
+      {
+        "art": "rechnung",
+        "name": "Rechnungen",
+        "anzahl": 0
+      },
+      {
+        "art": "beleg",
+        "name": "Belege",
+        "anzahl": 0
+      },
+      {
+        "art": "vertrag",
+        "name": "Verträge",
+        "anzahl": 0
+      },
+      {
+        "art": "sonstiges",
+        "name": "Sonstiges",
+        "anzahl": 0
+      }
+    ],
+    "zeitraeume": [
+      {
+        "zeitraum": "alle",
+        "name": "Immer"
+      },
+      {
+        "zeitraum": "woche",
+        "name": "Woche"
+      },
+      {
+        "zeitraum": "monat",
+        "name": "Monat"
+      },
+      {
+        "zeitraum": "jahr",
+        "name": "Jahr"
+      }
+    ]
+  },
+  "dokumente": [],
+  "buchungen": []
+}
