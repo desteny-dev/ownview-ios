@@ -1,0 +1,399 @@
+{
+  "zugang": "voll",
+  "zeitraum": "woche",
+  "heute": "2026-12-10",
+  "start": "2026-12-07",
+  "hauptbox": {
+    "titel": {
+      "zustand": "wert",
+      "text": "Kapital"
+    },
+    "zahl": {
+      "zustand": "wert",
+      "wert": 1392400,
+      "text": "13.924,00 €"
+    },
+    "eingang": null,
+    "einnahmen": {
+      "zustand": "wert",
+      "wert": 188000,
+      "text": "+1.880,00 €"
+    },
+    "ausgaben": {
+      "zustand": "wert",
+      "wert": 13500,
+      "text": "−135,00 €"
+    },
+    "differenz": {
+      "zustand": "wert",
+      "wert": 174500,
+      "text": "+1.745,00 €"
+    },
+    "schulden": {
+      "zustand": "wert",
+      "wert": 6300,
+      "text": "63,00 €"
+    },
+    "budget": {
+      "zustand": "leer"
+    }
+  },
+  "karte": {
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 5,
+      "text": "5"
+    },
+    "arten": [
+      {
+        "name": "Sonstiges",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 13500,
+          "text": "135,00 €"
+        }
+      }
+    ]
+  },
+  "knoepfe": {
+    "fixkosten": {
+      "zustand": "wert",
+      "wert": 126900,
+      "text": "1.269,00 €/Mon"
+    },
+    "schulden": {
+      "zustand": "wert",
+      "wert": 6300,
+      "text": "63,00 €"
+    },
+    "abteilungen": {
+      "zustand": "wert",
+      "wert": 3,
+      "text": "3"
+    }
+  },
+  "transaktionen": {
+    "name": "7.12.–13.12.2026",
+    "von": "2026-12-07",
+    "bis": "2026-12-13",
+    "differenz": {
+      "zustand": "wert",
+      "wert": 174500,
+      "text": "+1.745,00 €"
+    },
+    "anzahl": {
+      "zustand": "wert",
+      "wert": 5,
+      "text": "5 Buchungen"
+    },
+    "vergleich": {
+      "zustand": "wert",
+      "wert": 164900,
+      "text": "+1.649,00 € zur Vorwoche"
+    },
+    "einnahmen": {
+      "zustand": "wert",
+      "wert": 188000,
+      "text": "+1.880,00 €"
+    },
+    "ausgaben": {
+      "zustand": "wert",
+      "wert": 13500,
+      "text": "−135,00 €"
+    },
+    "arten": [
+      {
+        "name": "Sonstiges",
+        "anteil": {
+          "zustand": "wert",
+          "wert": 100,
+          "text": "100 %"
+        },
+        "betrag": {
+          "zustand": "wert",
+          "wert": 13500,
+          "text": "135,00 €"
+        },
+        "rhythmus": null
+      }
+    ],
+    "tage": [
+      {
+        "tag": "2026-12-09",
+        "titel": "9. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-1",
+            "titel": "Fahrtkosten",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -1800,
+              "text": "−18,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand",
+            "dokumente": 0
+          },
+          {
+            "kennung": "e:i-2",
+            "titel": "Verkauf Laden",
+            "art": "Kunden",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 162000,
+              "text": "+1.620,00 €"
+            },
+            "richtung": "ein",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand",
+            "dokumente": 0
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-08",
+        "titel": "8. Dez.",
+        "buchungen": [
+          {
+            "kennung": "a:e-3",
+            "titel": "Benzin Lieferwagen",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -7200,
+              "text": "−72,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand",
+            "dokumente": 0
+          },
+          {
+            "kennung": "a:e-4",
+            "titel": "Eier",
+            "art": "Sonstiges",
+            "betrag": {
+              "zustand": "wert",
+              "wert": -4500,
+              "text": "−45,00 €"
+            },
+            "richtung": "aus",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand",
+            "dokumente": 0
+          }
+        ]
+      },
+      {
+        "tag": "2026-12-07",
+        "titel": "7. Dez.",
+        "buchungen": [
+          {
+            "kennung": "e:i-5",
+            "titel": "Verkauf Lieferung",
+            "art": "Kunden",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 26000,
+              "text": "+260,00 €"
+            },
+            "richtung": "ein",
+            "rhythmus": null,
+            "vorgemerkt": false,
+            "zaehlt": true,
+            "herkunft": "Von Hand",
+            "dokumente": 0
+          }
+        ]
+      }
+    ]
+  },
+  "fixkosten": {
+    "proMonat": {
+      "zustand": "wert",
+      "wert": 126900,
+      "text": "1.269,00 €"
+    },
+    "proWoche": {
+      "zustand": "wert",
+      "wert": 29284,
+      "text": "292,84 €"
+    },
+    "proJahr": {
+      "zustand": "wert",
+      "wert": 1522800,
+      "text": "15.228,00 €"
+    },
+    "gruppen": [
+      {
+        "rhythmus": "monat",
+        "name": "Monatlich",
+        "eintraege": [
+          {
+            "name": "Miete Backstube",
+            "art": "Miete und Wohnen",
+            "tag": "am 1.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 120000,
+              "text": "1.200,00 €"
+            },
+            "vielleichtBeendet": false
+          },
+          {
+            "name": "Kassen-Software",
+            "art": "Abos und Software",
+            "tag": "am 3.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 2900,
+              "text": "29,00 €"
+            },
+            "vielleichtBeendet": false
+          }
+        ]
+      },
+      {
+        "rhythmus": "jahr",
+        "name": "Jährlich",
+        "eintraege": [
+          {
+            "name": "Versicherung Backstube",
+            "art": "Versicherungen",
+            "tag": "am 15.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 48000,
+              "text": "480,00 €"
+            },
+            "vielleichtBeendet": false
+          }
+        ]
+      }
+    ]
+  },
+  "schulden": {
+    "summe": {
+      "zustand": "wert",
+      "wert": 6300,
+      "text": "63,00 €"
+    },
+    "personen": [
+      {
+        "name": "Mia Hofer",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 4500,
+          "text": "45,00 €"
+        },
+        "ausgaben": [
+          {
+            "titel": "Eier",
+            "datum": "8. Dez.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 4500,
+              "text": "45,00 €"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Leon Gruber",
+        "betrag": {
+          "zustand": "wert",
+          "wert": 1800,
+          "text": "18,00 €"
+        },
+        "ausgaben": [
+          {
+            "titel": "Fahrtkosten",
+            "datum": "9. Dez.",
+            "betrag": {
+              "zustand": "wert",
+              "wert": 1800,
+              "text": "18,00 €"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "abteilungen": {
+    "monat": "Dezember 2026",
+    "ohneAbteilung": {
+      "zustand": "wert",
+      "wert": 122900,
+      "text": "1.229,00 €"
+    },
+    "liste": [
+      {
+        "name": "Backstube",
+        "ausgaben": {
+          "zustand": "wert",
+          "wert": 49500,
+          "text": "495,00 €"
+        },
+        "budget": {
+          "zustand": "wert",
+          "wert": 60000,
+          "text": "600,00 €"
+        },
+        "uebrig": {
+          "zustand": "wert",
+          "wert": 10500,
+          "text": "105,00 € übrig"
+        },
+        "ueber": false
+      },
+      {
+        "name": "Verkauf",
+        "ausgaben": {
+          "zustand": "wert",
+          "wert": 6500,
+          "text": "65,00 €"
+        },
+        "budget": {
+          "zustand": "wert",
+          "wert": 15000,
+          "text": "150,00 €"
+        },
+        "uebrig": {
+          "zustand": "wert",
+          "wert": 8500,
+          "text": "85,00 € übrig"
+        },
+        "ueber": false
+      },
+      {
+        "name": "Lieferung",
+        "ausgaben": {
+          "zustand": "wert",
+          "wert": 9000,
+          "text": "90,00 €"
+        },
+        "budget": {
+          "zustand": "wert",
+          "wert": 6000,
+          "text": "60,00 €"
+        },
+        "uebrig": {
+          "zustand": "wert",
+          "wert": -3000,
+          "text": "30,00 € über Budget"
+        },
+        "ueber": true
+      }
+    ]
+  }
+}

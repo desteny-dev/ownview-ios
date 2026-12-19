@@ -1,0 +1,90 @@
+# OwnView zu TestFlight (Auftrag T1, 19.12.2026) · nur von Hand zu starten (Actions → TestFlight → Run workflow).
+# Liegt im Quell-Repo unter nativ/app/ci/testflight.yml; der Projektleiter legt eine Kopie nach .github/workflows/testflight.yml
+# im Spiegel desteny-dev/ownview-ios (dafür muss _lauf/ios_spiegel.ps1 die Datei mitnehmen und erlauben).
+# Ablauf: Secrets prüfen (Linux, Sekunden) → auf dem Mac Projekt erzeugen, signiert archivieren, IPA exportieren, hochladen.
+# Signierung: automatisch über den App-Store-Connect-API-Schlüssel (niemand legt Zertifikate oder Profile von Hand an).
+# Geheimnisse nur als GitHub-Secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID. Anleitung: nativ/ANLEITUNG_TESTFLIGHT.md.
+# Das Repo ist öffentlich: kein Artefakt (weder Archiv noch IPA noch Logs; Log-Dateien enthielten Key-ID, Issuer-ID und Team-ID
+# ungeschwärzt). Fehler stehen im Lauf-Protokoll, dort schwärzt GitHub die Secrets.
+name: TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      build_nummer:
+        description: "Build-Nummer (leer lassen = Lauf-Nummer)"
+        required: false
+        default: ""
+        type: string
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  geheimnisse:
+    name: Secrets pruefen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sind alle vier Secrets da?
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash nativ/app/ci/testflight.sh geheimnisse
+
+  testflight:
+    name: Bauen, signieren, hochladen
+    needs: geheimnisse
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      BUILD_NUMMER: ${{ inputs.build_nummer }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Neuestes Xcode waehlen
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          X=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1)
+          [ -n "$X" ] || X=/Applications/Xcode.app
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+      - name: Build-Nummer
+        run: bash nativ/app/ci/testflight.sh nummer
+      - name: Xcode-Projekt erzeugen (XcodeGen)
+        run: bash nativ/app/ci.sh projekt
+      - name: Schluessel-Datei anlegen (nur auf diesem Rechner)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash nativ/app/ci/testflight.sh schluessel
+      - name: Archivieren (Release, automatisch signiert)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash nativ/app/ci/testflight.sh archiv
+      - name: IPA exportieren
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash nativ/app/ci/testflight.sh export
+      - name: Zu App Store Connect hochladen
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash nativ/app/ci/testflight.sh hochladen
+      - name: Aufraeumen
+        if: always()
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: bash nativ/app/ci/testflight.sh aufraeumen

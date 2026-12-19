@@ -1,0 +1,84 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "bereich": "firma",
+  "person": "alle",
+  "filter": {
+    "bereich": false,
+    "personen": []
+  },
+  "hauptbox": {
+    "titel": "Erledigt",
+    "erledigt": {
+      "zustand": "wert",
+      "wert": 50,
+      "text": "50 %"
+    },
+    "erklaerung": "1 von 2 erledigt",
+    "zaehler": {
+      "moeglich": 1,
+      "wartet": 0,
+      "erledigt": 1
+    },
+    "meineOffenen": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0"
+    },
+    "frist": {
+      "art": "naechsteFrist",
+      "titel": "Nächste Frist",
+      "zuerst": "Mappe drucken",
+      "frist": {
+        "wert": "2026-12-30",
+        "datum": "30. Dez.",
+        "noch": "in 20 Tagen",
+        "ton": "neutral"
+      }
+    }
+  },
+  "ziele": [
+    {
+      "kennung": "neue-mappe",
+      "titel": "Neue Mappe",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "1 / 2"
+      },
+      "frist": {
+        "wert": "2026-12-30",
+        "datum": "30. Dez.",
+        "noch": "in 20 Tagen",
+        "ton": "neutral"
+      },
+      "fokus": true,
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-1",
+          "titel": "Mappe drucken",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-2",
+          "titel": "Bilder auswählen",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "nutzer": {
+    "name": "Anna Berger",
+    "kuerzel": "AB"
+  },
+  "gewaehlt": "baeckerei",
+  "firmen": [
+    {
+      "kennung": "sonnenkorn",
+      "name": "Sonnenkorn Gruppe",
+      "farbe": "#2c3e50",
+      "logo": "S",
+      "logoArt": "initiale",
+      "logoSchrift": "weiss",
+      "nurLesen": false,
+      "daten": {
+        "start": "start__voll",
+        "kalender": "kalender__voll",
+        "ziele": "ziele__voll",
+        "geld": "geld__voll",
+        "team": "team__voll"
+      }
+    },
+    {
+      "kennung": "baeckerei",
+      "name": "Bäckerei Sonnenkorn",
+      "farbe": "#6c4cef",
+      "logo": "B",
+      "logoArt": "initiale",
+      "logoSchrift": "weiss",
+      "nurLesen": false,
+      "holding": "sonnenkorn",
+      "daten": {
+        "start": "start__voll",
+        "kalender": "kalender__voll",
+        "ziele": "ziele__voll",
+        "geld": "geld__voll",
+        "team": "team__voll"
+      }
+    },
+    {
+      "kennung": "online",
+      "name": "Sonnenkorn Online",
+      "farbe": "#f4ba1c",
+      "logo": "S",
+      "logoArt": "initiale",
+      "logoSchrift": "schwarz",
+      "nurLesen": false,
+      "holding": "sonnenkorn",
+      "daten": {
+        "start": "start__leer",
+        "kalender": "kalender__leer",
+        "ziele": "ziele__leer",
+        "geld": "geld__leer",
+        "team": "team__leer"
+      }
+    },
+    {
+      "kennung": "lena",
+      "name": "Lena Fotografie",
+      "farbe": "#1f7a5c",
+      "logo": "L",
+      "logoArt": "initiale",
+      "logoSchrift": "weiss",
+      "nurLesen": false,
+      "daten": {
+        "start": "start__allein",
+        "kalender": "kalender__allein",
+        "ziele": "ziele__allein",
+        "geld": "geld__allein",
+        "team": "team__allein"
+      }
+    },
+    {
+      "kennung": "cafe",
+      "name": "Café am Markt",
+      "farbe": "#3a7bd5",
+      "logo": "C",
+      "logoArt": "initiale",
+      "logoSchrift": "weiss",
+      "nurLesen": false,
+      "holding": "sonnenkorn",
+      "daten": {
+        "start": "start__ohne_geld",
+        "kalender": "kalender__ohne_geld",
+        "ziele": "ziele__ohne_geld",
+        "geld": "geld__ohne_geld",
+        "team": "team__ohne_geld"
+      }
+    }
+  ]
+}
