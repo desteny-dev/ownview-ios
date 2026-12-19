@@ -85,23 +85,50 @@ enum BildHilfe {
         "\(Int(rand.top.rounded()))/\(Int(rand.bottom.rounded()))"
     }
 
-    /// Das Bild einer Seite auf einem Gerät (im Fenster der App gezeichnet). Entsteht kein Bild, schlägt der Test fehl.
-    /// N14: Unter Last war einmal ein Bild ganz einfarbig (gezeichnet, bevor die Seite da war); es wird dann genau einmal neu
-    /// gezeichnet (im Log `OWNVIEW_NEU`), bleibt es leer, schlägt der Test fehl.
+    /// Was beim Zeichnen herauskam (N14): ein Bild, nichts (`drawHierarchy` meldet false) oder ein einfarbiges Bild.
+    enum Zeichnung {
+        case bild(UIImage)
+        case nichtGezeichnet
+        case einfarbig
+    }
+
+    struct BildFehler: Error, CustomStringConvertible {
+        let description: String
+    }
+
+    /// Der Seiten-Regler des letzten Bildes, nur schwach gehalten: ist er nach dem Bild nicht frei, hält ihn noch etwas fest
+    /// (im Log `nicht_frei`).
+    static weak var letzterRegler: UIViewController?
+
+    /// Höchster Speicherstand des Test-Prozesses bisher in MB (`ru_maxrss`, auf Apple-Systemen in Byte).
+    static func speicherMB() -> Int {
+        var nutzung = rusage()
+        guard getrusage(RUSAGE_SELF, &nutzung) == 0 else { return -1 }
+        return Int(nutzung.ru_maxrss / 1_048_576)
+    }
+
+    /// Das Bild einer Seite auf einem Gerät (im Fenster der App gezeichnet). Entsteht kein Bild, schlägt der Test fehl und
+    /// sagt, warum: nichts gezeichnet oder einfarbig.
     static func bild(von ansicht: AnyView, modus: KatalogEintrag.Modus, geraet: Geraet, name: String) throws -> UIImage {
-        if let bild = try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name) {
+        let satz: String
+        switch try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name) {
+        case .bild(let bild):
             return bild
+        case .nichtGezeichnet:
+            satz = "Kein Bild: \(name) \(geraet.name): drawHierarchy hat nichts gezeichnet (gezeichnet=false)"
+        case .einfarbig:
+            satz = "Kein Bild: \(name) \(geraet.name): gezeichnet, aber einfarbig (jeder Punkt wie die Ecke oben links)"
         }
-        print("OWNVIEW_NEU \(name) \(geraet.name): leeres Bild, zweiter Versuch")
-        warte(0.5)
-        return try XCTUnwrap(try bildImFenster(von: ansicht, modus: modus, geraet: geraet, name: name), "Kein Bild: \(name) \(geraet.name)")
+        print("OWNVIEW_LEER \(satz) speicher_mb=\(speicherMB())")
+        XCTFail(satz)
+        throw BildFehler(description: satz)
     }
 
     /// Zeichnet die Seite an ihrem echten Platz im Fenster der App.
     /// 1 · Das Fenster bekommt die Größe des Geräts und rückt so weit nach unten, dass oben genau der Rand des Geräts bleibt.
     /// 2 · Was an den Rändern dann noch fehlt (oder zu viel ist), gleicht `additionalSafeAreaInsets` aus.
     /// 3 · Die Seite wird in der Pixel-Dichte des Geräts gezeichnet.
-    private static func bildImFenster(von ansicht: AnyView, modus: KatalogEintrag.Modus, geraet: Geraet, name: String) throws -> UIImage? {
+    private static func bildImFenster(von ansicht: AnyView, modus: KatalogEintrag.Modus, geraet: Geraet, name: String) throws -> Zeichnung {
         let stil: UIUserInterfaceStyle = modus == .dunkel ? .dark : .light
         let farbschema: ColorScheme = modus == .dunkel ? .dark : .light
         let fenster = try hauptFenster()
@@ -170,24 +197,16 @@ enum BildHilfe {
         format.preferredRange = .standard
         let rahmen = regler.view.bounds
         let seite: UIView = regler.view
-        // N14: Unter Last war ein Blatt nur halb gezeichnet (Hintergrund und Karten fehlten). Darum wird jede Seite zweimal
-        // gezeichnet: das erste Mal zum Aufwärmen, nach einer kurzen Pause gilt das zweite. Weichen beide ab, steht es im Log.
         var gezeichnet = false
-        let renderer = UIGraphicsImageRenderer(bounds: rahmen, format: format)
-        let vorab = renderer.image { _ in
-            _ = seite.drawHierarchy(in: rahmen, afterScreenUpdates: true)
-        }
-        warte(0.15)
-        let bild = renderer.image { _ in
+        let bild = UIGraphicsImageRenderer(bounds: rahmen, format: format).image { _ in
             gezeichnet = seite.drawHierarchy(in: rahmen, afterScreenUpdates: true)
         }
-        if let a = vorab.cgImage?.dataProvider?.data, let b = bild.cgImage?.dataProvider?.data, (a as Data) != (b as Data) {
-            print("OWNVIEW_ANDERS \(name) \(geraet.name): erstes Bild wich vom zweiten ab")
-        }
+        letzterRegler = regler
 
         // Für das Log: Ränder und, wo es sie gibt, Navigationsleiste und scrollende Fläche.
         var zeile = "OWNVIEW_RAND \(name) \(geraet.name) fenster_y=\(Int(versatz)) fenster=\(text(fenster.safeAreaInsets))"
         zeile += " seite=\(text(seite.safeAreaInsets)) eigen=\(text(regler.additionalSafeAreaInsets)) gezeichnet=\(gezeichnet)"
+        zeile += " speicher_mb=\(speicherMB())"
         if let leiste = ersteLeiste(in: seite) {
             let platz = leiste.convert(leiste.bounds, to: seite)
             zeile += " leiste=\(Int(platz.minY))-\(Int(platz.maxY))"
@@ -208,10 +227,13 @@ enum BildHilfe {
         fenster.overrideUserInterfaceStyle = .unspecified
         fenster.frame = bildschirm
 
-        guard gezeichnet, let cg = bild.cgImage, abweichendePunkte(cg) > 0 else {
-            return nil
+        guard gezeichnet else {
+            return .nichtGezeichnet
         }
-        return bild
+        guard let cg = bild.cgImage, abweichendePunkte(cg) > 0 else {
+            return .einfarbig
+        }
+        return .bild(bild)
     }
 
     static func pruefenUndSchreiben(_ bild: UIImage, geraet: Geraet, datei: URL) throws {

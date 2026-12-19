@@ -14,14 +14,27 @@ final class BilderTests: XCTestCase {
         print("OWNVIEW_BILDER_ORDNER \(ordner.path)")
         let alle = SeitenKatalog.eintraege
         var geschrieben = 0
+        var nichtFrei = 0
+        // N14: Jedes Bild in einem eigenen autoreleasepool. Ohne ihn blieb alles, was beim Zeichnen und Schreiben
+        // „autoreleased“ wird (Seiten-Regler samt Ansichten, Zeichenflächen, PNG-Daten), bis zum Ende dieses einen Tests
+        // liegen: der Speicher wuchs mit jedem Bild, bis ein spätes Bild leer blieb.
         for eintrag in alle {
             for geraet in BildHilfe.geraete {
-                let bild = try BildHilfe.bild(von: eintrag.baue(), modus: eintrag.modus, geraet: geraet, name: eintrag.name)
-                let datei = ordner.appendingPathComponent("\(eintrag.name)__\(geraet.name).png")
-                try BildHilfe.pruefenUndSchreiben(bild, geraet: geraet, datei: datei)
+                try autoreleasepool {
+                    let bild = try BildHilfe.bild(von: eintrag.baue(), modus: eintrag.modus, geraet: geraet, name: eintrag.name)
+                    let datei = ordner.appendingPathComponent("\(eintrag.name)__\(geraet.name).png")
+                    try BildHilfe.pruefenUndSchreiben(bild, geraet: geraet, datei: datei)
+                }
+                if BildHilfe.letzterRegler != nil {
+                    nichtFrei += 1
+                }
                 geschrieben += 1
+                if geschrieben % 30 == 0 {
+                    print("OWNVIEW_SPEICHER bilder=\(geschrieben) speicher_mb=\(BildHilfe.speicherMB()) nicht_frei=\(nichtFrei)")
+                }
             }
         }
+        print("OWNVIEW_SPEICHER bilder=\(geschrieben) speicher_mb=\(BildHilfe.speicherMB()) nicht_frei=\(nichtFrei)")
         print("OWNVIEW_BILDER seiten=\(alle.count) bilder=\(geschrieben)")
         XCTAssertEqual(geschrieben, alle.count * BildHilfe.geraete.count)
     }
@@ -45,5 +58,30 @@ final class BilderTests: XCTestCase {
         let text = zeilen.joined(separator: "\n") + "\n"
         print("OWNVIEW_GERAET\n" + text)
         try text.write(to: ordner.appendingPathComponent("_geraet.txt"), atomically: true, encoding: .utf8)
+    }
+
+    /// N14, Beleg zur Ursache: das schwerste Bild (Blatt „Neuer Termin“ über der ganzen App, 18 Pro Max) achtmal zeichnen,
+    /// erst jedes in einem eigenen autoreleasepool, dann ohne. Im Log `OWNVIEW_POOL`: wie viele Seiten-Regler danach noch
+    /// leben und wie weit der Höchststand des Speichers steigt. Läuft nach den Bildern (Reihenfolge nach Namen).
+    func testSpeicherJeBildMitUndOhnePool() throws {
+        let eintrag = try XCTUnwrap(SeitenKatalog.eintraege.first { $0.name == "ak_termin_ausgefuellt" })
+        let geraet = try XCTUnwrap(BildHilfe.geraete.last)
+        for mitPool in [true, false] {
+            let vorher = BildHilfe.speicherMB()
+            var nichtFrei = 0
+            for _ in 0..<8 {
+                if mitPool {
+                    try autoreleasepool {
+                        _ = try BildHilfe.bild(von: eintrag.baue(), modus: eintrag.modus, geraet: geraet, name: eintrag.name)
+                    }
+                } else {
+                    _ = try BildHilfe.bild(von: eintrag.baue(), modus: eintrag.modus, geraet: geraet, name: eintrag.name)
+                }
+                if BildHilfe.letzterRegler != nil {
+                    nichtFrei += 1
+                }
+            }
+            print("OWNVIEW_POOL mit_pool=\(mitPool) bilder=8 nicht_frei=\(nichtFrei) speicher_mb=\(vorher)->\(BildHilfe.speicherMB())")
+        }
     }
 }
