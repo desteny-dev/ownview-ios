@@ -1,0 +1,147 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "zeitraum": "jahr",
+  "start": "2026-01-01",
+  "heute": "2026-12-10",
+  "person": "anna",
+  "zeitraumText": "2026",
+  "hauptbox": {
+    "titel": "Dieses Jahr",
+    "zeit": {
+      "zustand": "wert",
+      "wert": 61200,
+      "text": "17:00"
+    },
+    "laeuft": {
+      "zustand": "leer"
+    },
+    "kapazitaet": {
+      "zustand": "leer"
+    },
+    "pruefen": {
+      "zustand": "wert",
+      "wert": 2,
+      "text": "2 Zeiten prüfen"
+    },
+    "schnittTitel": "Ø Woche",
+    "schnitt": {
+      "zustand": "wert",
+      "wert": 30600,
+      "text": "8:30"
+    },
+    "naechsterTermin": {
+      "kennung": "mehl-lieferung",
+      "datum": "2026-12-11",
+      "titel": "Mehl-Lieferung",
+      "ganztag": false,
+      "blattOben": "FR",
+      "blattTag": {
+        "zustand": "wert",
+        "wert": 11,
+        "text": "11"
+      },
+      "unter": "07:00 – 08:00 · morgen",
+      "wann": "Fr 11. · 07:00"
+    }
+  },
+  "monate": [
+    {
+      "monat": 1,
+      "name": "Jän",
+      "nameLang": "Jänner 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 2,
+      "name": "Feb",
+      "nameLang": "Februar 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 3,
+      "name": "Mär",
+      "nameLang": "März 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 4,
+      "name": "Apr",
+      "nameLang": "April 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 5,
+      "name": "Mai",
+      "nameLang": "Mai 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 6,
+      "name": "Jun",
+      "nameLang": "Juni 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 7,
+      "name": "Jul",
+      "nameLang": "Juli 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 8,
+      "name": "Aug",
+      "nameLang": "August 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 9,
+      "name": "Sep",
+      "nameLang": "September 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 10,
+      "name": "Okt",
+      "nameLang": "Oktober 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 11,
+      "name": "Nov",
+      "nameLang": "November 2026",
+      "zeit": {
+        "zustand": "leer"
+      }
+    },
+    {
+      "monat": 12,
+      "name": "Dez",
+      "nameLang": "Dezember 2026",
+      "zeit": {
+        "zustand": "wert",
+        "wert": 61200,
+        "text": "17:00"
+      }
+    }
+  ]
+}
