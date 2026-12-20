@@ -1,0 +1,277 @@
+{
+  "zugang": "voll",
+  "art": "alle",
+  "zeitraum": "alle",
+  "heute": "2026-12-10",
+  "von": null,
+  "bis": null,
+  "name": "Alle Dokumente",
+  "leer": false,
+  "hauptbox": {
+    "titel": "Dokumente",
+    "zahl": {
+      "zustand": "wert",
+      "wert": 3,
+      "text": "3"
+    },
+    "unter": {
+      "zustand": "wert",
+      "wert": 469000,
+      "text": "3 Dokumente · 469 KB"
+    }
+  },
+  "filter": {
+    "arten": [
+      {
+        "art": "alle",
+        "name": "Alle",
+        "anzahl": 3
+      },
+      {
+        "art": "rechnung",
+        "name": "Rechnungen",
+        "anzahl": 1
+      },
+      {
+        "art": "beleg",
+        "name": "Belege",
+        "anzahl": 1
+      },
+      {
+        "art": "vertrag",
+        "name": "Verträge",
+        "anzahl": 1
+      },
+      {
+        "art": "sonstiges",
+        "name": "Sonstiges",
+        "anzahl": 0
+      }
+    ],
+    "zeitraeume": [
+      {
+        "zeitraum": "alle",
+        "name": "Immer"
+      },
+      {
+        "zeitraum": "woche",
+        "name": "Woche"
+      },
+      {
+        "zeitraum": "monat",
+        "name": "Monat"
+      },
+      {
+        "zeitraum": "jahr",
+        "name": "Jahr"
+      }
+    ]
+  },
+  "dokumente": [
+    {
+      "kennung": "mehl-rechnung",
+      "name": "Rechnung Mehl",
+      "art": "rechnung",
+      "artName": "Rechnung",
+      "typ": "pdf",
+      "datum": "2026-12-10",
+      "datumText": "10. Dez.",
+      "groesse": "86 KB",
+      "bytes": 86000,
+      "vorschau": true,
+      "buchung": {
+        "kennung": "a:e-8",
+        "titel": "Mehl",
+        "datum": "2026-12-04",
+        "datumText": "4. Dez.",
+        "betrag": {
+          "zustand": "wert",
+          "wert": -31000,
+          "text": "−310,00 €"
+        }
+      }
+    },
+    {
+      "kennung": "beleg-buero",
+      "name": "Beleg Bürobedarf",
+      "art": "beleg",
+      "artName": "Beleg",
+      "typ": "jpeg",
+      "datum": "2026-12-10",
+      "datumText": "10. Dez.",
+      "groesse": "143 KB",
+      "bytes": 143000,
+      "vorschau": true,
+      "buchung": null
+    },
+    {
+      "kennung": "mietvertrag",
+      "name": "Mietvertrag Filiale",
+      "art": "vertrag",
+      "artName": "Vertrag",
+      "typ": "pdf",
+      "datum": "2026-12-10",
+      "datumText": "10. Dez.",
+      "groesse": "240 KB",
+      "bytes": 240000,
+      "vorschau": true,
+      "buchung": null
+    }
+  ],
+  "buchungen": [
+    {
+      "kennung": "a:e-1",
+      "titel": "Fahrtkosten",
+      "datum": "2026-12-09",
+      "datumText": "9. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -1800,
+        "text": "−18,00 €"
+      }
+    },
+    {
+      "kennung": "e:i-2",
+      "titel": "Verkauf Laden",
+      "datum": "2026-12-09",
+      "datumText": "9. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": 162000,
+        "text": "+1.620,00 €"
+      }
+    },
+    {
+      "kennung": "a:e-3",
+      "titel": "Benzin Lieferwagen",
+      "datum": "2026-12-08",
+      "datumText": "8. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -7200,
+        "text": "−72,00 €"
+      }
+    },
+    {
+      "kennung": "a:e-4",
+      "titel": "Eier",
+      "datum": "2026-12-08",
+      "datumText": "8. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -4500,
+        "text": "−45,00 €"
+      }
+    },
+    {
+      "kennung": "e:i-5",
+      "titel": "Verkauf Lieferung",
+      "datum": "2026-12-07",
+      "datumText": "7. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": 26000,
+        "text": "+260,00 €"
+      }
+    },
+    {
+      "kennung": "a:e-6",
+      "titel": "Verpackung",
+      "datum": "2026-12-06",
+      "datumText": "6. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -6500,
+        "text": "−65,00 €"
+      }
+    },
+    {
+      "kennung": "a:e-7",
+      "titel": "Strom",
+      "datum": "2026-12-05",
+      "datumText": "5. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -14000,
+        "text": "−140,00 €"
+      }
+    },
+    {
+      "kennung": "a:e-8",
+      "titel": "Mehl",
+      "datum": "2026-12-04",
+      "datumText": "4. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -31000,
+        "text": "−310,00 €"
+      }
+    },
+    {
+      "kennung": "a:e-9",
+      "titel": "Kassen-Software",
+      "datum": "2026-12-03",
+      "datumText": "3. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -2900,
+        "text": "−29,00 €"
+      }
+    },
+    {
+      "kennung": "e:i-10",
+      "titel": "Verkauf Laden",
+      "datum": "2026-12-02",
+      "datumText": "2. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": 184000,
+        "text": "+1.840,00 €"
+      }
+    },
+    {
+      "kennung": "a:e-11",
+      "titel": "Miete Backstube",
+      "datum": "2026-12-01",
+      "datumText": "1. Dez.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -120000,
+        "text": "−1.200,00 €"
+      }
+    },
+    {
+      "kennung": "import-1",
+      "titel": "Verkauf Laden",
+      "datum": "2026-11-27",
+      "datumText": "27. Nov.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": 158000,
+        "text": "+1.580,00 €"
+      }
+    },
+    {
+      "kennung": "import-2",
+      "titel": "Verkauf Laden",
+      "datum": "2026-11-20",
+      "datumText": "20. Nov.",
+      "betrag": {
+        "zustand": "wert",
+        "wert": 171000,
+        "text": "+1.710,00 €"
+      }
+    },
+    {
+      "kennung": "a:e-12",
+      "titel": "Versicherung Backstube",
+      "datum": "2026-03-15",
+      "datumText": "15. März",
+      "betrag": {
+        "zustand": "wert",
+        "wert": -48000,
+        "text": "−480,00 €"
+      }
+    }
+  ]
+}

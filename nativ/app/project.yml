@@ -1,0 +1,109 @@
+# OwnView (iPhone-App, nativ) · Xcode-Projekt aus dieser Datei erzeugen (XcodeGen): xcodegen generate --spec nativ/app/project.yml
+# Die Datei OwnView.xcodeproj entsteht daraus. Seit 14.12. liegt sie als Platzhalter im Repo, weil Xcode Cloud das Projekt dort finden muss;
+# jeder Lauf (Codemagic: ci.sh projekt, Xcode Cloud: ci_scripts/ci_post_clone.sh) erzeugt sie neu. Von Hand nie aendern, immer diese Datei aendern.
+name: OwnView
+options:
+  bundleIdPrefix: at.desteny
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    # Nachtrag T1: Version 1.1, höher als die 1.0 der alten Capacitor-App mit derselben Bundle-ID (sie hat schon TestFlight-Builds),
+    # damit kein Upload an einer kleineren Version scheitert, auch nicht, falls 1.0 je freigegeben wurde.
+    # Die Build-Nummer setzt der TestFlight-Lauf (nativ/app/ci/testflight.sh): Datum und Uhrzeit UTC, yyyyMMddHHmm.
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  OwnView:
+    type: application
+    platform: iOS
+    sources:
+      - OwnView
+      # erfundene Beispiel-Daten als Ordner „beispiele“ im App-Paket (BeispielDaten.swift liest sie von dort)
+      - path: ../vertrag/beispiele
+        type: folder
+        buildPhase: resources
+      # Auftrag T1: Datenschutz-Manifest (PrivacyInfo.xcprivacy), eigener Ordner, damit es sicher als Ressource ins App-Paket kommt
+      # (nur diese eine Datei in den Ordner legen). Inhalt: kein Tracking; Pflicht-Grund nur UserDefaults (CA92.1, @AppStorage);
+      # gesammelt für die Funktion und mit dem Konto verknüpft: E-Mail, Name, Nutzer-Kennung, Finanzdaten, Fotos (Scans), Inhalte.
+      - path: Datenschutz
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: at.desteny.ownview
+        PRODUCT_NAME: OwnView
+        # Auftrag N6: „Mit Apple fortfahren“ braucht das Recht Sign in with Apple (dieselbe App-ID hat es schon, siehe ios/App/App/App.entitlements)
+        CODE_SIGN_ENTITLEMENTS: OwnView/OwnView.entitlements
+        # Auftrag T1: App-Symbol (Bilder.xcassets/AppIcon.appiconset, 1024 × 1024 ohne Transparenz, dasselbe wie die alte iPhone-Hülle)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Auftrag T1: automatische Signierung; das Team (DEVELOPMENT_TEAM) gibt nur der TestFlight-Lauf an, Simulator-Bauten signieren nicht
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: OwnView
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        # Export-Compliance: nur Apples HTTPS (URLSession), keine eigene Verschlüsselung → keine Frage bei jedem Upload
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        # Auftrag D4: „Scannen“ im Blatt „Neues Dokument“ nutzt die Kamera (Apples Dokument-Kamera, VisionKit)
+        INFOPLIST_KEY_NSCameraUsageDescription: "Zum Scannen von Rechnungen, Belegen und Verträgen."
+  # Prüfungen der App: Beispiel-Dateien, Katalog-Namen, Kontrast, Logo-Schrift
+  OwnViewTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - OwnViewTests
+    dependencies:
+      - target: OwnView
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+  # Bilder-Test: jeder Katalog-Eintrag in drei Größen
+  OwnViewBilderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - OwnViewBilderTests
+    dependencies:
+      - target: OwnView
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+  # Vorführung: bedient die App, während nativ/app/ci.sh video den Bildschirm aufnimmt. Kein Prüf-Test.
+  OwnViewVorfuehrung:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - OwnViewVorfuehrung
+      # die Kennungen der Knöpfe stehen nur hier (je Bereich eine Datei, Auftrag L1); App und Vorführung benutzen denselben Ordner
+      - OwnView/Oberflaeche/Baukasten/Bedienkennung
+    dependencies:
+      - target: OwnView
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        TEST_TARGET_NAME: OwnView
+schemes:
+  OwnView:
+    build:
+      targets:
+        OwnView: all
+        OwnViewTests: [test]
+        OwnViewBilderTests: [test]
+        OwnViewVorfuehrung: [test]
+    test:
+      config: Debug
+      targets:
+        - OwnViewTests
+        - OwnViewBilderTests
+        # läuft nur in nativ/app/ci.sh video (ci.sh bilder überspringt sie)
+        - OwnViewVorfuehrung
