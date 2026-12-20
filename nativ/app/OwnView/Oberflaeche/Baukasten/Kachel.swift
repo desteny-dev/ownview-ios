@@ -185,7 +185,7 @@ extension View {
     /// Grund in der Farbe eines Bereichs (Auftrag D3T Punkt 2) für Symbol-Felder, Firmen-Symbole, Vorschau-Felder und farbige
     /// Knöpfe: der Verlauf des Bereichs (`BereichFarbe.verlauf`) über `farbFlaeche`, also dieselbe Farbe, dieselbe weiße
     /// Schrift und derselbe Schatten wie die Box des Bereichs (Kontrast-Paare „schrift auf <verlauf> <n>“). Zustände ohne
-    /// Bereich (Grau) tragen ihren Knopf-Grund. `nativ/werkzeug/vor_push.mjs` Regel 24.
+    /// Bereich (Grau) tragen ihren Knopf-Grund. `nativ/werkzeug/vor_push.mjs` Regel 25.
     @ViewBuilder
     func bereichsGrund(_ bereich: BereichFarbe, ecke: CGFloat) -> some View {
         if let verlauf = bereich.verlauf {

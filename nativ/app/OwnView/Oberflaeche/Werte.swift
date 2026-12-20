@@ -60,7 +60,7 @@ enum Farbe: String, CaseIterable, Sendable {
 /// Jede Stufe (Fläche, Schrift, zart, je hell und dunkel) ist aus ihrer Grundfarbe abgeleitet: gleicher Farbton (OKLCH), nur
 /// heller oder dunkler. Der Farbton einer Bereichsfarbe ist der ihres Verlaufs (`verlauf`, Blau 257, Violett 288, Gold 86,
 /// Grün 153); Rot hat 29. Die Fläche von Grün ist die mittlere Stufe des Team-Verlaufs selbst (#11924F).
-/// `nativ/werkzeug/vor_push.mjs` Regel 25 rechnet nach: höchstens 3 Grad Abweichung vom Farbton der Grundfarbe, Grau ohne Buntheit,
+/// `nativ/werkzeug/vor_push.mjs` Regel 26 rechnet nach: höchstens 3 Grad Abweichung vom Farbton der Grundfarbe, Grau ohne Buntheit,
 /// keine anderen Fälle. Quelle der Werte, die noch mit dem Web übereinstimmen: `--<name>-flaeche/-schrift/-zart` in
 /// `app/gestaltung.css`; was nur die App hat, steht in `NUR_NATIV` in nativ/werkzeug/farben_gleich.mjs.
 enum BereichFarbe: String, CaseIterable, Sendable {
@@ -156,7 +156,7 @@ enum BereichFarbe: String, CaseIterable, Sendable {
     /// Der Verlauf eines Bereichs (Auftrag D3T Punkt 2): Blau = Kalender, Violett = Ziele, Gold = Geld, Smaragd = Team.
     /// Symbol-Felder, Firmen-Symbole und farbige Knöpfe eines Bereichs nehmen genau diesen Verlauf (über `farbFlaeche`, also
     /// mit derselben weißen Schrift und demselben Schatten wie die Box). Rot und Grau haben keinen Bereichs-Verlauf (`nil`).
-    /// `nativ/werkzeug/vor_push.mjs` Regel 25 lässt Symbol-Felder nur hieraus zu und leitet daraus den Farbton jeder Stufe ab.
+    /// `nativ/werkzeug/vor_push.mjs` Regel 25 lässt Symbol-Felder nur hieraus zu; Regel 26 leitet daraus den Farbton jeder Stufe ab.
     var verlauf: HauptboxVerlauf? {
         switch self {
         case .blau: return .kalender
