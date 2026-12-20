@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ownview.app/vertrag/aktion.schema.json",
+  "title": "POST /api/app/v1/aktion",
+  "description": "Auftrag N13: die iPhone-App schreibt. Anfrage {firma, aktion, daten} (siehe definitions/anfrage). Jede Aktion geht über dieselben Bausteine wie die Web-App und rechnet nichts selbst; Rechte und Ablehnungen sind dieselben (403 ohne Recht, 401 ohne gültige Anmeldung, 409 wenn sich nichts ändern kann, 400 bei falschen Feldern; Fehler kommen als {error, feld?, grund?}). Die Antwort enthält die neue Ansicht (ansicht.daten passt zum Schema der Ansicht: start, kalender, ziele, geld oder team) und nennt in geaendert alle Ansichten, die sich durch die Aktion geändert haben. Gerechnet in der Zone aus dem Kopf X-Zeitzone (IANA-Name; ohne Kopf Europe/Vienna; eine unbekannte Zone ist 400 mit grund \"zeitzone\", feld \"X-Zeitzone\"). N13B: Ein neuer Termin liegt in dieser Zone; beginn und ende ohne Versatz (2026-11-20T09:00) sind Wandzeit in ihr, mit Versatz gilt der Versatz. Ein vorhandener Termin behält seine Zone. N13B · Kein doppeltes Anlegen: siehe definitions/vorgang. Fehler dazu: 409 grund \"kennung-vergeben\" (dieselbe Kennung gehört in dieser Firma schon einer anderen Aktion oder Person), 409 grund \"in-arbeit\" (die erste Anfrage mit dieser Kennung läuft noch; gleich noch einmal senden), 400 feld \"kennung\" (keine UUID).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["aktion", "firma", "kennung", "geaendert", "ansicht"],
+  "properties": {
+    "aktion": { "$ref": "#/definitions/aktion" },
+    "firma": { "description": "Kennung der Firma (wie in firmen.schema.json).", "type": "string", "minLength": 1 },
+    "kennung": {
+      "description": "Kennung dessen, was angelegt oder geändert wurde: der Zeiteintrag (zeit-stoppen), der Schritt (schritt-abhaken), das Ziel oder der Punkt (ziel-anlegen), der Termin, die Buchung, das Mitglied (person-einladen). null bei zeit-starten. Nicht zu verwechseln mit daten.kennung der Anfrage (der Kennung des Vorgangs, definitions/vorgang).",
+      "type": ["string", "null"]
+    },
+    "geaendert": {
+      "description": "Alle Ansichten der Firma, die sich durch die Aktion geändert haben (die mitgelieferte ist dabei). Die App lädt die übrigen neu, wenn sie sie zeigt.",
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "$ref": "#/definitions/ansichtArt" }
+    },
+    "ansicht": {
+      "description": "Die neue Ansicht, so wie GET /api/app/v1/firmen/<id>/<art> sie jetzt liefert. zeit-starten, zeit-stoppen: start. schritt-abhaken, ziel-anlegen: ziele. termin-anlegen, termin-aendern: kalender, Woche des Termins. buchung-erfassen: geld, Monat der Buchung. person-einladen: team.",
+      "type": "object", "additionalProperties": false, "required": ["art", "daten"],
+      "properties": {
+        "art": { "$ref": "#/definitions/ansichtArt" },
+        "daten": { "description": "Passt zu <art>.schema.json in diesem Ordner.", "type": "object" }
+      }
+    }
+  },
+  "definitions": {
+    "aktion": { "enum": ["zeit-starten", "zeit-stoppen", "schritt-abhaken", "ziel-anlegen", "termin-anlegen", "termin-aendern", "buchung-erfassen", "person-einladen"] },
+    "ansichtArt": { "enum": ["start", "kalender", "ziele", "geld", "team"] },
+    "anlegend": { "description": "N13B: die Aktionen, die etwas anlegen; sie nehmen daten.kennung (definitions/vorgang).", "enum": ["ziel-anlegen", "termin-anlegen", "buchung-erfassen", "person-einladen"] },
+    "vorgang": {
+      "description": "N13B · daten.kennung: eine UUID, die die App je Vorgang (ein Tippen auf „Anlegen“) einmal erzeugt und bei jedem neuen Senden desselben Vorgangs wieder mitschickt. Kommt dieselbe Kennung für dieselbe Firma noch einmal, legt der Server nichts Neues an und antwortet genau wie beim ersten Mal (gemerkt mindestens 7 Tage). Scheitert die erste Anfrage (Status ≥ 400), ist nichts gemerkt; ein neues Senden legt dann an. Ohne kennung legt jede Anfrage neu an (wie vor N13B). Groß- und Kleinschreibung zählen nicht. Bei den übrigen Aktionen ist kennung ein unbekanntes Feld (400).",
+      "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "anfrage": {
+      "description": "Der Körper der Anfrage (Content-Type application/json). daten je Aktion: zeit-starten {schritt?}; zeit-stoppen {schritt?} (ohne Angabe bleibt der Schritt der laufenden Zeit, \"\" = ohne Schritt); schritt-abhaken {schritt, erledigt? (Standard true), datum? JJJJ-MM-TT für ein Mal eines wiederholten Schritts}; ziel-anlegen {titel, beschreibung?, frist?, start?, verantwortlich?, abteilung?, eltern? (dann ein Punkt unter diesem Ziel oder Punkt), soll?, einheit?, …}; termin-anlegen {titel, beginn, ende?, ganztag?, ort?, teilnehmer?, erinnerung?, beschreibung?}; termin-aendern {termin, titel?, beginn?, ende?, ganztag?, ort?, beschreibung?, erinnerung?, wiederholung?, wiederholungBis?, teilnehmer?}; buchung-erfassen {typ ausgabe|einnahme|ausgelegt, betrag (Euro), tag?, zweck?, art?, abteilung?}; person-einladen {email, name? oder personId?, rolleId?, abteilungId? oder zuordnungen?}. Die anlegenden Aktionen (definitions/anlegend) schicken aus der App dazu immer daten.kennung (definitions/vorgang): für die App Pflicht; der Server nimmt sie auch ohne an (wie vor N13B).",
+      "type": "object", "additionalProperties": false, "required": ["firma", "aktion"],
+      "properties": {
+        "firma": { "type": "string", "minLength": 1 },
+        "aktion": { "$ref": "#/definitions/aktion" },
+        "daten": { "type": "object" }
+      },
+      "allOf": [{
+        "if": { "type": "object", "required": ["aktion"], "properties": { "aktion": { "$ref": "#/definitions/anlegend" } } },
+        "then": { "type": "object", "required": ["daten"], "properties": { "daten": { "type": "object", "required": ["kennung"], "properties": { "kennung": { "$ref": "#/definitions/vorgang" } } } } }
+      }]
+    }
+  }
+}

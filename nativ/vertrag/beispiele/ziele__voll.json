@@ -1,0 +1,283 @@
+{
+  "zeitzone": "Europe/Vienna",
+  "bereich": "firma",
+  "person": "alle",
+  "filter": {
+    "bereich": true,
+    "personen": [
+      {
+        "kennung": "anna",
+        "name": "Anna Berger",
+        "ich": true
+      },
+      {
+        "kennung": "mia",
+        "name": "Mia Hofer",
+        "ich": false
+      },
+      {
+        "kennung": "leon",
+        "name": "Leon Gruber",
+        "ich": false
+      },
+      {
+        "kennung": "jana",
+        "name": "Jana Wolf",
+        "ich": false
+      },
+      {
+        "kennung": "felix",
+        "name": "Felix Brandt",
+        "ich": false
+      },
+      {
+        "kennung": "sophie",
+        "name": "Sophie Lang",
+        "ich": false
+      }
+    ]
+  },
+  "hauptbox": {
+    "titel": "Erledigt",
+    "erledigt": {
+      "zustand": "wert",
+      "wert": 55,
+      "text": "55 %"
+    },
+    "erklaerung": "6 von 11 erledigt",
+    "zaehler": {
+      "moeglich": 4,
+      "wartet": 1,
+      "erledigt": 6
+    },
+    "meineOffenen": {
+      "zustand": "wert",
+      "wert": 0,
+      "text": "0"
+    },
+    "frist": {
+      "art": "naechsteFrist",
+      "titel": "Nächste Frist",
+      "zuerst": "Verkostung im Team",
+      "frist": {
+        "wert": "2026-12-15",
+        "datum": "15. Dez.",
+        "noch": "in 5 Tagen",
+        "ton": "neutral"
+      }
+    }
+  },
+  "ziele": [
+    {
+      "kennung": "zweite-filiale",
+      "titel": "Zweite Filiale eröffnen",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "1 / 3"
+      },
+      "frist": {
+        "wert": "2027-06-28",
+        "datum": "28. Juni 2027",
+        "noch": "in 6 Monaten",
+        "ton": "neutral"
+      },
+      "fokus": true,
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "standort",
+          "titel": "Standort finden",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "frist": {
+            "wert": "2027-01-09",
+            "datum": "9. Jan. 2027",
+            "noch": "in 30 Tagen",
+            "ton": "neutral"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "umbau",
+          "titel": "Umbau",
+          "tiefe": 1,
+          "zustand": "wartet",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "frist": {
+            "wert": "2027-05-09",
+            "datum": "9. Mai 2027",
+            "noch": "in 4 Monaten",
+            "ton": "neutral"
+          },
+          "wartetAuf": [
+            "Standort finden"
+          ],
+          "kinder": []
+        },
+        {
+          "kennung": "kredit",
+          "titel": "Kredit",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    },
+    {
+      "kennung": "neue-torte",
+      "titel": "Neue Torte ins Sortiment",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "wert",
+        "text": "1 / 3"
+      },
+      "frist": {
+        "wert": "2026-12-15",
+        "datum": "15. Dez.",
+        "noch": "in 5 Tagen",
+        "ton": "neutral"
+      },
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-1",
+          "titel": "Verkostung im Team",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-2",
+          "titel": "Preis festlegen",
+          "tiefe": 1,
+          "zustand": "moeglich",
+          "erledigt": false,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-3",
+          "titel": "Rezept ausprobieren",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    },
+    {
+      "kennung": "lieferdienst",
+      "titel": "Lieferdienst starten",
+      "tiefe": 0,
+      "zustand": "moeglich",
+      "erledigt": false,
+      "stand": {
+        "zustand": "leer"
+      },
+      "frist": {
+        "wert": "2027-02-23",
+        "datum": "23. Feb. 2027",
+        "noch": "in 2 Monaten",
+        "ton": "neutral"
+      },
+      "kinder": []
+    },
+    {
+      "kennung": "backofen",
+      "titel": "Neuer Backofen",
+      "tiefe": 0,
+      "zustand": "erledigt",
+      "erledigt": true,
+      "stand": {
+        "zustand": "wert",
+        "text": "2 / 2"
+      },
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-4",
+          "titel": "Angebote vergleichen",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-5",
+          "titel": "Ofen einbauen",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    },
+    {
+      "kennung": "kasse",
+      "titel": "Kasse umstellen",
+      "tiefe": 0,
+      "zustand": "erledigt",
+      "erledigt": true,
+      "stand": {
+        "zustand": "wert",
+        "text": "2 / 2"
+      },
+      "hauptziel": true,
+      "kinder": [
+        {
+          "kennung": "m-6",
+          "titel": "Kassen-Software wählen",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        },
+        {
+          "kennung": "m-7",
+          "titel": "Team einschulen",
+          "tiefe": 1,
+          "zustand": "erledigt",
+          "erledigt": true,
+          "stand": {
+            "zustand": "leer"
+          },
+          "kinder": []
+        }
+      ]
+    }
+  ]
+}
